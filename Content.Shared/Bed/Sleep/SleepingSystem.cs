@@ -29,6 +29,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared._NF.Bed.Sleep; // Frontier
+using Content.Shared.Damage.Systems; // HS
 
 namespace Content.Shared.Bed.Sleep;
 

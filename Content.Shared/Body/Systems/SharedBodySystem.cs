@@ -3,8 +3,6 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Standing;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing;
-using Content.Shared.Body.Part; // Shitmed Change
 
 namespace Content.Shared.Body.Systems;
 
@@ -42,6 +40,7 @@ public abstract partial class SharedBodySystem : EntitySystem
 
         InitializeBody();
         InitializeParts();
+        InitializeOrgans();
         // Shitmed Change Start
         // To try and mitigate the server load due to integrity checks, we set up a Job Queue.
         InitializeIntegrityQueue();
