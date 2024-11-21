@@ -207,6 +207,10 @@
     - Janitor
     - Instruments
     - Equipment
+    # Shitmed # HS
+    - EnergyScalpel # Shitmed Change
+    - EnergyCautery # Shitmed Change
+    - AdvancedRetractor # Shitmed Change
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityAmmo
@@ -311,6 +315,13 @@
     - BorgModules
     - MechParts
     - MechEquipment
+    # Shitmed Change
+    - BorgModuleAdvancedSurgery
+    - JawsOfLifeLeftArm
+    - JawsOfLifeRightArm
+    - SpeedLeftLeg
+    - SpeedRightLeg
+    - BasicCyberneticEyes
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
@@ -375,7 +386,7 @@
     - state: inserting
       map: ["enum.MaterialStorageVisualLayers.Inserting"]
     - state: panel
-      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      map: ["enum.WiresVisualLayers.MaintenancePanel" ]
   - type: Machine
     board: SecurityTechFabCircuitboard
   - type: Lathe
@@ -395,6 +406,8 @@
     - SecurityAmmo
     - SecurityWeapons
     - SecurityDisablers
+    - SecurityCyberneticEyes # Shitmed Change
+    - MedicalCyberneticEyes # Shitmed Change
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SyndicateAmmoStatic
@@ -467,8 +480,15 @@
     - MedicalClothingStatic
     - EmptyMedkitsStatic
     - SurgeryStatic
+    - BoneGel # Shitmed Change
     dynamicPacks:
     - Chemistry
+    # Shitmed Change
+    - EnergyScalpel
+    - EnergyCautery
+    - AdvancedRetractor
+    - OmnimedTool
+    - MedicalCyberneticEyes
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget

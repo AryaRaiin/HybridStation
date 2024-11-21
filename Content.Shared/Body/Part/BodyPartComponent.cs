@@ -47,7 +47,7 @@ public sealed partial class BodyPartComponent : Component, ISurgeryToolComponent
     [DataField, AutoNetworkedField]
     public FixedPoint2 VitalDamage = 100;
 
-    [DataField] // HS
+    [DataField]
     public string ToolName { get; set; } = "A body part";
 
     [DataField] // HS
@@ -56,7 +56,7 @@ public sealed partial class BodyPartComponent : Component, ISurgeryToolComponent
     [DataField, AutoNetworkedField]
     public bool? Used { get; set; } = null;
 
-    [DataField] // HS
+    [DataField]
     public float Speed { get; set; } = 1f;
 
     /// <summary>
@@ -155,7 +155,9 @@ public sealed partial class BodyPartComponent : Component, ISurgeryToolComponent
         { TargetIntegrity.Healthy, 10 },
     };
 
-    [DataField, AutoNetworkedField, AlwaysPushInheritance]
+    // Shitmed Change End
+
+    [DataField, AutoNetworkedField]
     public BodyPartType PartType = BodyPartType.Other;
 
     // TODO BODY Replace with a simulation of organs

@@ -25,13 +25,19 @@ using Content.Shared.Movement.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+
+using Content.Shared.Humanoid; // Shitmed
+using Content.Shared._Shitmed.Body.Events; // Shitmed
+using Content.Shared._Shitmed.Body.Part; // Shitmed
+using Content.Shared._Shitmed.BodyEffects; // Shitmed
+using Content.Shared.Inventory; // Shitmed
+using Content.Shared.Random; // Shitmed
 using Content.Shared.Humanoid; // Shitmed
 using Content.Shared._Shitmed.Body.Events; // Shitmed
 using Content.Shared._Shitmed.Body.Part; // Shitmed
 using Content.Shared._Shitmed.BodyEffects; // Shitmed
 using Content.Shared.Inventory; // Shitmed
 using Content.Shared.Random; // UNKNOWN
-
 namespace Content.Shared.Body.Systems;
 
 public partial class SharedBodySystem
@@ -1069,24 +1075,15 @@ public partial class SharedBodySystem
         return count;
     }
 
-    public string GetSlotFromBodyPart(BodyPartComponent? part)
+    public string GetSlotFromBodyPart(BodyPartComponent part)
     {
-        var slotName = "";
-
-        if (part is null)
-            return slotName;
-
-        if (part.SlotId != "")
-            slotName = part.SlotId;
-        else
-            slotName = part.PartType.ToString().ToLower();
-
         if (part.Symmetry != BodyPartSymmetry.None)
-            return $"{part.Symmetry.ToString().ToLower()} {slotName}";
+            return $"{part.Symmetry.ToString().ToLower()} {part.PartType.ToString().ToLower()}";
         else
-            return slotName;
+            return part.PartType.ToString().ToLower();
     }
-    // SHITMED END
+
+    // Shitmed Change End
 
     /// <summary>
     /// Gets the parent body part and all immediate child body parts for the partId.

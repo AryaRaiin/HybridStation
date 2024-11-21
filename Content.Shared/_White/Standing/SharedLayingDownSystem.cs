@@ -1,3 +1,5 @@
+using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared.Body.Components; // Shitmed Change
 using Content.Shared.DoAfter;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
@@ -126,10 +128,12 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
             !Resolve(uid, ref layingDown, false) ||
             !_standing.IsDown(uid) ||
             !_mobState.IsAlive(uid) ||
-            TerminatingOrDeleted(uid))
-        {
+            TerminatingOrDeleted(uid) ||
+            // Shitmed Change
+            !TryComp<BodyComponent>(uid, out var body) ||
+            body.LegEntities.Count == 0 ||
+            HasComp<DebrainedComponent>(uid))
             return false;
-        }
 
         var args = new DoAfterArgs(EntityManager, uid, layingDown.StandingUpTime, new StandingUpDoAfterEvent(), uid)
         {

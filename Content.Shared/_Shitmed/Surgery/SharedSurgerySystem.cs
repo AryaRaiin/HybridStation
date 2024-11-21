@@ -70,6 +70,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         SubscribeLocalEvent<SurgeryCloseIncisionConditionComponent, SurgeryValidEvent>(OnCloseIncisionValid);
         //SubscribeLocalEvent<SurgeryLarvaConditionComponent, SurgeryValidEvent>(OnLarvaValid);
         SubscribeLocalEvent<SurgeryCorticalBorerConditionComponent, SurgeryValidEvent>(OnCorticalBorerValid);
+        SubscribeLocalEvent<SurgeryComponentConditionComponent, SurgeryValidEvent>(OnComponentConditionValid);
         SubscribeLocalEvent<SurgeryPartConditionComponent, SurgeryValidEvent>(OnPartConditionValid);
         SubscribeLocalEvent<SurgeryOrganConditionComponent, SurgeryValidEvent>(OnOrganConditionValid);
         SubscribeLocalEvent<SurgeryWoundedConditionComponent, SurgeryValidEvent>(OnWoundedValid);
@@ -152,126 +153,48 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             args.Cancelled = true;
     }
 
-    private void OnBodyComponentConditionValid(Entity<SurgeryBodyComponentConditionComponent> ent, ref SurgeryValidEvent args)
+    private void OnComponentConditionValid(Entity<SurgeryComponentConditionComponent> ent, ref SurgeryValidEvent args)
     {
         var present = true;
-        foreach (var reg in ent.Comp.Components.Values)
-        {
-            var compType = reg.Component.GetType();
-            if (!HasComp(args.Body, compType))
-                present = false;
-        }
-
-        if (ent.Comp.Inverse ? present : !present)
-            args.Cancelled = true;
-    }
-
-    private void OnPartComponentConditionValid(Entity<SurgeryPartComponentConditionComponent> ent, ref SurgeryValidEvent args)
-    {
-        var present = true;
-        foreach (var reg in ent.Comp.Components.Values)
+        foreach (var reg in ent.Comp.Component.Values)
         {
             var compType = reg.Component.GetType();
             if (!HasComp(args.Part, compType))
                 present = false;
         }
+
         if (ent.Comp.Inverse ? present : !present)
-            args.Cancelled = true;
-    }
-
-    // This is literally a duplicate of the checks in OnToolCheck for SurgeryStepComponent.AddOrganOnAdd
-    private void OnOrganOnAddConditionValid(Entity<SurgeryOrganOnAddConditionComponent> ent, ref SurgeryValidEvent args)
-    {
-        if (!TryComp<BodyPartComponent>(args.Part, out var part)
-            || part.Body != args.Body)
-        {
-            args.Cancelled = true;
-            return;
-        }
-
-        var organSlotIdToOrgan = _body.GetPartOrgans(args.Part, part).ToDictionary(o => o.Item2.SlotId, o => o.Item2);
-
-        var allOnAddFound = true;
-        var zeroOnAddFound = true;
-
-        foreach (var (organSlotId, components) in ent.Comp.Components)
-        {
-            if (!organSlotIdToOrgan.TryGetValue(organSlotId, out var organ))
-                continue;
-
-            if (organ.OnAdd == null)
-            {
-                allOnAddFound = false;
-                continue;
-            }
-
-            foreach (var key in components.Keys)
-            {
-                if (!organ.OnAdd.ContainsKey(key))
-                    allOnAddFound = false;
-                else
-                    zeroOnAddFound = false;
-            }
-        }
-
-        if (ent.Comp.Inverse ? allOnAddFound : zeroOnAddFound)
             args.Cancelled = true;
     }
 
     private void OnOrganConditionValid(Entity<SurgeryOrganConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (!TryComp<BodyPartComponent>(args.Part, out var partComp)
-            || partComp.Body != args.Body
-            || ent.Comp.Organ == null)
+        if (!TryComp<BodyPartComponent>(args.Part, out var part))
         {
             args.Cancelled = true;
             return;
         }
 
-        foreach (var reg in ent.Comp.Organ.Values)
-        {
-            if (_body.TryGetBodyPartOrgans(args.Part, reg.Component.GetType(), out var organs)
-                && organs.Count > 0)
-            {
-                if (ent.Comp.Inverse
-                    && (!ent.Comp.Reattaching
-                    || ent.Comp.Reattaching
-                    && !organs.Any(organ => HasComp<OrganReattachedComponent>(organ.Id))))
-                    args.Cancelled = true;
-            }
-            else if (!ent.Comp.Inverse)
-                args.Cancelled = true;
-        }
-    }
+        var typeMatch = part.PartType == ent.Comp.Part;
+        var symmetryMatch = ent.Comp.Symmetry == null || part.Symmetry == ent.Comp.Symmetry;
+        var valid = typeMatch && symmetryMatch;
 
-    private void OnBodyConditionValid(Entity<SurgeryBodyConditionComponent> ent, ref SurgeryValidEvent args)
-    {
-        if (TryComp<BodyComponent>(args.Body, out var body) && body.Prototype is {} bodyId)
-            args.Cancelled |= ent.Comp.Accepted.Contains(bodyId) ^ !ent.Comp.Inverse;
-    }
-
-    private void OnOrganSlotConditionValid(Entity<SurgeryOrganSlotConditionComponent> ent, ref SurgeryValidEvent args)
-    {
-        args.Cancelled |= _body.CanInsertOrgan(args.Part, ent.Comp.OrganSlot) ^ !ent.Comp.Inverse;
+        if (ent.Comp.Inverse ? valid : !valid)
+            args.Cancelled = true;
     }
 
     private void OnPartRemovedConditionValid(Entity<SurgeryPartRemovedConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        // First check if the part can have a slot for attachment
         if (!_body.CanAttachToSlot(args.Part, ent.Comp.Connection))
         {
             args.Cancelled = true;
             return;
         }
 
-        // Get any existing body parts of the specified type/symmetry
-        var results = _body.GetBodyChildrenOfType(args.Body, ent.Comp.Part, symmetry: ent.Comp.Symmetry);
-
-        // If there are no existing parts of this type, allow the surgery (return without cancelling)
+        var results = _body.GetBodyChildrenOfType(args.Body, ent.Comp.Part, symmetry: ent.Comp.Symmetry).ToList();
         if (results is not { } || !results.Any())
             return;
 
-        // If there are existing parts but none have the reattached component, cancel the surgery
         if (!results.Any(part => HasComp<BodyPartReattachedComponent>(part.Id)))
             args.Cancelled = true;
     }
@@ -293,21 +216,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         if ((!ent.Comp.Inverse && hasMarking) || (ent.Comp.Inverse && !hasMarking))
             args.Cancelled = true;
-    }
-
-    private void OnPartConditionValid(Entity<SurgeryPartConditionComponent> ent, ref SurgeryValidEvent args)
-    {
-        if (!TryComp<BodyPartComponent>(args.Part, out var bodyPart) ||
-            bodyPart.PartType != ent.Comp.Part ||
-            (ent.Comp.Symmetry.HasValue && bodyPart.Symmetry != ent.Comp.Symmetry))
-        {
-            if (!ent.Comp.Inverse)
-                args.Cancelled = true;
-        }
-        else if (ent.Comp.Inverse)
-        {
-            args.Cancelled = true;
-        }
     }
 
     /*private void OnRemoveLarva(Entity<SurgeryRemoveLarvaComponent> ent, ref SurgeryCompletedEvent args)
@@ -387,9 +295,5 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("surgery-error-laying"), user, user);
 
         return false;
-    }
-
-    protected virtual void RefreshUI(EntityUid body)
-    {
     }
 }

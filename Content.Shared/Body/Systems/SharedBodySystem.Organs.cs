@@ -6,8 +6,6 @@ using Content.Shared.Body.Part;
 using Robust.Shared.Containers;
 
 // Shitmed Change
-
-using Content.Shared.Damage;
 using Content.Shared._Shitmed.BodyEffects;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared.Damage.Components;
@@ -44,11 +42,16 @@ public partial class SharedBodySystem
         if (organEnt.Comp.Body is not null)
         {
         // Shitmed Change Start
+            organEnt.Comp.OriginalBody = organEnt.Comp.Body;
             var addedInBodyEv = new OrganAddedToBodyEvent(bodyUid, parentPartUid);
             RaiseLocalEvent(organEnt, ref addedInBodyEv);
             var organEnabledEv = new OrganEnableChangedEvent(true);
             RaiseLocalEvent(organEnt, ref organEnabledEv);
         }
+
+        if (TryComp(parentPartUid, out DamageableComponent? damageable)
+            && damageable.TotalDamage > 200)
+            TrySetOrganUsed(organEnt, true, organEnt.Comp);
         // Shitmed Change End
 
         Dirty(organEnt, organEnt.Comp);

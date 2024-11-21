@@ -123,7 +123,7 @@ binds:
 - function: ShuttleBrake
   type: State
   key: Space
-# Camera
+# Camera - Shitmed Change Start
 - function: CameraRotateLeft
   type: State
   key: NumpadNum7
