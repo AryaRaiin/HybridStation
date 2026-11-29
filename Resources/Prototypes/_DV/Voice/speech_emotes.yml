@@ -1,4 +1,4 @@
-# Harpy
+ # Harpy
 - type: emote
   id: HarpyHonk
   name: delta-chat-emote-name-honk
@@ -11,11 +11,11 @@
     components:
     - BorgChassis
   chatMessages: [honks.]
-  chatTriggers:
-    - honk
-    - honks
-    - honking
-    - honked
+#  chatTriggers: HS disabled due to conflicts with cyborg noises.
+#    - honk
+#    - honks
+#    - honking
+#    - honked
 
 - type: emote
   id: HarpyRing
@@ -83,11 +83,11 @@
     components:
     - BorgChassis
   chatMessages: [beeps.]
-  chatTriggers:
-    - beep
-    - beeps
-    - beeping
-    - beeped
+#  chatTriggers: HS disabled due to conflicts with cyborg noises.
+#    - beep
+#    - beeps
+#    - beeping
+#    - beeped
 
 - type: emote
   id: HarpyRev

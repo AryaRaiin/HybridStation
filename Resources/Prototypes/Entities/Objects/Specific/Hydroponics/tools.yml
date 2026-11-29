@@ -176,7 +176,7 @@
   - type: GenericVisualizer
     visuals:
       enum.ToggleVisuals.Toggled:
-        enum.ToggleVisuals.Layer:
+        enum.ToggleableVisuals.Layer: # HS
           True: { visible: True }
           False: { visible: False }
   # DeltaV END

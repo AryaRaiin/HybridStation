@@ -109,7 +109,7 @@
         - !type:ReagentCondition
           reagent: NaturalLetoferol
           min: 15
-        - !type:HasTag
+        - !type:TagCondition # HS
           tag: Humanoid
       - !type:Polymorph
         prototype: LetoferolMutationBeastNatural
@@ -117,7 +117,7 @@
         - !type:ReagentCondition
           reagent: NaturalLetoferol
           min: 10 # less for non-humanoids
-        - !type:HasTag
+        - !type:TagCondition # HS
           tag: Humanoid
           invert: true
       - !type:PopupMessage

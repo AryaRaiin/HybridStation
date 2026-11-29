@@ -6790,22 +6790,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 24.5,11.5
       parent: 179
-- proto: ShipVoucherNfsdBailiff
-  entities:
-  - uid: 1291
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -3.7517176,-10.459884
-      parent: 179
-- proto: ShipVoucherNfsdSergeant
-  entities:
-  - uid: 1290
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -3.2517176,-10.459884
-      parent: 179
 - proto: ShipyardRCD
   entities:
   - uid: 1248

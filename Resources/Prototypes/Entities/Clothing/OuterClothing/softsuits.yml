@@ -58,7 +58,7 @@
     slot: head
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {} # HS
   - type: Tag
     tags:
     - CorgiWearable
@@ -167,7 +167,7 @@
     speed: 360
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {} # HS
   - type: Tag
     tags:
     - CorgiWearable

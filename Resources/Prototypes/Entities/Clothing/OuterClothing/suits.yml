@@ -137,7 +137,7 @@
     slot: head
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {} # HS
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
   - type: HideLayerClothing
@@ -197,7 +197,7 @@
     fitsInCharger: false
   - type: ContainerContainer
     containers:
-      cell_slot: !type:ContainerSlot
+      cell_slot: !type:Container {} # HS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -258,7 +258,7 @@
     sprite: Clothing/OuterClothing/Suits/monkey.rsi
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {} # HS
   - type: ProtectedFromStepTriggers
     slots: WITHOUT_POCKET
 
@@ -278,7 +278,7 @@
     clothingPrototype: ClothingHeadHatHoodIan
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {} # HS
   - type: Construction
     graph: ClothingOuterSuitIan
     node: suit
@@ -308,7 +308,7 @@
     clothingPrototype: ClothingHeadHatHoodCarp
   - type: ContainerContainer
     containers:
-      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {} # HS
   - type: HideLayerClothing
     slots:
     - Tail

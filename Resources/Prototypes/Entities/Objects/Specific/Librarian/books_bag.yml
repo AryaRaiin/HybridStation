@@ -11,7 +11,7 @@
       - state: icon
       - state: icon-on
         visible: False
-        map: [ "enum.ToggleVisuals.Layer" ]
+        map: [ "enum.ToggleableVisuals.Layer" ] # HS
       # End Frontier
     - type: Clothing
       sprite: Objects/Specific/Library/Equipment/books_bag.rsi
@@ -55,7 +55,7 @@
     - type: GenericVisualizer
       visuals:
         enum.ToggleVisuals.Toggled:
-          enum.ToggleVisuals.Layer:
+          enum.ToggleableVisuals.Layer:
             True: { visible: True }
             False: { visible: False }
     # End Frontier Additions

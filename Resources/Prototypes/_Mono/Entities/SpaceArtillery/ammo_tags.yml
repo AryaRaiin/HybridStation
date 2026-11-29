@@ -82,3 +82,7 @@
 
 - type: Tag
   id: LightFighterOrdinance
+
+# HS: Shotgun
+- type: Tag
+  id: ShellShotgun12_gaugeLight

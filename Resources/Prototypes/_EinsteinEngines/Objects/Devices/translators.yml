@@ -14,12 +14,12 @@
       - state: translator
         shader: unshaded
         visible: false
-        map: [ "enum.ToggleVisuals.Layer", "enum.PowerDeviceVisualLayers.Powered" ]
+        map: [ "enum.ToggleableVisuals.Layer", "enum.PowerDeviceVisualLayers.Powered" ] # HS
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.ToggleVisuals.Toggled:
-        enum.ToggleVisuals.Layer:
+        enum.ToggleableVisuals.Layer: # HS
           True: { visible: true }
           False: { visible: false }
   - type: HandheldTranslator

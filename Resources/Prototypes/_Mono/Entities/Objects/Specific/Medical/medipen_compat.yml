@@ -1,0 +1,16 @@
+# HS: Created new Monolith-specific type of medipen to avoid modifying upstreamm medipens.
+- type: entity
+  parent: [EmergencyMedipen]
+  id: MonoSurvivalEmergencyMedipen
+  components:
+  - type: Tag
+    tags:
+    - SurvivalBox
+
+- type: entity
+  parent: [SpaceMedipen]
+  id: MonoSurvivalSpaceMedipen
+  components:
+  - type: Tag
+    tags:
+    - SurvivalBox

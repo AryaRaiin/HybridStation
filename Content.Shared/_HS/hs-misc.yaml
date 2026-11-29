@@ -56,16 +56,16 @@ file: Resources/Prototypes/Entities/Objects/Devices/pinpointer.yml
 #       lingering: true
 #       count: 0
 #   - type: entity
-#     parent: SheetPlastic 
-#     id: SheetPlasticLingering0 
+#     parent: SheetPlastic
+#     id: SheetPlasticLingering0
 #     suffix: Lingering, 0
 #     components:
 #     - type: Stack
 #       lingering: true
 #       count: 0
 #   - type: entity
-#     parent: SheetPlasteel 
-#     id: SheetPlasteelLingering0 
+#     parent: SheetPlasteel
+#     id: SheetPlasteelLingering0
 #     suffix: Lingering, 0
 #     components:
 #     - type: Stack
@@ -187,8 +187,6 @@ file: Resources/Prototypes/Loadouts/Miscellaneous/survival.yml
     effects:
       - !type:SpeciesLoadoutEffect
         species:
-        - Protogen
-        - Yowie # Goobstation
         - Tajaran # Goobstation
 
 --- ###TODO: ensure non-match gets added

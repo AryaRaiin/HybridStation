@@ -250,30 +250,30 @@
     maxCount: 20
     table: !type:NestedSelector
       tableId: SalvageEquipmentSpawnerValuable
-- !type:MobsDunGen
-  minCount: 1
-  maxCount: 2
-  contents: DunGenSpawnMobBloodCultistPriest # HS
-- !type:MobsDunGen
-  minCount: 1
-  maxCount: 2
-  contents: DunGenSpawnMobBloodCultistAcolyte # HS
-- !type:MobsDunGen
-  minCount: 1
-  maxCount: 2
-  contents: DunGenSpawnMobBloodCultistZealotMelee # HS
-- !type:MobsDunGen
-  minCount: 1
-  maxCount: 2
-  contents: DunGenSpawnMobBloodCultistZealotRanged # HS
-- !type:MobsDunGen
-  minCount: 1
-  maxCount: 2
-  contents: DunGenSpawnMobBloodCultistCaster # HS
-- !type:MobsDunGen
-  minCount: 0
-  maxCount: 1
-  contents: DunGenSpawnMobBloodCultistAscended # HS
+  - !type:MobsDunGen
+    minCount: 1
+    maxCount: 2
+    contents: DunGenSpawnMobBloodCultistPriest # HS
+  - !type:MobsDunGen
+    minCount: 1
+    maxCount: 2
+    contents: DunGenSpawnMobBloodCultistAcolyte # HS
+  - !type:MobsDunGen
+    minCount: 1
+    maxCount: 2
+    contents: DunGenSpawnMobBloodCultistZealotMelee # HS
+  - !type:MobsDunGen
+    minCount: 1
+    maxCount: 2
+    contents: DunGenSpawnMobBloodCultistZealotRanged # HS
+  - !type:MobsDunGen
+    minCount: 1
+    maxCount: 2
+    contents: DunGenSpawnMobBloodCultistCaster # HS
+  - !type:MobsDunGen
+    minCount: 0
+    maxCount: 1
+    contents: DunGenSpawnMobBloodCultistAscended # HS
   # - !type:MobsDunGen # Dies to barotrauma - equip it for space if you want this restored
   #   minCount: 1
   #   maxCount: 1
