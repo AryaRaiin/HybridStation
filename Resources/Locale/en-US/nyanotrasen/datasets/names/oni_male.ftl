@@ -1,0 +1,17 @@
+names-oni-male-dataset-1 = Kiyoshi #陽
+names-oni-male-dataset-2 = Satoshi #明
+names-oni-male-dataset-3 = Teru #光
+names-oni-male-dataset-4 = Hiroshi
+names-oni-male-dataset-5 = Takashi #天
+names-oni-male-dataset-6 = Eeichi #永一
+names-oni-male-dataset-7 = Eeichirou #永一朗
+names-oni-male-dataset-8 = Kyousaburou
+names-oni-male-dataset-9 = Tsutomu
+names-oni-male-dataset-10 = Tsuyoshi
+names-oni-male-dataset-11 = Kenshi
+names-oni-male-dataset-12 = Kenji
+names-oni-male-dataset-13 = Kenichi
+names-oni-male-dataset-14 = Susumu
+names-oni-male-dataset-15 = Kyounosuke
+names-oni-male-dataset-16 = Suisei #Mars
+names-oni-male-dataset-17 = Shuten #Reference
