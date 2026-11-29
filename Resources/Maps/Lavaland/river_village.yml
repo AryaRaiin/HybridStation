@@ -6357,7 +6357,7 @@ entities:
     - type: Transform
       pos: 46.5,22.5
       parent: 1
-- proto: PosterLegit12Gauge
+- proto: PosterLegit12_gauge
   entities:
   - uid: 1379
     components:

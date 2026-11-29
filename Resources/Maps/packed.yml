@@ -74262,7 +74262,7 @@ entities:
     - type: Transform
       pos: 40.5,-2.5
       parent: 2
-- proto: PosterLegit12Gauge
+- proto: PosterLegit12_gauge
   entities:
   - uid: 4398
     components:

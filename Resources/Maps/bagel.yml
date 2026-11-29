@@ -116344,7 +116344,7 @@ entities:
       parent: 60
     - type: Fixtures
       fixtures: {}
-- proto: PosterLegit12Gauge
+- proto: PosterLegit12_gauge
   entities:
   - uid: 2172
     components:
