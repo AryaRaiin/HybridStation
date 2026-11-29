@@ -58,7 +58,7 @@
   - type: Sprite
     scale: 1.2, 1.2
 # endregion Base Deposits
-  
+
 # region Standard Deposits
 - type: entity
   parent: BaseGasDeposit
@@ -473,25 +473,24 @@
       - state: screen
         shader: unshaded
         visible: false
-        map: ["enum.ToggleVisuals.Layer"]
+        map: ["enum.ToggleableVisuals.Layer"] # HS
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.ToggleVisuals.Toggled:
-        enum.ToggleVisuals.Layer:
+        enum.ToggleableVisuals.Layer: # HS
           True: { visible: true }
           False: { visible: false }
       enum.GasDepositScannerVisuals.Enabled:
-        enum.ToggleVisuals.Layer:
+        enum.ToggleableVisuals.Layer: # HS
           True: { state: data, visible: true }
           False: { state: screen }
   - type: ItemToggle
   - type: ProximityBeeper
   - type: ProximityDetector
     range: 20
-    criteria:
-      components:
-      - GasDeposit
+    components:
+    - type: GasDeposit # HS
   - type: Beeper
     isMuted: true
     minBeepInterval: 0.15

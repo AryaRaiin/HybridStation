@@ -1,27 +1,27 @@
 # vocal emotes
-- type: emote
-  id: Hiss
-  category: Vocal
-  name: Hiss
-  icon: Interface/Actions/scream.png
-  available: false
-  whitelist:
-    components:
-    - Vocal
-  blacklist:
-    components:
-    - BorgChassis
-  chatMessages: [hisses.]
-  chatTriggers:
-    - hiss
-    - hisses
-    - hiss.
-    - hisses.
-    - hisses!
-    - hissing
-    - hissed
-    - hissing.
-    - hissed.
+#- type: emote
+#  id: Hiss
+#  category: Vocal
+#  name: Hiss
+#  icon: Interface/Actions/scream.png
+#  available: false
+#  whitelist:
+#    components:
+#    - Vocal
+#  blacklist:
+#    components:
+#    - BorgChassis
+#  chatMessages: [hisses.]
+#  chatTriggers:
+#    - hiss
+#    - hisses
+#    - hiss.
+#    - hisses.
+#    - hisses!
+#    - hissing
+#    - hissed
+#    - hissing.
+#    - hissed.
 
 - type: emote
   id: Meow

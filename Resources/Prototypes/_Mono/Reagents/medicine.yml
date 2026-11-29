@@ -25,9 +25,6 @@
             Brute: -0.5
       - !type:HealthChange
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: Yowie
-          shouldHave: false
         - !type:ReagentCondition
           reagent: Celoxradine
           min: 15
@@ -37,9 +34,6 @@
             Poison: 2.0
       - !type:Vomit
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: Yowie
-          shouldHave: false
         - !type:ReagentCondition
           reagent: Celoxradine
           min: 30
@@ -74,9 +68,6 @@
             Cold: 1.25
       - !type:HealthChange
         conditions:
-        - !type:MetabolizerTypeCondition # Goobstation - Yowie
-          type: Yowie
-          shouldHave: false
         - !type:ReagentCondition
           reagent: Rhymatine
           min: 10
@@ -118,9 +109,6 @@
             Toxin: -5
       - !type:HealthChange
         conditions:
-        - !type:MetabolizerTypeCondition # Goobstation - Yowie
-          type: Yowie
-          shouldHave: false
         - !type:ReagentCondition
           reagent: Mesotaxinide
           min: 17.5

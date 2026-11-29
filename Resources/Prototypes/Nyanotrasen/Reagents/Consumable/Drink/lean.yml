@@ -36,5 +36,6 @@
       - !type:Vomit
         conditions:
           - !type:ReagentCondition
+            reagent: Lean # HS
             min: 60
         probability: 0.2

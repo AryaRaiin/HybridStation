@@ -3,17 +3,6 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# 1 Cost
-
-- type: trait
-  id: BoganAccent
-  name: trait-bogan-accent-name
-  description: trait-bogan-accent-desc
-  category: SpeechTraits
-  cost: 1
-  components:
-    - type: BoganAccent
-
 # 1 Cost - Languages
 
 - type: trait

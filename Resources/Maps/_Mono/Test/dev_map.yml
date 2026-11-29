@@ -7413,22 +7413,6 @@ entities:
           friction: 0.4
     - type: ApcPowerReceiver
       powerLoad: 0
-- proto: ShipVoucherNfsdBailiff
-  entities:
-  - uid: 1084
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -3.7517176,-10.459884
-      parent: 2
-- proto: ShipVoucherNfsdSergeant
-  entities:
-  - uid: 1085
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -3.2517176,-10.459884
-      parent: 2
 - proto: ShipyardRCD
   entities:
   - uid: 1086

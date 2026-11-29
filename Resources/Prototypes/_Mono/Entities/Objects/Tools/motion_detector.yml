@@ -26,11 +26,11 @@
     - state: detector-o
       shader: unshaded
       visible: false
-      map: ["enum.ToggleVisuals.Layer"]
+      map: ["enum.ToggleableVisuals.Layer"] # HS
   - type: GenericVisualizer
     visuals:
       enum.ToggleVisuals.Toggled:
-        enum.ToggleVisuals.Layer:
+        enum.ToggleableVisuals.Layer: # HS
           True: { visible: true }
           False: { visible: false }
   - type: ItemToggle
@@ -45,11 +45,11 @@
         volume: -10
         maxDistance: 1
   - type: ProximityDetector
-    criteria:
-      components:
-      - MindContainer
-      - Damageable
     range: 15
+    updateCooldown: 0.5 # HS
+    components:
+    - type: MindContainer # HS
+    - type: Damageable # HS
     updateRate: 0.5
   - type: ProximityBeeper
   - type: MotionDetectorIgnoreHolder

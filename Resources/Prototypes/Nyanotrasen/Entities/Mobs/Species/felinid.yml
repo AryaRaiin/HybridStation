@@ -86,7 +86,7 @@
     - reagents: [ Water, SpaceCleaner ]
       methods: [ Touch ]
       effects:
-      - !type:WashCreamPieReaction
+      - !type:WashCreamPie # HS
     - reagents: [ Water ]
       methods: [ Touch ]
       effects:

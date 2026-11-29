@@ -15,6 +15,8 @@
 
   - !type:DungeonEntranceDunGen
     count: 2
+    tile: FloorSteel # HS
+    contents: BaseAirlock # HS
 
   - !type:RoomEntranceDunGen
 
@@ -28,8 +30,12 @@
 
   - !type:JunctionDunGen
     width: 1
+    tile: FloorSteel # HS
+    contents: BaseAirlock # HS
 
   - !type:JunctionDunGen
+    tile: FloorSteel # HS
+    contents: BaseAirlock # HS
 
   - !type:AutoCablingDunGen
 

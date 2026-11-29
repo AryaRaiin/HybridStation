@@ -1,5 +1,6 @@
 - type: entity
   id: ActionClothingSeal
+  parent: BaseAction # HS
   name: Seal clothing
   description: Seals your current clothing.
   categories: [ HideSpawnMenu ]

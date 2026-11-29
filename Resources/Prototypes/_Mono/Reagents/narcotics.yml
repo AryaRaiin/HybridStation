@@ -48,6 +48,7 @@
         probability: 0.2
         conditions:
         - !type:ReagentCondition
+          reagent: Fentanyl # HS
           max: 20
       - !type:Drunk
         slurSpeech: true
@@ -57,15 +58,18 @@
         probability: 0.05
         conditions:
         - !type:ReagentCondition
+          reagent: Fentanyl # HS
           min: 5
       - !type:Drunk
         boozePower: 15
         conditions:
         - !type:ReagentCondition
+          reagent: Fentanyl # HS
           min: 5
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition
+          reagent: Fentanyl # HS
           min: 6.5
         damage:
           types:

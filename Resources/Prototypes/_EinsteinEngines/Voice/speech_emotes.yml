@@ -9,7 +9,7 @@
   name: chat-emote-name-deathgasp
   icon: Interface/Emotes/deathgasp.png
   chatMessages: ["chat-emote-msg-deathgasp-silicon"]
-  whitelist: # Mono - IPC's, borgs, protogens
+  whitelist: # Mono - IPC's, borgs
     components:
     - Silicon
     - BorgChassis
@@ -21,7 +21,7 @@
   name: chat-emote-name-whirr
   category: Vocal
   chatMessages: [ whirrs ]
-  whitelist: # Mono - IPC's, borgs, protogens
+  whitelist: # Mono - IPC's, borgs
     components:
     - Silicon
     - BorgChassis
