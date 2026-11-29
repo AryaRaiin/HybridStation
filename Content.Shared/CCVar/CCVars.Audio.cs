@@ -61,9 +61,9 @@ public sealed partial class CCVars
             CVarDef.Create("audio.interface_volume", 0.50f, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     /// <summary>
-    ///     Lobby music collection string
+    ///     Lobby music collection string, HS changed to Mono
     /// </summary>
     [CVarControl(AdminFlags.VarEdit)]
     public static readonly CVarDef<string> LobbyMusicCollection =
-        CVarDef.Create("audio.lobby_music_collection", "LobbyMusic", CVar.REPLICATED | CVar.SERVER);
+        CVarDef.Create("audio.lobby_music_collection", "MonoLobbyMusic", CVar.REPLICATED | CVar.SERVER);
 }
