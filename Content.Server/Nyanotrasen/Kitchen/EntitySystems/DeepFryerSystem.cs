@@ -125,6 +125,8 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
         SubscribeLocalEvent<DeepFriedComponent, ExaminedEvent>(OnExamineFried);
         SubscribeLocalEvent<DeepFriedComponent, PriceCalculationEvent>(OnPriceCalculation);
         SubscribeLocalEvent<DeepFriedComponent, FoodSlicedEvent>(OnSliceDeepFried);
+
+        SubscribeLocalEvent<DeepFryerComponent, MapInitEvent>(OnMapInitDeepFryer); // HS
     }
 
     private void UpdateUserInterface(EntityUid uid, DeepFryerComponent component)
@@ -436,17 +438,13 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
 
         component.Solution =
             _solutionContainerSystem.EnsureSolution(uid, component.SolutionName, out var solutionExisted);
+    }
 
-        if (!solutionExisted)
-            _sawmill.Warning(
-                $"{ToPrettyString(uid)} did not have a {component.SolutionName} solution container. It has been created.");
-
-        // TODO: Verify this is functioning as expected for when reagents are inside the deep fryer, not sure if this worked before due to previous comment.
+    // HS START: Solution containers aren't ready at ComponentInit (OnInitDeepFryer), so fill them on MapInit instead.
+    private void OnMapInitDeepFryer(EntityUid uid, DeepFryerComponent component, MapInitEvent args)
+    {
         if (!_solutionContainerSystem.TryGetSolution(uid, component.SolutionName, out var solutionEntity))
-        {
-            _sawmill.Warning($"Could not find solution {component.SolutionName} on {ToPrettyString(uid)}.");
             return;
-        }
 
         foreach (var reagent in component.Solution.Contents.ToArray())
         {
@@ -459,6 +457,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
             }
         }
     }
+    // HS END
 
     /// <summary>
     ///     Make sure the UI and interval tracker are updated anytime something
