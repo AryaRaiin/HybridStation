@@ -145,17 +145,6 @@
     nameFormat: name-format-standard
 
 - type: entity
-  parent: MobYowie
-  id: MobYowieRandom
-  name: Urist McYow
-  suffix: Random Appearance
-  components:
-  - type: RandomHumanoidAppearance
-  - type: RandomMetadata
-    nameSegments:
-    - NamesYowieMale
-
-- type: entity
   parent: MobVox
   id: MobVoxRandom
   name: Uristiti McVox
@@ -204,19 +193,6 @@
     - NamesFirst
     - NamesLast
     nameFormat: name-format-standard
-
-- type: entity
-  parent: MobProtogen
-  id: MobProtogenRandom
-  name: Urist McHardDrive
-  suffix: Random Appearance
-  components:
-  - type: RandomHumanoidAppearance
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFirst
-    - NamesLast
-    nameFormat: name-format-standard # mono end
 
 - type: entity
   parent: MobTajaran

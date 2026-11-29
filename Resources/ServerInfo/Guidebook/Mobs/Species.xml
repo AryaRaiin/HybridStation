@@ -30,16 +30,9 @@
     <GuideEntityEmbed Entity="MobOni" Caption="Oni"/>
     <GuideEntityEmbed Entity="MobChitinid" Caption="Chitinid"/>
   </Box>
-
-  # Monolith specific species
-  <Box>
-    <GuideEntityEmbed Entity="MobProtogen" Caption="Protogen"/>
-  </Box>
-
   # Goobstation specific species
   <Box>
     <GuideEntityEmbed Entity="MobTajaran" Caption="Tajaran"/>
-    <GuideEntityEmbed Entity="MobYowie" Caption="Yowie"/>
   </Box>
   <Box>
     <GuideEntityEmbed Entity="MobVulpkanin" Caption="Vulpkanin"/>

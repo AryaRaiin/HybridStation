@@ -1,6 +1,3 @@
-trait-bogan-accent-name = Bogan accent
-trait-bogan-accent-desc = Oi! You speaking like a Yowie!
-
 # Physical
 trait-prybar-prosthetics-name = Prybar Prosthetics
 trait-prybar-prosthetics-desc = Your arms have been reinforced with steel and hydraulics. You can force your way out of some unpleasant situations.

@@ -105,15 +105,6 @@
 
 - type: entity
   parent: MonkeyCube
-  id: YowieCube
-  name: yowie cube
-  components:
-  - type: Rehydratable
-    possibleSpawns:
-    - MobYowieRandom
-
-- type: entity
-  parent: MonkeyCube
   id: VoxCube
   name: vox cube
   components:
@@ -148,14 +139,6 @@
     possibleSpawns:
     - MobChitinidRandom
 
-- type: entity
-  parent: MonkeyCube
-  id: ProtogenCube
-  name: protogen cube
-  components:
-  - type: Rehydratable
-    possibleSpawns:
-    - MobProtogenRandom # mono end
 - type: entity
   parent: MonkeyCube
   id: TajaranCube

@@ -24,11 +24,9 @@
     - Vulpkanin
     - Harpy
     - Rodentia
-    - Protogen # Mono
     - Chitinid # DeltaV
     - Resomi # Goob
     - IPC # Goob
-    - Yowie # Goob
     - Tajaran # Goob
 
 - type: loadoutEffectGroup
@@ -49,7 +47,6 @@
     - Vulpkanin
     - Harpy
     - Rodentia
-    - Protogen # Mono
     - Chitinid # DeltaV
     - Resomi # Goob
     - IPC # Goob
