@@ -33,8 +33,8 @@ public sealed partial class ReagentCondition : EntityConditionBase<ReagentCondit
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
     {
-        if (!prototype.Resolve(Reagent, out var reagentProto))
-            return String.Empty;
+        if (string.IsNullOrEmpty(Reagent.Id) || !prototype.Resolve(Reagent, out var reagentProto)) // HS: Added guard against unset reagents.
+            return string.Empty;
 
         return Loc.GetString("entity-condition-guidebook-reagent-threshold",
             ("reagent", reagentProto.LocalizedName),
