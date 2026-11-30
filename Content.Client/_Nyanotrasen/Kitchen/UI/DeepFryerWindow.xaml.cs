@@ -6,7 +6,7 @@ using Robust.Client.UserInterface.CustomControls;
 using Robust.Client.UserInterface.XAML;
 using System.Numerics; // HS
 
-namespace Content.Client.Nyanotrasen.Kitchen.UI
+namespace Content.Client._Nyanotrasen.Kitchen.UI
 {
     [GenerateTypedNameReferences]
     [Access(typeof(DeepFryerBoundUserInterface))]
