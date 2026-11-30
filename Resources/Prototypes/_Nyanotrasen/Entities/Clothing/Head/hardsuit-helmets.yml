@@ -6,9 +6,9 @@
   description: An advanced hardsuit helmet designed for work in special operations.
   components:
   - type: Sprite
-    sprite: Nyanotrasen/Clothing/Head/ReverseEngineering/syndicate.rsi
+    sprite: _Nyanotrasen/Clothing/Head/ReverseEngineering/syndicate.rsi
   - type: Clothing
-    sprite: Nyanotrasen/Clothing/Head/ReverseEngineering/syndicate.rsi
+    sprite: _Nyanotrasen/Clothing/Head/ReverseEngineering/syndicate.rsi
 
 - type: entity
   parent: ClothingHeadHelmetHardsuitCybersun
@@ -18,6 +18,6 @@
   description: An assault hardsuit helmet featuring a top-secret translucent polymer.
   components:
   - type: Sprite
-    sprite: Nyanotrasen/Clothing/Head/ReverseEngineering/juggernaut.rsi
+    sprite: _Nyanotrasen/Clothing/Head/ReverseEngineering/juggernaut.rsi
   - type: Clothing
-    sprite: Nyanotrasen/Clothing/Head/ReverseEngineering/juggernaut.rsi
+    sprite: _Nyanotrasen/Clothing/Head/ReverseEngineering/juggernaut.rsi

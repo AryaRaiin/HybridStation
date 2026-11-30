@@ -1,9 +1,9 @@
 - type: soundCollection
   id: HarpyScreams
   files:
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_scream1.ogg
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_scream3.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_scream1.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_scream2.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_scream3.ogg
     - /Audio/Animals/monkey_scream.ogg
     - /Audio/Voice/Human/malescream_1.ogg
     - /Audio/Voice/Human/malescream_2.ogg
@@ -38,8 +38,8 @@
 - type: soundCollection
   id: HarpyHisses
   files:
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_hiss1.ogg
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_hiss2.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_hiss1.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_hiss2.ogg
     # - /Audio/Weapons/ebladeon.ogg # Frontier
     # - /Audio/Weapons/eblade1.ogg # Frontier
     - /Audio/Items/hiss.ogg
@@ -77,22 +77,22 @@
 - type: soundCollection
   id: HarpyMeows
   files:
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_meow3.ogg
     - /Audio/Items/Toys/meow1.ogg
     - /Audio/Animals/cat_meow.ogg
 
 - type: soundCollection
   id: HarpyMews
   files:
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_mew1.ogg
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_mew2.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_mew1.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_mew2.ogg
 
 - type: soundCollection
   id: HarpyGrowls
   files:
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_growl1.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_growl1.ogg
     - /Audio/Animals/bear.ogg
     - /Audio/_DV/Voice/Vulpkanin/dog_growl1.ogg
     - /Audio/_DV/Voice/Vulpkanin/dog_growl2.ogg
@@ -104,7 +104,7 @@
 - type: soundCollection
   id: HarpyPurrs
   files:
-    - /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
+    - /Audio/_Nyanotrasen/Voice/Felinid/cat_purr1.ogg
     # - /Audio/Mecha/sound_mecha_hydraulic.ogg # Frontier
 
 - type: soundCollection

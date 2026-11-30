@@ -13,17 +13,17 @@
       "Slap": {36: 0}
       "Slap (XTra Funky)": {37: 0}
   - type: Sprite
-    sprite: Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
+    sprite: _Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
     state: icon
   - type: Item
     size: Normal
-    sprite: Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
+    sprite: _Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
   - type: Tag
     tags:
     - StringInstrument
   - type: MeleeWeapon
     soundHit:
-      path: /Audio/Nyanotrasen/Weapons/electricguitarhit.ogg
+      path: /Audio/_Nyanotrasen/Weapons/electricguitarhit.ogg
     damage:
       types:
         Blunt: 7
@@ -45,17 +45,17 @@
       "Slap": {36: 0}
       "Slap (XTra Funky)": {37: 0}
   - type: Sprite
-    sprite: Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
+    sprite: _Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
     state: icon
   - type: Item
     size: Normal
-    sprite: Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
+    sprite: _Nyanotrasen/Objects/Fun/Instruments/rickenbacker.rsi
   - type: Tag
     tags:
     - StringInstrument
   - type: MeleeWeapon
     soundHit:
-      path: /Audio/Nyanotrasen/Weapons/electricguitarhit.ogg
+      path: /Audio/_Nyanotrasen/Weapons/electricguitarhit.ogg
     bluntStaminaDamageFactor: 4.5
     attackRate: 1.25
     range: 1.85

@@ -37,7 +37,7 @@
   id: UplinkSamurai
   name: uplink-samurai-bundle-name
   description: uplink-samurai-bundle-desc
-  icon: { sprite: Nyanotrasen/Clothing/OuterClothing/Armor/touseigusoku.rsi, state: icon }
+  icon: { sprite: _Nyanotrasen/Clothing/OuterClothing/Armor/touseigusoku.rsi, state: icon }
   productEntity: ClothingBackpackDuffelSyndicateBundleSamurai
   cost:
     Telecrystal: 30

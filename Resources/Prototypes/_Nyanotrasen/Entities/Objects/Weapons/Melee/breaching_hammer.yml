@@ -16,7 +16,7 @@
   description: A large, heavy hammer with a long handle, used for breaking stones or other heavy material such as the skulls of violent criminals, also perfect for forcing your way trough airlocks.
   components:
   - type: Sprite
-    sprite: Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
+    sprite: _Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
     state: icon
   - type: Item
     size: Huge
@@ -42,7 +42,7 @@
   - type: Prying
   - type: ToolTileCompatible
   - type: Clothing
-    sprite: Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
+    sprite: _Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
     quickEquip: false
     slots:
     - back

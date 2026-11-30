@@ -4,7 +4,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Nyanotrasen/Objects/Consumable/Drinks/oil_jar.rsi
+    sprite: _Nyanotrasen/Objects/Consumable/Drinks/oil_jar.rsi
     state: icon
     layers:
       - state: icon

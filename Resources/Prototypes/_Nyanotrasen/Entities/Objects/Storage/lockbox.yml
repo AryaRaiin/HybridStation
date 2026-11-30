@@ -5,7 +5,7 @@
   description: A lockbox secured by an access reader.
   components:
   - type: Sprite
-    sprite: Nyanotrasen/Objects/Storage/lockbox.rsi
+    sprite: _Nyanotrasen/Objects/Storage/lockbox.rsi
     layers:
     - state: icon
     - state: locked

@@ -4,7 +4,7 @@
   id: FloorTileItemGrassDark
   components:
   - type: Sprite
-    sprite: /Textures/Nyanotrasen/Objects/Tiles/tiles.rsi
+    sprite: /Textures/_Nyanotrasen/Objects/Tiles/tiles.rsi
     state: grassdark
   - type: Item
     heldPrefix: grassdark
@@ -20,7 +20,7 @@
   id: FloorTileItemGrassLight
   components:
   - type: Sprite
-    sprite: /Textures/Nyanotrasen/Objects/Tiles/tiles.rsi
+    sprite: /Textures/_Nyanotrasen/Objects/Tiles/tiles.rsi
     state: grasslight
   - type: Item
     heldPrefix: grasslight
@@ -36,7 +36,7 @@
   id: FloorTileItemDirt
   components:
   - type: Sprite
-    sprite: /Textures/Nyanotrasen/Objects/Tiles/tiles.rsi
+    sprite: /Textures/_Nyanotrasen/Objects/Tiles/tiles.rsi
     state: dirt
   - type: Item
     heldPrefix: dirt
@@ -52,7 +52,7 @@
   id: FloorTileItemBedrock
   components:
   - type: Sprite
-    sprite: /Textures/Nyanotrasen/Objects/Tiles/tiles.rsi
+    sprite: /Textures/_Nyanotrasen/Objects/Tiles/tiles.rsi
     state: bedrock
   - type: Item
     heldPrefix: bedrock
