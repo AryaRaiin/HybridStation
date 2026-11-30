@@ -105,6 +105,8 @@
   components:
   - type: Sprite
     sprite: _NF/Objects/Consumable/Drinks/condiment_cup.rsi
+    layers:
+    - state: icon-0
   - type: Clothing
     sprite: _NF/Clothing/Head/Hats/condiment_cup.rsi
   - type: CondimentCup
