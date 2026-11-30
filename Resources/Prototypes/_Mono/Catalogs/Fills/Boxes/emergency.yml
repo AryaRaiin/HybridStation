@@ -52,8 +52,8 @@
   - type: StorageFill
     contents:
       - id: DoubleEmergencyOxygenTankFilled
-      - id: SpaceMedipen
-      - id: EmergencyMedipen
+      - id: MonoSurvivalSpaceMedipen
+      - id: MonoSurvivalEmergencyMedipen
       - id: Flare
         amount: 2
       - id: MonoMRE # Mono - replace PSB and water bottle w/ MRE
