@@ -7,10 +7,10 @@
   components:
   - type: Sprite
     netsync: false
-    sprite: Nyanotrasen/Objects/Specific/Chapel/amphorae.rsi
+    sprite: _Nyanotrasen/Objects/Specific/Chapel/amphorae.rsi
   - type: Item
     size: Small
-    sprite: Nyanotrasen/Objects/Specific/Chapel/amphorae.rsi
+    sprite: _Nyanotrasen/Objects/Specific/Chapel/amphorae.rsi
   - type: StaticPrice
     price: 50
   - type: SolutionContainerManager

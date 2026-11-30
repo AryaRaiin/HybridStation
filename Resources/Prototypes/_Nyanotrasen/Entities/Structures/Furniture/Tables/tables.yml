@@ -5,9 +5,9 @@
   description: A classic wooden table. Extra robust.
   components:
   - type: Sprite
-    sprite: Nyanotrasen/Structures/Furniture/Tables/rwood.rsi
+    sprite: _Nyanotrasen/Structures/Furniture/Tables/rwood.rsi
   - type: Icon
-    sprite: Nyanotrasen/Structures/Furniture/Tables/rwood.rsi
+    sprite: _Nyanotrasen/Structures/Furniture/Tables/rwood.rsi
   - type: Damageable
     damageModifierSet: Wood
   - type: Destructible

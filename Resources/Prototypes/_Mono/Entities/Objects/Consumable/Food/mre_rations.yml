@@ -40,7 +40,7 @@
   components:
   - type: Item
   - type: Sprite
-    sprite: Nyanotrasen/Objects/Consumable/Food/ration.rsi
+    sprite: _Nyanotrasen/Objects/Consumable/Food/ration.rsi
     netsync: false
   - type: SolutionContainerManager
     solutions:

@@ -31,7 +31,7 @@
       - Prying
   - type: ToolTileCompatible
   - type: Clothing
-    sprite: Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
+    sprite: _Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
     quickEquip: false
     slots:
     - back

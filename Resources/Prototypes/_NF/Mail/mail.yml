@@ -1964,7 +1964,7 @@
   suffix: cosplay-arc
   components:
   - type: Mail
-    openSound: /Audio/Nyanotrasen/Voice/Felinid/cat_wilhelm.ogg
+    openSound: /Audio/_Nyanotrasen/Voice/Felinid/cat_wilhelm.ogg
     contents:
     - id: ClothingCostumeArcDress
 

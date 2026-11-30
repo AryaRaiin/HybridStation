@@ -13,7 +13,7 @@
 - type: latheRecipe
   id: BluespaceCrystal
   icon:
-    sprite: Nyanotrasen/Objects/Materials/materials.rsi
+    sprite: _Nyanotrasen/Objects/Materials/materials.rsi
     state: bluespace
   result: MaterialBluespace1
   completetime: 0.06

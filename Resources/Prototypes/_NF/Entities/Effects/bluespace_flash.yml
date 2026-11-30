@@ -9,7 +9,7 @@
     lifetime: 2
   - type: EmitSoundOnSpawn
     sound:
-      path: /Audio/Nyanotrasen/Machines/deepfryer_basket_add_item.ogg
+      path: /Audio/_Nyanotrasen/Machines/deepfryer_basket_add_item.ogg
       params:
         variation: 0.65
         volume: 10

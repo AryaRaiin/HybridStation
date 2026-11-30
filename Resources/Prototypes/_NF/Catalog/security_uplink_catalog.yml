@@ -901,7 +901,7 @@
   name:  uplink-security-hammer-name
   description: uplink-security-hammer-desc
   productEntity: SecBreachingHammer
-  icon: { sprite: Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi, state: icon }
+  icon: { sprite: _Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi, state: icon }
   cost:
     FederationMilitaryCredit: 15
   categories:

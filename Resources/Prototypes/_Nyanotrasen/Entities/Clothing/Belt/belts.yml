@@ -14,6 +14,6 @@
   - type: Item
     size: Small
   - type: Sprite
-    sprite: Nyanotrasen/Clothing/Belt/Martial/black.rsi
+    sprite: _Nyanotrasen/Clothing/Belt/Martial/black.rsi
   - type: Clothing
-    sprite: Nyanotrasen/Clothing/Belt/Martial/black.rsi
+    sprite: _Nyanotrasen/Clothing/Belt/Martial/black.rsi

@@ -29,7 +29,7 @@
   - type: VendingMachine
     pack: BoxingDrobeInventory
   - type: Sprite
-    sprite: Nyanotrasen/Structures/Machines/VendingMachines/boxingdrobe.rsi
+    sprite: _Nyanotrasen/Structures/Machines/VendingMachines/boxingdrobe.rsi
     layers:
     - state: off
       map: ["enum.VendingMachineVisualLayers.Base"]
@@ -54,7 +54,7 @@
   - type: DatasetVocalizer
     dataset: MailDrobeAds
   - type: Sprite
-    sprite: Nyanotrasen/Structures/Machines/VendingMachines/maildrobe.rsi
+    sprite: _Nyanotrasen/Structures/Machines/VendingMachines/maildrobe.rsi
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]
