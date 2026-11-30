@@ -11,13 +11,13 @@ using Content.Shared.Movement.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
 
-namespace Content.Server.EntityEffects.Effects;
+namespace Content.Shared.EntityEffects.Effects;
 
 /// <summary>
 /// Default metabolism for stimulants and tranqs. Attempts to find a MovementSpeedModifier on the target,
 /// adding one if not there and to change the movespeed
 /// </summary>
-public sealed partial class NitriumMovespeedModifier : EntityEffect
+public sealed partial class MovespeedModifier : EntityEffect
 {
     /// <summary>
     /// How much the entities' walk speed is multiplied by.
