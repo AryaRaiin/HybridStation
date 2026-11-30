@@ -14,12 +14,12 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-mailcarrier
+        pda-seniorcourier
   - type: PdaBorderColor
     borderColor: "#e39751"
     accentVColor: "#050c4d"
   - type: Icon
-    state: pda-mailcarrier
+    state: pda-seniorcourier
   # - type: CartridgeLoader # DeltaV - Courier Performance # Frontier - pushed to cartridge loadouts
     # preinstalled:
       # - CrewManifestCartridge
