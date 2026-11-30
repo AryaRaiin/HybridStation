@@ -9,49 +9,35 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- type: dataset
+- type: localizedDataset
   id: MonoRedactedBorgNameset
   values:
-  - ADS Manipulator Module
+    prefix: names-mono-redacted-borg-dataset-
+    count: 1
 
-- type: dataset
+- type: localizedDataset
   id: MonoRemnantCoreNameset
   values:
-  - ADS System Core
+    prefix: names-mono-remnant-core-dataset-
+    count: 1
 
-- type: dataset
+- type: localizedDataset
   id: VesselCoreNameset
   values:
-  - Steven
-  - Robyn
-  - Alex
-  - Bob
-  - Alexander
-  - Steve
-  - Kira
-  - Var:Tim
+    prefix: names-mono-vessel-core-dataset-
+    count: 8
 
-- type: dataset
+- type: localizedDataset
   id: TSFMCCoreNameset
   values:
-  - TSFMC Watcher
-  - TSFMC Upholder
-  - TSFMC Robocop
-  - TSFMC Silicon
-  - TSFMCAI.exe
-  - TSFMC Dog
-  - TSFMC Unit
+    prefix: names-mono-tsfmc-core-dataset-
+    count: 7
 
-- type: dataset
+- type: localizedDataset
   id: RogueCoreNameset
   values:
-  - Rogue Overseer
-  - Rogue Silicon
-  - Rogue Grid
-  - Rogue Hivemind
-  - RogueAI.exe
-  - Rogue Cat
-  - Rogue Unit
+    prefix: names-mono-rogue-core-dataset-
+    count: 7
 
 - type: dataset
   id: MonoRemnantShipNameset # eventually this will have a use... randommetadata component dont work with grids though...

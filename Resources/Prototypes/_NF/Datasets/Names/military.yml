@@ -1,0 +1,11 @@
+- type: localizedDataset
+  id: NamesFirstMilitary
+  values:
+    prefix: names-nf-military-first-dataset-
+    count: 3
+
+- type: localizedDataset
+  id: NamesLastMilitary
+  values:
+    prefix: names-nf-military-last-dataset-
+    count: 42

@@ -103,8 +103,8 @@
   - type: RandomHumanoidAppearance
   - type: RandomMetadata
     nameSegments:
-    - NamesRodentiaMale
-    - NamesRodentiaLast
+    - names_rodentia_male
+    - names_rodentia_last
     nameFormat: name-format-standard
 
 - type: entity
@@ -127,8 +127,8 @@
   - type: RandomHumanoidAppearance
   - type: RandomMetadata
     nameSegments:
-    - NamesVulpakinMale
-    - NamesVulpakinLast
+    - names_vulpkanin_male
+    - names_vulpkanin_last
     nameFormat: name-format-standard
 
 - type: entity
