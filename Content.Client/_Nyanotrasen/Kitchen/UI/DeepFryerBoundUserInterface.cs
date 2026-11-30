@@ -1,7 +1,7 @@
 using Content.Shared.Nyanotrasen.Kitchen.UI;
 using Robust.Client.GameObjects;
 
-namespace Content.Client.Nyanotrasen.Kitchen.UI
+namespace Content.Client._Nyanotrasen.Kitchen.UI
 {
     public sealed class DeepFryerBoundUserInterface : BoundUserInterface
     {
