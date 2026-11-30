@@ -38,3 +38,39 @@
     Plastic: 500
     Plasma: 1000
     Silver: 300
+
+- type: latheRecipe
+  id: 40mmGrenadeEMP
+  result: 40mmGrenadeEMP
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 150
+    Plastic: 100
+    Glass: 20
+
+- type: latheRecipe
+  id: 40mmGrenadeThermobaric
+  result: 40mmGrenadeThermobaric
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 450
+    Plastic: 300
+    Gold: 150
+
+- type: latheRecipe
+  id: 40mmGrenadeFlash
+  result: 40mmGrenadeFlash
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 150
+    Plastic: 100
+    Glass: 20
