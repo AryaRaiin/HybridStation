@@ -7,6 +7,29 @@
         "y": 32
     },
     "states": [
+      {
+        "name": "unlit",
+        "delays": [
+          [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ]
+        ]
+      },
+      {
+        "name": "icon"
+      },
+      {
+        "name": "panel"
+      },
         {
             "name": "telecom-on",
             "delays": [
