@@ -29,3 +29,11 @@
   materials:
     Steel: 1500
     Plastic: 100
+
+- type: latheRecipe
+  id: Magazine40mmEmpty
+  result: Magazine40mmEmpty
+  completetime: 3
+  materials:
+    Steel: 150
+    Plastic: 50

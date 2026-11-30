@@ -11,3 +11,18 @@
   completetime: 2
   materials:
     Plastic: 100
+
+- type: latheRecipe
+  parent: BaseStockPartRecipe
+  id: CapacitorStockPart
+  result: CapacitorStockPart
+
+- type: latheRecipe
+  parent: BaseStockPartRecipe
+  id: MatterBinStockPart
+  result: MatterBinStockPart
+
+- type: latheRecipe
+  parent: BaseBorgModuleRecipe
+  id: BorgModuleMercenary
+  result: BorgModuleMercenary
