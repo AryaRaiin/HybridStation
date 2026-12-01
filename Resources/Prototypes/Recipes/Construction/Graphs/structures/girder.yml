@@ -134,6 +134,21 @@
               amount: 2
               doAfter: 2
 
+# Mono START
+        - to: wallSolidDiagonal
+          completed:
+          - !type:SnapToGrid
+            southRotation: false
+          conditions:
+          - !type:EntityAnchored { }
+          steps:
+          - tool: Cutting
+            doAfter: 1
+          - material: Steel
+            amount: 2
+            doAfter: 1
+# Mono END
+
     - node: wall
       entity: WallSolid
       edges:
@@ -251,6 +266,19 @@
           steps:
             - tool: Prying
               doAfter: 5
+  # Mono START
+    - node: wallSolidDiagonal
+      entity: WallSolidDiagonal
+      edges:
+      - to: girder
+        completed:
+        - !type:SpawnPrototype
+          prototype: SheetSteel1
+          amount: 2
+        steps:
+        - tool: Welding
+          doAfter: 10
+  # Mono END
 
     - node: reinforcedGirder
       entity: ReinforcedGirder
@@ -307,6 +335,55 @@
           steps:
             - tool: Cutting
               doAfter: 2
+
+# Mono START
+        - to: wallReinforcedDiagonal
+          completed:
+          - !type:SnapToGrid
+            southRotation: false
+          conditions:
+          - !type:EntityAnchored { }
+          steps:
+          - tool: Screwing
+            doAfter: 1
+          - material: Plasteel
+            amount: 2
+            doAfter: 1
+
+        - to: wallPlastitaniumDiagonal
+          completed:
+          - !type:SnapToGrid
+            southRotation: false
+          conditions:
+          - !type:EntityAnchored { }
+          steps:
+          - tool: Prying
+            doAfter: 1
+          - tool: Welding
+            doAfter: 2
+          - material: Plasteel
+            amount: 2
+            doAfter: 1
+          - material: Plastitanium
+            amount: 2
+            doAfter: 1
+
+        - to: plastitaniumWall
+          completed:
+          - !type:SnapToGrid
+            southRotation: true
+          conditions:
+          - !type:EntityAnchored { }
+          steps:
+          - tool: Welding
+            doAfter: 5
+          - material: Plasteel
+            amount: 4
+            doAfter: 1
+          - material: Plastitanium
+            amount: 4
+            doAfter: 1
+# Mono END
 
     - node: reinforcedWall
       entity: WallReinforced
@@ -502,6 +579,106 @@
               doAfter: 1
             - tool: Cutting
               doAfter: 1
+
+  #Mono - diagonal reinforced wall node
+    - node: wallReinforcedDiagonal
+      entity: WallReinforcedDiagonal
+      edges:
+      - to: reinforcedGirder
+        completed:
+        - !type:SpawnPrototype
+          prototype: SheetPlasteel1
+          amount: 2
+        steps:
+        - tool: Cutting
+          doAfter: 1
+        - tool: Screwing
+          doAfter: 1
+        - tool: Welding
+          doAfter: 5
+        - tool: Prying
+          doAfter: 1
+        - tool: Anchoring
+          doAfter: 1
+        - tool: Welding
+          doAfter: 10
+        - tool: Prying
+          doAfter: 1
+        - tool: Screwing
+          doAfter: 1
+        - tool: Cutting
+          doAfter: 1
+
+  #Mono - diagonal plastitanium wall node
+    - node: wallPlastitaniumDiagonal
+      entity: WallPlastitaniumDiagonal
+      edges:
+      - to: reinforcedGirder
+        completed:
+        - !type:SpawnPrototype
+          prototype: ScrapSteel
+          amount: 1
+        steps:
+        - tool: Cutting
+          doAfter: 1
+        - tool: Screwing
+          doAfter: 1
+        - tool: Welding
+          doAfter: 5
+        - tool: Prying
+          doAfter: 1
+        - tool: Anchoring
+          doAfter: 1
+        - tool: Welding
+          doAfter: 10
+        - tool: Prying
+          doAfter: 1
+        - tool: Screwing
+          doAfter: 1
+        - tool: Cutting
+          doAfter: 1
+        - tool: Welding
+          doAfter: 15
+        - tool: Prying
+          doAfter: 5
+        - tool: Anchoring
+          doAfter: 1
+
+# Mono START
+    - node: plastitaniumWall
+      entity: WallPlastitanium
+      edges:
+      - to: reinforcedGirder
+        completed:
+        - !type:SpawnPrototype
+          prototype: ScrapSteel
+          amount: 2
+        steps:
+        - tool: Cutting
+          doAfter: 1
+        - tool: Screwing
+          doAfter: 1
+        - tool: Welding
+          doAfter: 5
+        - tool: Prying
+          doAfter: 1
+        - tool: Anchoring
+          doAfter: 1
+        - tool: Welding
+          doAfter: 10
+        - tool: Prying
+          doAfter: 1
+        - tool: Screwing
+          doAfter: 1
+        - tool: Cutting
+          doAfter: 1
+        - tool: Welding
+          doAfter: 15
+        - tool: Prying
+          doAfter: 5
+        - tool: Anchoring
+          doAfter: 1
+# Mono END
 
     - node: wallrust
       entity: WallSolidRust
