@@ -133,6 +133,12 @@
 - type: markingPoints
   id: MobMonkeyMarkingLimits
   points:
+    Hair:
+      points: 0
+      required: false
+    FacialHair:
+      points: 0
+      required: false
     Special: # the cat ear joke
       points: 1 # Corvax-Sponsors
       required: false
