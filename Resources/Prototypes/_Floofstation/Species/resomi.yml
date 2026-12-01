@@ -44,6 +44,9 @@
     Hair:
       points: 1
       required: false
+    FacialHair:
+      points: 1
+      required: false
     Tail:
       points: 2
       required: true
