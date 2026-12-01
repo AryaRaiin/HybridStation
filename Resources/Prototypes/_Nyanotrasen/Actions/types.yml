@@ -9,6 +9,7 @@
     event: !type:EatMouseActionEvent
 
 - type: entity
+  parent: BaseAction # HS
   id: ActionHairball
   name: action-name-hairball
   description: action-description-hairball

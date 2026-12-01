@@ -1146,6 +1146,9 @@
 - type: Tag
   id: ProximitySensor # This tag is used as a common ingredient in the construction of various machines and bots.
 
+- type: Tag
+  id: Posibrain # HS: Marks posibrain MMI entities. Used by MMI and robotics code.
+
 ## Q ##
 
 - type: Tag
