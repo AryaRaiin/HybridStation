@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 - type: localizedDataset
-  id: tajaran_last
+  id: names_tajaran_last
   values:
-    prefix: tajaran-last-dataset-
+    prefix: names-tajaran-last-dataset-
     count: 35
