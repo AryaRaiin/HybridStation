@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 - type: localizedDataset
-  id: tajaran_first
+  id: names_tajaran_first
   values:
-    prefix: tajaran-first-dataset-
+    prefix: names-tajaran-first-dataset-
     count: 100
