@@ -2,6 +2,8 @@ chat-emote-name-spin = Spin
 chat-emote-name-jump = Jump
 chat-emote-msg-spin = spins!
 chat-emote-msg-jump = jumps!
+chat-emote-name-flip = Flip
+chat-emote-msg-flip = flips!
 
 # Names
 chat-emote-name-trill = Trill
