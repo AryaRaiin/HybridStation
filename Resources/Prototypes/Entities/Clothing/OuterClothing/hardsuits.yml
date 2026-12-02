@@ -1111,3 +1111,31 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSanta
+
+# MONO START
+- type: entity
+  parent: ClothingOuterHardsuitBase
+  id: ClothingOuterHardsuitBasic
+  name: basic hardsuit
+  description: A basic, universal hardsuit that protects the wearer against the horrors of life in space. Beats not having a hardsuit, at least.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Hardsuits/basic.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Hardsuits/basic.rsi
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.85
+        Caustic: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9 # Mono
+    sprintModifier: 0.9 # Mono
+  - type: HeldSpeedModifier
+  - type: StaticPrice # Frontier
+    price: 20 # Frontier
+# MONO END
