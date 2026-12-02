@@ -96,11 +96,8 @@ using System.Threading;
 using Content.Shared.Damage.Components;
 using Timer = Robust.Shared.Timing.Timer;
 using Robust.Shared.Audio.Systems; // Frontier
-using Robust.Shared.Audio; // Frontier
-using Content.Server._NF.Speech.Components; // Frontier
-using Content.Shared.Damage.Prototypes; // Frontier
+using Content.Server.Body.Components; // Frontier
 using Content.Shared.Bed.Sleep; // Frontier
-using Content.Shared.Damage; // HS
 namespace Content.Server.Administration.Systems;
 
 public sealed partial class AdminVerbSystem

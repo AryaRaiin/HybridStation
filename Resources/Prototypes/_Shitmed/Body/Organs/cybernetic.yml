@@ -8,6 +8,7 @@
     sprite: _Shitmed/Mobs/Species/IPC/organs.rsi
     state: "eyes"
   - type: PirateBountyItem # Mono
+    id: Cybernetics # shitmed
 
 - type: entity
   parent: BaseCyberneticEyes

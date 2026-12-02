@@ -4,6 +4,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server.Body.Components; // shitmed
 using Content.Shared._Mono.CCVar;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Mobs.Components;

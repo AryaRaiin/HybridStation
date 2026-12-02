@@ -50,8 +50,6 @@ public sealed class GenerateChildPartSystem : EntitySystem
             component.Active = true;
             Dirty(childPart, childPartComp);
         }
-
-        _bodySystem.ChangeSlotState((uid, partComp), false);
     }
 
     // Still unusued, gotta figure out what I want to do with this function outside of fuckery with mantis blades.

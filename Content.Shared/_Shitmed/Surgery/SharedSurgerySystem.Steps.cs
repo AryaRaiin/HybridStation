@@ -9,10 +9,8 @@
 
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
-using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Organ;
-using Content.Shared.Body.Events;
 using Content.Shared._Shitmed.BodyEffects;
 using Content.Shared._Shitmed.Body.Events;
 using Content.Shared.Buckle.Components;
@@ -33,15 +31,19 @@ using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Shitmed.Body.Part;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Toolshed.TypeParsers;
 using System.Linq;
 using Content.Shared._Mono.CorticalBorer;
 using Content.Shared.Damage.Components;
+using Content.Shared.ActionBlocker; // Shitmed
+using Content.Shared.Interaction; // Shitmed
 
 namespace Content.Shared._Shitmed.Medical.Surgery;
 
 public abstract partial class SharedSurgerySystem
 {
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!; // Shitmed
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!; // Shitmed
+
     private static readonly string[] BruteDamageTypes = { "Slash", "Blunt", "Piercing" };
     private static readonly string[] BurnDamageTypes = { "Heat", "Shock", "Cold", "Caustic" };
     private void InitializeSteps()
@@ -784,11 +786,12 @@ public abstract partial class SharedSurgerySystem
             BreakOnMove = true,
             //BreakOnTargetMove = true, I fucking hate wizden dude.
             CancelDuplicate = true,
+            BlockDuplicate = false,
             DuplicateCondition = DuplicateConditions.SameEvent,
             NeedHand = true,
             BreakOnHandChange = true,
+            DistanceThreshold = null,
         };
-
         if (_doAfter.TryStartDoAfter(doAfter))
         {
             var userName = Identity.Entity(user, EntityManager);

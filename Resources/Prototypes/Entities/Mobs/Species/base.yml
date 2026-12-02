@@ -279,6 +279,11 @@
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals
+  - type: SurgeryTarget # Shitmed: to enable surgery
+  - type: UserInterface # Shitmed: this adds the UI for surgery
+    interfaces:
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
 
 - type: entity
   save: false
