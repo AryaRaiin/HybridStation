@@ -51,7 +51,6 @@ public sealed class SayLanguageCommand : IConsoleCommand
             shell.WriteError(failReason);
             return;
         }
-
-        chats.TrySendInGameICMessageInternal(playerEntity, message, InGameICChatType.Speak, ChatTransmitRange.Normal, false, shell, player, languageOverride: language); // HS
+        chats.TrySendInGameICMessage(playerEntity, message, InGameICChatType.Speak, ChatTransmitRange.Normal, false, shell, player, languageOverride: language); // HS: TrySendInGameICMessageInternal -> TrySendInGameICMessage
     }
 }

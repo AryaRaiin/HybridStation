@@ -102,6 +102,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
 using Content.Server._Mono.Chat.Events; // HS - Cortical borer speech moved to _Mono
+using Content.Shared._EinsteinEngines.Language; // HS: For languages
 
 namespace Content.Server.Chat.Systems;
 
@@ -207,11 +208,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         bool checkRadioPrefix = true,
         bool ignoreActionBlocker = false)
     {
-        TrySendInGameICMessageInternal(source, message, desiredType, hideChat ? ChatTransmitRange.HideChat : ChatTransmitRange.Normal, hideLog, shell, player, nameOverride, checkRadioPrefix, ignoreActionBlocker);
+        TrySendInGameICMessage(source, message, desiredType, hideChat ? ChatTransmitRange.HideChat : ChatTransmitRange.Normal, hideLog, shell, player, nameOverride, checkRadioPrefix, ignoreActionBlocker); // HS: TrySendInGameICMessageInternal -> TrySendInGameICMessage
     }
 
     /// <inheritdoc />
-    public void TrySendInGameICMessageInternal( // HS: Made public due to EE language requirements in TelephoneSystem.cs
+    public override void TrySendInGameICMessage( // HS: TrySendInGameICMessageInternal -> TrySendInGameICMessage and made override
         EntityUid source,
         string message,
         InGameICChatType desiredType,
