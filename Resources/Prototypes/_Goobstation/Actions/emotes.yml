@@ -25,3 +25,14 @@
   - bounces.
   - bounces!
   event: !type:AnimationJumpEmoteEvent
+
+- type: emote
+  id: Flip
+  name: chat-emote-name-flip
+  chatMessages: ["chat-emote-msg-flip"]
+  chatTriggers:
+  - flip
+  - flips
+  - flips.
+  - flips!
+  event: !type:AnimationFlipEmoteEvent
