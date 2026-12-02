@@ -6,7 +6,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Radiation.Events;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.GameStates;
-using Content.Shared._Shitmed.Targeting; //SHITMED
+using Content.Shared._Shitmed.Targeting; // shitmed
 
 namespace Content.Shared.Damage.Systems;
 
@@ -203,3 +203,114 @@ public sealed partial class DamageableSystem
         OnEntityDamageChanged(ent, delta);
     }
 }
+
+/// Shitmed START
+/// <summary>
+/// Raised before damage is done, so stuff can cancel it if necessary.
+/// </summary>
+[ByRefEvent]
+public record struct BeforeDamageChangedEvent(DamageSpecifier Damage, EntityUid? Origin = null, bool Cancelled = false,
+        TargetBodyPart? TargetPart = null); // SHITMED
+
+/// <summary>
+/// Raised on parts before damage is done so we can cancel the damage if they evade.
+/// </summary>
+[ByRefEvent]
+public record struct TryChangePartDamageEvent(DamageSpecifier Damage, EntityUid? Origin = null, bool Cancelled = false,
+        TargetBodyPart? TargetPart = null,
+        bool IgnoreResistances = false,
+        bool CanSever = true,
+        bool CanEvade = false,
+        float PartMultiplier = 1.00f,
+        bool Evaded = false);
+// SHITMED END
+
+/// <summary>
+/// Raised on an entity when damage is about to be dealt,
+/// in case anything else needs to modify it other than the base
+/// damageable component.
+/// For example, armor.
+/// </summary>
+public sealed class DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null,
+    float armorPenetration = 0, // GOOBSTATION
+    TargetBodyPart? targetPart = null)
+    : EntityEventArgs, IInventoryRelayEvent
+{
+    // Whenever locational damage is a thing, this should just check only that bit of armour.
+    public SlotFlags TargetSlots => ~SlotFlags.POCKET;
+
+    public readonly DamageSpecifier OriginalDamage = damage;
+    public DamageSpecifier Damage = damage;
+    public float ArmorPenetration; // GOOBSTATION
+    public readonly TargetBodyPart? TargetPart;
+}
+
+public sealed class DamageChangedEvent : EntityEventArgs
+{
+    /// <summary>
+    /// This is the component whose damage was changed.
+    /// </summary>
+    /// <remarks>
+    /// Given that nearly every component that cares about a change in the damage, needs to know the
+    /// current damage values, directly passing this information prevents a lot of duplicate
+    /// wner.TryGetComponent() calls.
+    /// </remarks>
+    public readonly DamageableComponent Damageable;
+
+    /// <summary>
+    /// The amount by which the damage has changed. If the damage was set directly to some number, this will be null.
+    /// </summary>
+    public readonly DamageSpecifier? DamageDelta;
+
+    /// <summary>
+    /// Was any of the damage change dealing damage, or was it all healing?
+    /// </summary>
+    public readonly bool DamageIncreased;
+
+    /// <summary>
+    /// Does this event interrupt DoAfters?
+    /// Note: As provided in the constructor, this *does not* account for DamageIncreased.
+    /// As written into the event, this *does* account for DamageIncreased.
+    /// </summary>
+    public readonly bool InterruptsDoAfters;
+
+    /// <summary>
+    /// Contains the entity which caused the change in damage, if any was responsible.
+    /// </summary>
+    public readonly EntityUid? Origin;
+
+    /// <summary>
+    /// Can this damage event sever parts?
+    /// </summary>
+    public readonly bool CanSever;
+
+    public DamageChangedEvent(
+        DamageableComponent damageable,
+        DamageSpecifier? damageDelta,
+        bool interruptsDoAfters,
+        EntityUid? origin,
+        bool canSever = true
+    )
+    {
+        Damageable = damageable;
+        DamageDelta = damageDelta;
+        Origin = origin;
+        CanSever = canSever;
+
+        if (DamageDelta is null)
+            return;
+
+        foreach (var damageChange in DamageDelta.DamageDict.Values)
+        {
+            if (damageChange <= 0)
+                continue;
+
+            DamageIncreased = true;
+
+            break;
+        }
+
+        InterruptsDoAfters = interruptsDoAfters && DamageIncreased;
+    }
+}
+// Shitmed END

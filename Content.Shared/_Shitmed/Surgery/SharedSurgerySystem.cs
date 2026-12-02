@@ -8,13 +8,11 @@
 using System.Linq;
 using Content.Shared._Mono.CorticalBorer;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
-using Content.Shared._Shitmed.Medical.Surgery.Effects.Complete;
 using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Steps;
 using Content.Shared._Shitmed.Medical.Surgery.Steps.Parts;
 //using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared.Body.Part;
-using Content.Shared.Damage;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Body.Components;
 using Content.Shared.Buckle.Components;
@@ -135,6 +133,126 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             && !HasComp<IncisionOpenComponent>(args.Part))
             args.Cancelled = true;
     }
+// Shitmed START
+    private void OnBodyComponentConditionValid(Entity<SurgeryBodyComponentConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        var present = true;
+        foreach (var reg in ent.Comp.Components.Values)
+        {
+            var compType = reg.Component.GetType();
+            if (!HasComp(args.Body, compType))
+                present = false;
+        }
+
+        if (ent.Comp.Inverse ? present : !present)
+            args.Cancelled = true;
+    }
+
+    private void OnPartComponentConditionValid(Entity<SurgeryPartComponentConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        var present = true;
+        foreach (var reg in ent.Comp.Components.Values)
+        {
+            var compType = reg.Component.GetType();
+            if (!HasComp(args.Part, compType))
+                present = false;
+        }
+
+        args.Cancelled |= present == ent.Comp.Inverse;
+    }
+
+
+    // This is literally a duplicate of the checks in OnToolCheck for SurgeryStepComponent.AddOrganOnAdd
+    private void OnOrganOnAddConditionValid(Entity<SurgeryOrganOnAddConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        if (!TryComp<BodyPartComponent>(args.Part, out var part)
+            || part.Body != args.Body)
+        {
+            args.Cancelled = true;
+            return;
+        }
+
+        var organSlotIdToOrgan = _body.GetPartOrgans(args.Part, part).ToDictionary(o => o.Item2.SlotId, o => o.Item2);
+
+        var allOnAddFound = true;
+        var zeroOnAddFound = true;
+
+        foreach (var (organSlotId, components) in ent.Comp.Components)
+        {
+            if (!organSlotIdToOrgan.TryGetValue(organSlotId, out var organ))
+                continue;
+
+            if (organ.OnAdd == null)
+            {
+                allOnAddFound = false;
+                continue;
+            }
+
+            foreach (var key in components.Keys)
+            {
+                if (!organ.OnAdd.ContainsKey(key))
+                    allOnAddFound = false;
+                else
+                    zeroOnAddFound = false;
+            }
+        }
+
+        if (ent.Comp.Inverse ? allOnAddFound : zeroOnAddFound)
+            args.Cancelled = true;
+    }
+
+    private void OnOrganConditionValid(Entity<SurgeryOrganConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        if (!TryComp<BodyPartComponent>(args.Part, out var partComp)
+            || partComp.Body != args.Body
+            || ent.Comp.Organ == null)
+        {
+            args.Cancelled = true;
+            return;
+        }
+
+        foreach (var reg in ent.Comp.Organ.Values)
+        {
+            if (_body.TryGetBodyPartOrgans(args.Part, reg.Component.GetType(), out var organs)
+                && organs.Count > 0)
+            {
+                if (ent.Comp.Inverse
+                    && (!ent.Comp.Reattaching
+                        || ent.Comp.Reattaching
+                        && !organs.Any(organ => HasComp<OrganReattachedComponent>(organ.Id))))
+                    args.Cancelled = true;
+            }
+            else if (!ent.Comp.Inverse)
+                args.Cancelled = true;
+        }
+    }
+
+    private void OnBodyConditionValid(Entity<SurgeryBodyConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        if (TryComp<BodyComponent>(args.Body, out var body) && body.Prototype is {} bodyId)
+            args.Cancelled |= ent.Comp.Accepted.Contains(bodyId) ^ !ent.Comp.Inverse;
+    }
+
+    private void OnOrganSlotConditionValid(Entity<SurgeryOrganSlotConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        args.Cancelled |= _body.CanInsertOrgan(args.Part, ent.Comp.OrganSlot) ^ !ent.Comp.Inverse;
+    }
+
+    private void OnPartConditionValid(Entity<SurgeryPartConditionComponent> ent, ref SurgeryValidEvent args)
+    {
+        if (!TryComp<BodyPartComponent>(args.Part, out var bodyPart) ||
+            bodyPart.PartType != ent.Comp.Part ||
+            (ent.Comp.Symmetry.HasValue && bodyPart.Symmetry != ent.Comp.Symmetry))
+        {
+            if (!ent.Comp.Inverse)
+                args.Cancelled = true;
+        }
+        else if (ent.Comp.Inverse)
+        {
+            args.Cancelled = true;
+        }
+    }
+// Shitmend END
 
     /*private void OnLarvaValid(Entity<SurgeryLarvaConditionComponent> ent, ref SurgeryValidEvent args)
     {
@@ -164,22 +282,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         }
 
         if (ent.Comp.Inverse ? present : !present)
-            args.Cancelled = true;
-    }
-
-    private void OnOrganConditionValid(Entity<SurgeryOrganConditionComponent> ent, ref SurgeryValidEvent args)
-    {
-        if (!TryComp<BodyPartComponent>(args.Part, out var part))
-        {
-            args.Cancelled = true;
-            return;
-        }
-
-        var typeMatch = part.PartType == ent.Comp.Part;
-        var symmetryMatch = ent.Comp.Symmetry == null || part.Symmetry == ent.Comp.Symmetry;
-        var valid = typeMatch && symmetryMatch;
-
-        if (ent.Comp.Inverse ? valid : !valid)
             args.Cancelled = true;
     }
 
@@ -296,4 +398,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         return false;
     }
+    // shitmed START
+    protected virtual void RefreshUI(EntityUid body)
+    {
+    }
+    // shitmed END
 }

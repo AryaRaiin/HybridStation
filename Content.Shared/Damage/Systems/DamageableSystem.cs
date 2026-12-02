@@ -58,7 +58,6 @@ public sealed partial class DamageableSystem : EntitySystem
     {
         ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
-        ent.Comp.LastModifiedTime = _timing.CurTime; // Shitmed
         Dirty(ent);
 
         if (damageDelta != null && _appearanceQuery.TryGetComponent(ent, out var appearance))
@@ -102,15 +101,15 @@ public sealed partial class DamageableSystem : EntitySystem
             return damage;
         }
 
-        var before = new BeforeDamageChangedEvent(damage, origin, targetPart: targetPart); // Shitmed
+        var before = new BeforeDamageChangedEvent(damage, origin, TargetPart: targetPart); // Shitmed
         RaiseLocalEvent(uid.Value, ref before);
 
         if (before.Cancelled)
             return null;
 
         // Shitmed Change Start
-        var partDamage = new TryChangePartDamageEvent(damage, origin, targetPart: targetPart,
-            canSever: canSever ?? true, canEvade: canEvade ?? false, partMultiplier: partMultiplier ?? 1.00f); // Shitmed
+        var partDamage = new TryChangePartDamageEvent(damage, origin, TargetPart: targetPart,
+            CanSever: canSever ?? true, CanEvade: canEvade ?? false, PartMultiplier: partMultiplier ?? 1.00f); // Shitmed
         RaiseLocalEvent(uid.Value, ref partDamage);
 
         if (partDamage.Evaded || partDamage.Cancelled)
@@ -161,7 +160,7 @@ public sealed partial class DamageableSystem : EntitySystem
         }
 
         if (delta.DamageDict.Count > 0)
-            DamageChanged(uid.Value, damageable, delta, interruptsDoAfters, origin, canSever); // Shitmed
+            OnEntityDamageChanged((uid.Value, damageable), delta, interruptsDoAfters, origin);// Shitmed
 
         return delta;
     }
@@ -178,7 +177,7 @@ public sealed partial class DamageableSystem : EntitySystem
 
         // Setting damage does not count as 'dealing' damage, even if it is set to a larger value, so we pass an
         // empty damage delta.
-        DamageChanged(uid, component, new DamageSpecifier());
+        OnEntityDamageChanged((uid, component), new DamageSpecifier()); // shitmed
 
         // Shitmed Change Start
         if (HasComp<TargetingComponent>(uid))

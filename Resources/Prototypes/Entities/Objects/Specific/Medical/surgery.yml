@@ -11,7 +11,7 @@
   - type: Tag
     tags:
     - SurgeryTool
-  - type: SurgeryTool # Shitmed Change
+  - type: SurgeryTool # Shitmed
 
 # Cautery
 
@@ -33,6 +33,7 @@
         Heat: 5
     soundHit:
       path: /Audio/Effects/lightburn.ogg
+  - type: Cautery # Shitmed
 
 # Drill
 
@@ -96,6 +97,12 @@
         Slash: 8
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
+  - type: SurgeryTool # shitmed
+    startSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/scalpel1.ogg # shitmed
+    endSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/scalpel2.ogg # shitmed
+  - type: Scalpel # shitmed
 
 - type: entity
   name: shiv
@@ -157,6 +164,13 @@
   - type: Item
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
     storedRotation: 90
+  - type: SurgeryTool # shitmed
+    startSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/retractor1.ogg # shitmed
+    endSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/retractor2.ogg # shitmed
+  - type: Retractor # shitmed
+    speed: 1 # shitmed
 
 - type: entity
   name: hemostat
@@ -171,6 +185,8 @@
     heldPrefix: hemostat
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi # Shitmed Change
     storedRotation: 90
+  - type: Hemostat # shitmed
+    speed: 0.6 # shitmed
 
 # Bone Gel - Shitmed Change
 - type: entity
@@ -206,6 +222,12 @@
   - type: Tool
     qualities:
       - Sawing
+  - type: BoneSaw # shitmed
+    speed: 0.5 # shitmed
+  - type: SurgeryTool # shitmed
+    startSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/saw.ogg # shitmed
+
 # No melee for regular saw because have you ever seen someone use a band saw as a weapon? It's dumb.
 
 - type: entity
@@ -227,6 +249,11 @@
       path: /Audio/Weapons/bladeslice.ogg
   - type: Tool
     speedModifier: 0.5
+  - type: BoneSaw # shitmed
+    speed: 0.5 # shitmed
+  - type: SurgeryTool # shitmed
+    startSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/saw.ogg # shitmed
 
 - type: entity
   name: circular saw
@@ -248,6 +275,11 @@
       path: /Audio/Items/drill_hit.ogg
   - type: Tool
     speedModifier: 1.5
+  - type: BoneSaw # shitmed
+    speed: 0.5 # shitmed
+  - type: SurgeryTool # shitmed
+    startSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/saw.ogg # shitmed
 
 - type: entity
   name: advanced circular saw
@@ -267,8 +299,11 @@
     attackRate: 1.5
   - type: Tool
     speedModifier: 2.0
-  - type: BoneSaw # Shitmed
-    speed: 2
+  - type: BoneSaw # shitmed
+    speed: 0.5 # shitmed
+  - type: SurgeryTool # shitmed
+    startSound: # shitmed
+      path: /Audio/_Shitmed/Medical/Surgery/saw.ogg # shitmed
 
 # Shitmed Tools
 

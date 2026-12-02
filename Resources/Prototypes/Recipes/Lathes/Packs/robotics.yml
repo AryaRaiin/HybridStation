@@ -33,6 +33,11 @@
   id: Robotics
   recipes:
   - ProximitySensor
+  - JawsOfLifeLeftArm
+  - JawsOfLifeRightArm
+  - SpeedLeftLeg
+  - SpeedRightLeg
+  - BasicCyberneticEyes
 
 - type: latheRecipePack
   id: BorgModules
@@ -42,6 +47,8 @@
   - BorgModuleAdvancedClowning
   - BorgModuleAdvancedChemical
   - BorgModuleAdvancedMining
+  # Shitmed Change
+  - BorgModuleAdvancedSurgery
 
 - type: latheRecipePack
   id: MechParts

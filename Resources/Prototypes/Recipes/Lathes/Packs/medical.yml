@@ -35,6 +35,12 @@
   - Drill
   - Saw
   - Hemostat
+  # Shitmed Change
+  - EnergyScalpel
+  - EnergyCautery
+  - AdvancedRetractor
+  - ShitmedOmnimedTool
+  - BoneGel
 
 - type: latheRecipePack
   id: MedicalStatic

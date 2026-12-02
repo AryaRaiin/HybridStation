@@ -2,7 +2,7 @@ using Content.Shared.Body.Events;
 using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Server._Shitmed.DelayedDeath;
-using Content.Shared.Body.Components;
+using Content.Server.Body.Components; // Shitmed
 
 namespace Content.Server._Shitmed.Body.Organ;
 
@@ -34,5 +34,4 @@ public sealed class HeartSystem : EntitySystem
         if (_bodySystem.TryGetBodyOrganEntityComps<BrainComponent>(args.Body, out var _))
             RemComp<DelayedDeathComponent>(args.Body);
     }
-    // Shitmed-End
 }
