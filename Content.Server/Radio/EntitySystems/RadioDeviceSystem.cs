@@ -211,7 +211,7 @@ public sealed class RadioDeviceSystem : SharedRadioDeviceSystem
 
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
         //_chat.TrySendInGameICMessage(uid, args.Message, InGameICChatType.Whisper, ChatTransmitRange.GhostRangeLimit, nameOverride: name, checkRadioPrefix: false);
-        _chat.TrySendInGameICMessageInternal(uid, // HS TrySendInGameICMessage -> TrySendInGameICMessageInternal
+        _chat.TrySendInGameICMessage(uid, // HS: TrySendInGameICMessageInternal -> TrySendInGameICMessage
             args.OriginalChatMsg.Message, // Einstein Engines - Languages
             component.OutputChatType, ChatTransmitRange.GhostRangeLimitNoAdminCheck, //Frontier
             nameOverride: name, checkRadioPrefix: false,

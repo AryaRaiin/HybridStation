@@ -37,6 +37,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Shared._Starlight.CollectiveMind; // Goobstation - Starlight collective mind port
+using Content.Shared._EinsteinEngines.Language; // HS: EE inclusion for languages
 
 namespace Content.Shared.Chat;
 
@@ -420,6 +421,21 @@ public abstract partial class SharedChatSystem : EntitySystem
         )
     { }
 
+    // HS START
+    public virtual void TrySendInGameICMessage(
+        EntityUid source,
+        string message,
+        InGameICChatType desiredType,
+        bool hideChat,
+        bool hideLog = false,
+        IConsoleShell? shell = null,
+        ICommonSession? player = null,
+        string? nameOverride = null,
+        bool checkRadioPrefix = true,
+        bool ignoreActionBlocker = false)
+    { }
+    // HS END
+
     /// <summary>
     /// Sends an in-character chat message to relevant clients.
     /// </summary>
@@ -437,39 +453,15 @@ public abstract partial class SharedChatSystem : EntitySystem
         EntityUid source,
         string message,
         InGameICChatType desiredType,
-        bool hideChat,
+//        bool hideChat, HS: Removed
+        ChatTransmitRange range, // HS: Added range, required as part of languages
         bool hideLog = false,
         IConsoleShell? shell = null,
         ICommonSession? player = null,
         string? nameOverride = null,
         bool checkRadioPrefix = true,
-        bool ignoreActionBlocker = false)
-    { }
-
-    /// <summary>
-    /// Sends an in-character chat message to relevant clients.
-    /// </summary>
-    /// <param name="source">The entity that is speaking.</param>
-    /// <param name="message">The message being spoken or emoted.</param>
-    /// <param name="desiredType">The chat type.</param>
-    /// <param name="range">Conceptual range of transmission, if it shows in the chat window, if it shows to far-away ghosts or ghosts at all...</param>
-    /// <param name="hideLog">Disables the admin log for this message if true. Used for entities that are not players, like vendors, cloning, etc.</param>
-    /// <param name="shell"></param>
-    /// <param name="player">The player doing the speaking.</param>
-    /// <param name="nameOverride">The name to use for the speaking entity. Usually this should just be modified via <see cref="TransformSpeakerNameEvent"/>. If this is set, the event will not get raised.</param>
-    /// <param name="ignoreActionBlocker">If set to true, action blocker will not be considered for whether an entity can send this message.</param>
-    public virtual void TrySendInGameICMessage(
-        EntityUid source,
-        string message,
-        InGameICChatType desiredType,
-        ChatTransmitRange range,
-        bool hideLog = false,
-        IConsoleShell? shell = null,
-        ICommonSession? player = null,
-        string? nameOverride = null,
-        bool checkRadioPrefix = true,
-        bool ignoreActionBlocker = false
-        )
+        bool ignoreActionBlocker = false,
+        LanguagePrototype? languageOverride = null) // HS: For EE languages
     { }
 
     /// <summary>
