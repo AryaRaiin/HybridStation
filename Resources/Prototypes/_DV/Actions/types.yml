@@ -18,16 +18,18 @@
 #     event: !type:OpenStorageImplantEvent
 
 - type: entity
+  parent: BaseAction
   id: ActionToggleSneakMode
   name: Toggle sneak mode
   description: Sneak underneath tables.
   components:
-  - type: InstantAction
+  - type: Action
     itemIconStyle: BigAction
     useDelay: 3
     icon:
       sprite: Structures/Furniture/Tables/generic.rsi
       state: full
+  - type: InstantAction
     event: !type:ToggleCrawlingStateEvent
 
 - type: entity

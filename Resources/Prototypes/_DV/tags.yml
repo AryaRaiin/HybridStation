@@ -38,3 +38,21 @@
 
 - type: Tag
   id: PreventLabel
+
+- type: Tag # Needed for Chtinid, Feroxi, and Harpy
+  id: Organ
+
+- type: Tag
+  id: Liver
+
+- type: Tag
+  id: CartridgeRocketEmp
+
+- type: Tag
+  id: SugarBiscuit
+
+- type: Tag
+  id: OatmealBiscuit
+
+- type: Tag
+  id: SimpleBiscuit

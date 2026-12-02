@@ -276,7 +276,9 @@
     layers:
     - state: base
     - state: ai
+      map: ["enum.StationAiVisualLayers.Icon"]
       shader: unshaded
+      visible: false
   - type: Anchorable
 
 - type: entity
@@ -359,7 +361,9 @@
     layers:
     - state: base
     - state: ai
+      map: ["enum.StationAiVisualLayers.Icon"]
       shader: unshaded
+      visible: false
   - type: Anchorable
   - type: Construction
     graph: AiVessel
@@ -429,7 +433,9 @@
     layers:
     - state: base
     - state: ai
+      map: ["enum.StationAiVisualLayers.Icon"]
       shader: unshaded
+      visible: false
   - type: Anchorable
 
 - type: entity
@@ -509,7 +515,9 @@
     layers:
     - state: base
     - state: ai
+      map: ["enum.StationAiVisualLayers.Icon"]
       shader: unshaded
+      visible: false
   - type: Anchorable
 
 - type: entity

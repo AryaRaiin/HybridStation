@@ -418,7 +418,7 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-syndi-agent
+        pda-syndi-commander # HS
   - type: Geiger # Mono
     showExamine: true
     showControl: true
