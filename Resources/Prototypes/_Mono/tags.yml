@@ -439,3 +439,7 @@
 
 - type: Tag
   id: MachineBoard3x3
+
+# Mask
+- type: Tag
+  id: Mask

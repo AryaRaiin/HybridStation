@@ -29,10 +29,10 @@
     - state: generic
     - state: icon-gps
   - type: ItemBorgModule
-    moduleId: GPS # Frontier
-    items:
-    - HandheldGPSBasic
-    - HandHeldMassScannerBorg
-    - HandheldStationMapUnpowered
+    moduleId: GPS
+    hands:
+    - item: BorgHandheldGPSBasic
+    - item: HandHeldMassScannerBorg
+    - item: HandheldStationMapUnpowered
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: gps-module }

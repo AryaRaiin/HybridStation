@@ -197,7 +197,7 @@
     fitsInCharger: false
   - type: ContainerContainer
     containers:
-      cell_slot: !type:Container {} # HS
+      cell_slot: !type:ContainerSlot {} # HS
   - type: ItemSlots
     slots:
       cell_slot:

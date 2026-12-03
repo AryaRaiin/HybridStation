@@ -33,14 +33,16 @@
     event: !type:ToggleCrawlingStateEvent
 
 - type: entity
+  parent: BaseAction
   id: ActionChitzite
   name: Cough Up Chitzite
   description: Purge the excess radiation build-up from your body, and gain a cool danger rock.
   components:
-  - type: InstantAction
+  - type: Action
     enabled: false
     icon: { sprite: _DV/Objects/Specific/Species/chitinid.rsi, state: chitzite }
     useDelay: 300
+  - type: InstantAction
     event: !type:ChitziteActionEvent
   - type: LimitedCharges
     maxCharges: 1
