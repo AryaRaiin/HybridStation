@@ -80,9 +80,10 @@ public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnExamined(Entity<MaterialReclaimerComponent> ent, ref ExaminedEvent args)
     {
-        args.PushMarkup(Loc.GetString("recycler-count-items", ("items", ent.Comp.ItemsProcessed)));
+      args.PushMarkup(Loc.GetString("recycler-count-items", ("items", ent.Comp.ItemsProcessed)));
     }
 
+    /*
     [SubscribeLocalEvent]
     private void OnEmagged(Entity<MaterialReclaimerComponent> ent, ref GotEmaggedEvent args)
     {

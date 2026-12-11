@@ -5,6 +5,7 @@
 
 using Content.Shared._Goobstation.Factory.Filters;
 using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager.Attributes;
@@ -50,7 +51,7 @@ public abstract partial class AutomationSlot
     [Dependency] public readonly IEntityManager EntMan = default!;
     protected AutomationFilterSystem _filter;
     protected EntityWhitelistSystem _whitelist;
-    protected SharedDeviceLinkSystem _device;
+    protected DeviceLinkSystem _device;
 
     /// <summary>
     /// Initialize the slot after <see cref="Owner"/> is set.

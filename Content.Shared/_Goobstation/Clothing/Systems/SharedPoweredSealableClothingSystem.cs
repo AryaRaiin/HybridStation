@@ -2,6 +2,7 @@ using Content.Shared._Goobstation.Clothing.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
+using Content.Shared.PowerCell.Components;
 using Content.Shared.Wires;
 
 namespace Content.Shared._Goobstation.Clothing.Systems;
@@ -12,7 +13,7 @@ namespace Content.Shared._Goobstation.Clothing.Systems;
 public abstract class SharedPoweredSealableClothingSystem : EntitySystem
 {
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedPowerCellSystem _powerCellSystem = default!;
+    [Dependency] private readonly PowerCellSystem _powerCellSystem = default!;
 
     public override void Initialize()
     {

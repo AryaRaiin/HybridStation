@@ -13,7 +13,8 @@
 //
 // SPDX-License-Identifier: MPL-2.0
 
-using Content.Shared.DeviceLinking; //Mono
+using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceLinking.Components; //Mono
 using Content.Shared.Gravity;
 using Content.Shared.StepTrigger.Components;
 using Content.Shared.Whitelist;

@@ -24,48 +24,48 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
     public Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> Markings { get; set; } = new();
 
     [DataField]
-    public float Height { get; set; } = 1.0f; // UNKNOWN
+    public float Height { get; set; } = 1.0f; // Mono
 
     [DataField]
-    public float Width { get; set; } = 1.0f; // UNKNOWN
+    public float Width { get; set; } = 1.0f; // Mono
 
     public HumanoidCharacterAppearance(
-        Color eyeColor,
-        Color skinColor,
-        Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> markings)
-        float height = 1.0f, // UNKNOWN
-        float width = 1.0f) // UNKNOWN
+      Color eyeColor,
+      Color skinColor,
+      Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> markings,
+      float height = 1.0f, // Mono
+      float width = 1.0f) // Mono
     {
-        EyeColor = ClampColor(eyeColor);
-        SkinColor = ClampColor(skinColor);
-        Markings = markings;
+      EyeColor = ClampColor(eyeColor);
+      SkinColor = ClampColor(skinColor);
+      Markings = markings;
+      Height = height <= 0.005f ? 1.0f : height; // Mono
+      Width = width <= 0.005f ? 1.0f : width; // Mono
     }
 
     public HumanoidCharacterAppearance(HumanoidCharacterAppearance other) :
-        this(other.EyeColor, other.SkinColor, new(other.Markings, Height, Width)); // UNKNOWN);
+      this(other.EyeColor, other.SkinColor, new(other.Markings), other.Height, other.Width)
     {
-
     }
 
     public HumanoidCharacterAppearance WithEyeColor(Color newColor)
     {
-        return new(newColor, SkinColor, Markings, Height, Width); // UNKNOWN);
+        return new(newColor, SkinColor, Markings, Height, Width); // Mono);
     }
 
     public HumanoidCharacterAppearance WithSkinColor(Color newColor)
     {
-        return new(EyeColor, newColor, Markings, Height, Width); // UNKNOWN);
+        return new(EyeColor, newColor, Markings, Height, Width); // Mono);
     }
-
+    // Monmo
     public HumanoidCharacterAppearance WithMarkings(Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> newMarkings)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, newWidth); // HS: add height, width
+      return new(EyeColor, SkinColor, newMarkings, Height, Width);
     }
-
-    // UNKNOWN START
+    // Mono
     public HumanoidCharacterAppearance WithHeight(float newHeight)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, newHeight, Width);
+      return new(EyeColor, SkinColor, Markings, newHeight, Width);
     }
 
     public static HumanoidCharacterAppearance DefaultWithSpecies(ProtoId<SpeciesPrototype> species, Sex sex)
@@ -84,8 +84,8 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
             Color.Black,
             skinColor,
             new(),
-            1.0f, // UNKNOWN
-            1.0f // UNKNOWN
+            1.0f, // Mono
+            1.0f // Mono
         );
         return EnsureValid(appearance, species, sex);
     }
@@ -129,8 +129,8 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
             _ => strategy.ClosestSkinColor(new Color(random.NextFloat(1), random.NextFloat(1), random.NextFloat(1), 1)),
         };
 
-        var newHeight = random.NextFloat(0.95f, 1.05f); // UNKNOWN: Random height between 95% and 105% of normal
-        var newWidth = random.NextFloat(0.95f, 1.05f); // UNKNOWN: Random width between 95% and 105% of normal
+        var newHeight = random.NextFloat(0.95f, 1.05f); // Mono: Random height between 95% and 105% of normal
+        var newWidth = random.NextFloat(0.95f, 1.05f); // Mono: Random width between 95% and 105% of normal
         return skinColor;
     }
 
@@ -223,22 +223,21 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         }
 
         return new HumanoidCharacterAppearance(
-            eyeColor,
-            skinColor,
-            validatedMarkings);
-            appearance.Height, // UNKNOWN
-            appearance.Width); // UNKNOWN
+          eyeColor,
+          skinColor,
+          validatedMarkings,
+          appearance.Height, // HS
+          appearance.Width); // HS
     }
 
     public bool Equals(HumanoidCharacterAppearance? other)
     {
         if (ReferenceEquals(null, other)) return false;
-        if (ReferenceEquals(this, other)) return true;
         return EyeColor.Equals(other.EyeColor) &&
                SkinColor.Equals(other.SkinColor) &&
-               MarkingManager.MarkingsAreEqual(Markings, other.Markings);
-               Height.Equals(other.Height) && // UNKNOWN
-               Width.Equals(other.Width); // UNKNOWN
+               MarkingManager.MarkingsAreEqual(Markings, other.Markings) &&
+               Height.Equals(other.Height) && // Mono
+               Width.Equals(other.Width); // Mono
     }
 
     public override bool Equals(object? obj)
@@ -248,9 +247,7 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(EyeColor, SkinColor, Markings);
-        return HashCode.Combine(EyeColor, SkinColor, Markings
-            HashCode.Combine(Height, Width)); // UNKNOWN
+      return HashCode.Combine(EyeColor, SkinColor, Markings, Height, Width); // Mono add height and width
     }
 
     public HumanoidCharacterAppearance Clone()

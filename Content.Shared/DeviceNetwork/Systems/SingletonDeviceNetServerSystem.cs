@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Power;
 using Content.Shared.Station.Systems;
+using Robust.Shared.Map;
 
 namespace Content.Shared.DeviceNetwork.Systems;
 

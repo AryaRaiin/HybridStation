@@ -11,7 +11,8 @@ using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Serialization;
 using PryUnpoweredComponent = Content.Shared.Prying.Components.PryUnpoweredComponent;
-using Content.Shared.Timing; // Goobstation
+using Content.Shared.Timing.Components; // Goobstation
+using Content.Shared.Timing.Systems; // Goobstation
 
 namespace Content.Shared.Prying.Systems;
 

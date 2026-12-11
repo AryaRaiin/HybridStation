@@ -11,13 +11,13 @@ namespace Content.Shared.Radio;
 /// </summary>
 [ByRefEvent]
 public readonly record struct RadioReceiveEvent(
-    string Message
-    EntityUid MessageSource,
-    RadioChannelPrototype Channel,
-    EntityUid RadioSource,
-    MsgChatMessage ChatMsg
-    ChatMessage LanguageObfuscatedChatMsg,
-    LanguagePrototype Language,
+  string Message,
+  EntityUid MessageSource,
+  RadioChannelPrototype Channel,
+  EntityUid RadioSource,
+  MsgChatMessage ChatMsg,
+  ChatMessage LanguageObfuscatedChatMsg,
+  LanguagePrototype Language
 );
 // Einstein Engines - Language end
 

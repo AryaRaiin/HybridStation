@@ -447,9 +447,9 @@ namespace Content.Shared.Atmos
         WaterVapor = 5,
         Ammonia = 6,
         NitrousOxide = 7,
-        Frezon = 8
+        Frezon = 8,
         BZ = 9, //Funky/Goob
         Healium = 10, //Funky/Goob
-        Nitrium = 11, //Funky/Goob
+        Nitrium = 11 //Funky/Goob
     }
 }

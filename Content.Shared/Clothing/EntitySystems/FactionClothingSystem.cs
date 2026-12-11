@@ -31,50 +31,44 @@ public sealed partial class FactionClothingSystem : EntitySystem
     // Frontier START
     private void OnEquipped(Entity<FactionClothingComponent> ent, ref GotEquippedEvent args)
     {
+      var alreadyMember = CheckEntityEquipmentForFaction(args.EquipTarget, ent.Comp.Faction, args.Equipment);
+      if (alreadyMember is null)
+      {
         TryComp<NpcFactionMemberComponent>(args.EquipTarget, out var factionComp);
         var faction = (args.EquipTarget, factionComp);
         ent.Comp.AlreadyMember = _faction.IsMember(faction, ent.Comp.Faction);
-        var alreadyMember = CheckEntityEquipmentForFaction(args.Equipee, ent.Comp.Faction, args.Equipment);
-        if (alreadyMember is null)
-        {
-            TryComp<NpcFactionMemberComponent>(args.Equipee, out var factionComp);
-            var faction = (args.Equipee, factionComp);
-            ent.Comp.AlreadyMember = _faction.IsMember(faction, ent.Comp.Faction);
 
-            // Do not edit factions on AI controlled mobs
-            if (!HasComp<ActorComponent>(args.Equipee))
-                return;
+        // Do not edit factions on AI controlled mobs
+        if (!HasComp<ActorComponent>(args.EquipTarget))
+          return;
 
-            if (!ent.Comp.AlreadyMember)
-                _faction.AddFaction(faction, ent.Comp.Faction);
-        }
-        else
-        {
-            ent.Comp.AlreadyMember = alreadyMember.Value;
-        }
+        if (!ent.Comp.AlreadyMember)
+          _faction.AddFaction(faction, ent.Comp.Faction);
+      }
+      else
+      {
+        ent.Comp.AlreadyMember = alreadyMember.Value;
+      }
     }
 
     private void OnUnequipped(Entity<FactionClothingComponent> ent, ref GotUnequippedEvent args)
     {
-        // Reset the component, should be false when unworn.
-        if (ent.Comp.AlreadyMember)
-        {
-            ent.Comp.AlreadyMember = false;
-            return;
-        }
+      // Reset the component, should be false when unworn.
+      if (ent.Comp.AlreadyMember)
+      {
+        ent.Comp.AlreadyMember = false;
+        return;
+      }
 
+      // Do not edit factions on AI controlled mobs
+      if (!HasComp<ActorComponent>(args.EquipTarget))
+        return;
+
+      var alreadyMember = CheckEntityEquipmentForFaction(args.EquipTarget, ent.Comp.Faction, args.Equipment);
+      if (alreadyMember is null)
+      {
         _faction.RemoveFaction(args.EquipTarget, ent.Comp.Faction);
-    }
-}
-        // Do not edit factions on AI controlled mobs
-        if (!HasComp<ActorComponent>(args.Equipee))
-            return;
-
-        var alreadyMember = CheckEntityEquipmentForFaction(args.Equipee, ent.Comp.Faction, args.Equipment);
-        if (alreadyMember is null)
-        {
-            _faction.RemoveFaction(args.Equipee, ent.Comp.Faction);
-        }
+      }
     }
 
     public bool? CheckEntityEquipmentForFaction(EntityUid ent, ProtoId<NpcFactionPrototype> prototype, EntityUid? skipEnt = null)

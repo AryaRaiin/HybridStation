@@ -8,6 +8,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
+using Content.Shared.Timing.Systems;
 using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Shared._Goobstation.Weapons.UseDelay;

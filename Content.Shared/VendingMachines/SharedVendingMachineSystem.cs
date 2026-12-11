@@ -18,6 +18,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
+using Content.Shared.Emp;
 using Content.Shared.Stacks;
 using Robust.Shared.Utility; // Frontier
 
@@ -117,14 +118,14 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
         ent.Comp.NextEmpEject = Timing.CurTime;
       }
     }
-    
+
     [SubscribeLocalEvent]
     private void OnEmagged(EntityUid uid, VendingMachineComponent component, ref GotEmaggedEvent args)
     {
         bool success = false;
         TryEjectVendorItem(uid, type, itemId, throwItem, user, vendComponent, ref success);
     }
-    
+
     // FRONTIER START: demag
     private void OnUnemagged(EntityUid uid, VendingMachineComponent component, ref GotUnEmaggedEvent args)
     {

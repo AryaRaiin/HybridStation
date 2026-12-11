@@ -54,7 +54,7 @@ public partial struct SuitSensorStatus : IEquatable<SuitSensorStatus>
                && IsAlive == other.IsAlive
                && TotalDamage == other.TotalDamage
                && TotalDamageThreshold == other.TotalDamageThreshold
-               && Nullable.Equals(Coordinates, other.Coordinates);
+               && Nullable.Equals(Coordinates, other.Coordinates)
                && LocationName == other.LocationName; // Frontier
     }
 

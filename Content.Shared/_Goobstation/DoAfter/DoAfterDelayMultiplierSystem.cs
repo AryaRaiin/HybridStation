@@ -1,6 +1,7 @@
 using Content.Shared._Shitmed.Cybernetics;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Shared._Goobstation.DoAfter;
 

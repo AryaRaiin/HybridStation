@@ -44,8 +44,6 @@ public sealed partial class ToggleableClothingComponent : Component
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
     public EntProtoId ClothingPrototype;
-    [DataField, AutoNetworkedField]
-    public EntProtoId? ClothingPrototype;
 
     /// <summary>
     ///     The inventory slot that the clothing is equipped to.

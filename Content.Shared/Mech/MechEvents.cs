@@ -31,7 +31,7 @@ public sealed partial class MechOpenUiEvent : InstantActionEvent;
 
 public sealed partial class MechEjectPilotEvent : InstantActionEvent;
 
-public sealed partial class MechRadarUiEvent : InstantActionEvent
+public sealed partial class MechRadarUiEvent : InstantActionEvent;
 
 [ByRefEvent]
 public record struct MechPilotRelayedEvent<TEvent>(TEvent Args)

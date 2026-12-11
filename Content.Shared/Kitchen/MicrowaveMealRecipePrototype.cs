@@ -3,7 +3,8 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Stacks;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization; // Frontier
+using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom; // Frontier
 
 namespace Content.Shared.Kitchen;
 
@@ -48,8 +49,8 @@ public sealed partial class MicrowaveMealRecipePrototype : IPrototype
     public uint Time { get; private set; } = 5;
 
     // Frontier: separate microwave recipe types.
-    [DataField(customTypeSerializer: typeof(FlagSerializer<MicrowaveRecipeTypeFlags>))]
-     public int RecipeType = (int)MicrowaveRecipeType.Microwave;
+    [DataField(customTypeSerializer: typeof(FlagSerializer<CookingIngredients.MicrowaveRecipeTypeFlags>))]
+     public int RecipeType = (int)CookingIngredients.MicrowaveRecipeType.Microwave;
 
     /// <summary>
     /// Is this recipe unavailable in normal circumstances?

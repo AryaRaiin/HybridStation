@@ -1,4 +1,4 @@
-using Content.Shared.Body.Organ;
+using Content.Shared.Body;
 namespace Content.Shared._Shitmed.Body.Organ;
 
 public readonly record struct OrganComponentsModifyEvent(EntityUid Body, bool Add);

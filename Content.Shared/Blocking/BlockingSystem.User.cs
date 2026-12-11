@@ -6,6 +6,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Item.ItemToggle.Components; // Mono
 using Content.Shared._Mono.Blocking; // Mono
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
 
 namespace Content.Shared.Blocking;
 

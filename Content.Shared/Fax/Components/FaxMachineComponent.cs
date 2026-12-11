@@ -184,7 +184,6 @@ public sealed partial class FaxMachineComponent : Component
     [DataField]
     public string? StationNameSuffix { get; set; } = null;
 }
-}
 
 [DataDefinition]
 [Serializable, NetSerializable]

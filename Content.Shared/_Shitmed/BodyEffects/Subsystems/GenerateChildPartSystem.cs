@@ -5,6 +5,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Timing;
 using Robust.Shared.Network;
 using System.Numerics;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Shared._Shitmed.BodyEffects.Subsystems;
 
