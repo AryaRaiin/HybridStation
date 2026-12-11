@@ -1,26 +1,12 @@
-# SPDX-FileCopyrightText: 2023 Emisse
-# SPDX-FileCopyrightText: 2023 I.K
-# SPDX-FileCopyrightText: 2023 Nemanja
-# SPDX-FileCopyrightText: 2023 TaralGit
-# SPDX-FileCopyrightText: 2023 and_a
-# SPDX-FileCopyrightText: 2023 metalgearsloth
-# SPDX-FileCopyrightText: 2023 notquitehadouken <1isthisameme>
-# SPDX-FileCopyrightText: 2023 stopbreaking
-# SPDX-FileCopyrightText: 2024 ErhardSteinhauer
-# SPDX-FileCopyrightText: 2024 Mr. 27
-# SPDX-FileCopyrightText: 2024 Whatstone
-# SPDX-FileCopyrightText: 2025 Ghost581
-# SPDX-FileCopyrightText: 2025 LemonBlemon
-#
-# SPDX-License-Identifier: MPL-2.0
-
 - type: entity
   name: ritual dagger
-  parent: [BaseItem, BaseC3CultContraband] # Frontier: added BaseC3CultContraband
+  parent: BaseItem
   id: RitualDagger
   description: A strange dagger used by sinister groups for rituals and sacrifices.
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Sprite
     sprite: Objects/Weapons/Melee/cult_dagger.rsi
     state: icon
@@ -29,7 +15,7 @@
     attackRate: 1.5
     damage:
       types:
-        Slash: 24
+        Slash: 12
   - type: Item
     size: Normal
   - type: Clothing
@@ -40,11 +26,13 @@
 
 - type: entity
   name: eldritch blade
-  parent: [BaseItem, BaseC3CultContraband] # Frontier: added BaseC3CultContraband
+  parent: BaseItem
   id: EldritchBlade
   description: A sword humming with unholy energy.
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Sprite
     sprite: Objects/Weapons/Melee/cult_blade.rsi
     state: icon
@@ -53,11 +41,9 @@
     attackRate: 0.75
     damage:
       types:
-        Slash: 38
-    soundHit: # Mono nearly forgot, this weapon makes no noise so i gave it the slash sound, i had been planning on adding this but i forgot until i re-opened the file
-      collection: MetalThud 
+        Slash: 16
   - type: Item
-    size: Large # Mono Increased from normal to large to make damage make more sense
+    size: Normal
   - type: Clothing
     sprite: Objects/Weapons/Melee/cult_blade.rsi
     slots:
@@ -66,14 +52,17 @@
 
 - type: entity
   name: unholy halberd
-  parent: [BaseItem, BaseC3CultContraband] # Frontier: added BaseC3CultContraband
+  parent: BaseItem
   id: UnholyHalberd
   description: A poleaxe that seems to be linked to its wielder.
   components:
+  - type: Tool
+    qualities:
+    - Slicing
+    - Sawing
   - type: Tag
     tags:
     - FireAxe
-  - type: Sharp
   - type: Sprite
     sprite: Objects/Weapons/Melee/cult_halberd.rsi
     state: icon
@@ -84,18 +73,20 @@
       types:
         Blunt: 10
         Slash: 10
-        Structural: 5
     soundHit:
       collection: MetalThud
   - type: Wieldable
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Blunt: 10
-        Slash: 15
-        Structural: 30 # Mono increased from 10 to 30 to be even remotely useable as a structural weapon
+        Blunt: 5
+        Slash: 5
   - type: Item
-    size: Huge # Mono decreased size from Ginormous to Huge to be mildly more usable
+    size: Ginormous
+    shape:
+    - 0,0,2,1
+    - 1,2,1,5
+    storedRotation: -45
   - type: Clothing
     sprite: Objects/Weapons/Melee/cult_halberd.rsi
     quickEquip: false

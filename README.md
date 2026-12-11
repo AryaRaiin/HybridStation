@@ -1,5 +1,5 @@
-<div class="header" align="center">  
-<img alt="HybridStation, logo drawn by RCOI" width="400 height="400" src="https://github.com/AryaRaiin/HybridStation/blob/main/Resources/Textures/_HS/Logo/Logo.png">  
+<div class="header" align="center">
+<img alt="HybridStation, logo drawn by RCOI" width="400 height="400" src="https://github.com/AryaRaiin/HybridStation/blob/main/Resources/Textures/_HS/Logo/Logo.png">
 </div>
 
 HybridStation is a ready-to-use base for all hybrid Space Station 14 gameplay and hosting. It is based on Space Wizards Federation’s [Space Station 14](https://github.com/space-wizards/space-station-14) and includes additional ship content primarily from Frontier Station and Monolith.
@@ -9,7 +9,7 @@ Contributions to HybridStation will be accepted. Large contributions should firs
 
 ## Links
 
-<div class="header" align="center">  
+<div class="header" align="center">
 
 [Upstream](https://spacestation14.com/) | [Steam](https://store.steampowered.com/app/1255460/Space_Station_14/) | [Design Document](https://docs.google.com/document/d/1H5vFMqrHhynw3KEuoP0isqNrjeIuirAj30-FZDNEONc/edit?usp=sharing)
 
@@ -24,10 +24,10 @@ We are currently fixing errors blocking compilation.
 
 ## Documentation
 
-Our [design doc](https://docs.google.com/document/d/1H5vFMqrHhynw3KEuoP0isqNrjeIuirAj30-FZDNEONc/edit?usp=sharing) has information on planned HybridStation features. Space Station 14 documentation can be found at [docs site](https://docs.spacestation14.com/), which contains information on upstream content, engine, game design, and more.  
+Our [design doc](https://docs.google.com/document/d/1H5vFMqrHhynw3KEuoP0isqNrjeIuirAj30-FZDNEONc/edit?usp=sharing) has information on planned HybridStation features. Space Station 14 documentation can be found at [docs site](https://docs.spacestation14.com/), which contains information on upstream content, engine, game design, and more.
 
-Additionally, see these resources for license and attribution information:  
-- [Robust Generic Attribution](https://docs.spacestation14.com/en/specifications/robust-generic-attribution.html)  
+Additionally, see these resources for license and attribution information:
+- [Robust Generic Attribution](https://docs.spacestation14.com/en/specifications/robust-generic-attribution.html)
 - [Robust Station Image](https://docs.spacestation14.com/en/specifications/robust-station-image.html)
 
 
@@ -55,7 +55,7 @@ git clone https://github.com/space-wizards/space-station-14.git
 cd space-station-14
 python RUN_THIS.py
 ```
-3. Compile the solution:  
+3. Compile the solution:
 
 Build the server using `dotnet build`.
 
@@ -65,7 +65,7 @@ Build the server using `dotnet build`.
 
 Code in this repository belongs to several different licenses. Content licensing depends on the repo subfolder.
 
-See the REUSE headers for detailed licensing information for each file for the specific licenses under which contributions are made. 
+See the REUSE headers for detailed licensing information for each file for the specific licenses under which contributions are made.
 
 HybridStation code is licensed under GNU [Affero General Public License version 3.0](https://www.gnu.org/licenses/agpl-3.0.en.html). Some content may be provided under MIT license upon request.
 

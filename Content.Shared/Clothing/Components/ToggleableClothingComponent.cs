@@ -14,7 +14,7 @@ using Content.Shared.Inventory;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
+using Robust.Shared.Serialization; // Goob
 
 namespace Content.Shared.Clothing.Components;
 
@@ -33,7 +33,7 @@ public sealed partial class ToggleableClothingComponent : Component
     ///     Action used to toggle the clothing on or off.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public EntProtoId Action = "ActionToggleSuitPiece";
+    public EntProtoId? Action;
 
     [DataField, AutoNetworkedField]
     public EntityUid? ActionEntity;
@@ -42,6 +42,8 @@ public sealed partial class ToggleableClothingComponent : Component
     /// <summary>
     ///     Default clothing entity prototype to spawn into the clothing container.
     /// </summary>
+    [DataField(required: true), AutoNetworkedField]
+    public EntProtoId ClothingPrototype;
     [DataField, AutoNetworkedField]
     public EntProtoId? ClothingPrototype;
 

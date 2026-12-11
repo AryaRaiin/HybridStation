@@ -3,15 +3,15 @@
   name: job-name-cargotech
   description: job-description-cargotech
   playTimeTracker: JobCargoTechnician
-  setPreference: false # Frontier
-  requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 10800
   startingGear: CargoTechGear
   icon: "JobIconCargoTechnician"
-  supervisors: job-supervisors-hire # Frontier
-  accessGroups: # Frontier
-  - GeneralAccess # Frontier
+  supervisors: job-supervisors-qm
+  guides: [ Cargo ] # TODO: should have a more specific guidebook page instead of using the department itself
+  access:
+  - Cargo
+  - Maintenance
+  extendedAccess:
+  - Salvage
   special:
   - !type:GiveItemOnHolidaySpecial
     holiday: BoxingDay

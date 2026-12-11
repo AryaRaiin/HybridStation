@@ -1,8 +1,8 @@
 - type: entity
-  name: basic slime
-  id: BaseMobAdultSlimes
-  parent: [ SimpleMobBase, MobCombat ]
   abstract: true
+  parent: [ BaseMobSlimes, SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, MobNightVision, BaseMobDestructible ]
+  id: BaseMobAdultSlimes
+  name: basic slime
   description: It looks so much like jelly. I wonder what it tastes like?
   components:
   - type: Sprite
@@ -37,9 +37,8 @@
     tags:
     - FootstepSound
     - DoorBumpOpener
-  - type: Butcherable
-    butcheringType: Knife
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatSlime
       amount: 2
   - type: Respirator
@@ -51,10 +50,12 @@
         Asphyxiation: -1.0
     maxSaturation: 15
   - type: Damageable
-    damageContainer: Biological
     damageModifierSet: Slime
   - type: Bloodstream
-    bloodReagent: Slime
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 150
     bloodlossDamage:
       types:
         Bloodloss:
@@ -72,11 +73,11 @@
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
     reactions:
-    - reagents: [ Water, SpaceCleaner ]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-    - reagents: [ Water ]
+    - reagents: [ Water, Holywater ]
       methods: [ Touch ]
       effects:
       - !type:HealthChange
@@ -87,14 +88,6 @@
         type: Local
         messages: [ "slime-hurt-by-water-popup" ]
         probability: 0.25
-  - type: Body
-    prototype: Slimes
-    requiredLegs: 1
-  - type: SurgeryTarget # Shitmed
-  - type: UserInterface # Shitmed
-    interfaces:
-      enum.SurgeryUIKey.Key:
-        type: SurgeryBui
   - type: MeleeWeapon
     altDisarm: false
     soundHit:
@@ -104,7 +97,6 @@
     damage:
       types:
         Blunt: 6
-        Structural: 4
         Caustic: 4
   - type: InteractionPopup
     successChance: 0.5
@@ -113,53 +105,57 @@
   - type: Speech
     speechVerb: Slime
     speechSounds: Slime
+    allowedEmotes: ['Squish']
   - type: TypingIndicator
     proto: slime
 
 - type: entity
-  name: basic slime
-  id: MobAdultSlimes
-  parent: BaseMobAdultSlimes
   abstract: true
+  parent: BaseMobAdultSlimes
+  id: MobAdultSlimes
+  name: basic slime
   description: It looks so much like jelly. I wonder what it tastes like?
   components:
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
-    - Bubblish
-    understands:
-    - Bubblish
-    # Frontier: Disabled
-    # - type: GhostTakeoverAvailable
-    # - type: GhostRole
-    #   makeSentient: true
-    #   name: ghost-role-information-slimes-name
-    #   description: ghost-role-information-slimes-description
-    #   rules: ghost-role-information-nonantagonist-rules
-    #   raffle:
-    #     settings: short
-    # End Frontier
-  - type: Speech
-    speechVerb: Slime
-    speechSounds: Slime
-    allowedEmotes: ['Squish', 'Bubble', 'Pop'] # Imp: add Bubble, Pop
-  - type: TypingIndicator
-    proto: slime
-  - type: Vocal # Imp
-    sounds: # Imp
-      Male: AnimalSlime # Imp
-      Female: AnimalSlime # Imp
-      Unsexed: AnimalSlime # Imp
+    - Bubblish # Einstein Engines - Language
+  - type: ReplacementAccent
+    accent: slimes
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    prob: 0.05
+    makeSentient: true
+    name: ghost-role-information-slimes-name
+    description: ghost-role-information-slimes-description
+    rules: ghost-role-information-nonantagonist-rules
   - type: NpcFactionMember
     factions:
     - SimpleNeutral
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
+  - type: NPCRetaliation
+    attackMemoryLength: 10
 
 - type: entity
-  name: blue slime
-  id: MobAdultSlimesBlue
+  abstract: true
+  id: BaseAdultSlimesAngry
+  name: base angry slime
+  components:
+  - type: NpcFactionMember
+    factions:
+      - SimpleHostile
+  - type: GhostRole
+    prob: 1
+    description: ghost-role-information-angry-slimes-description
+    rules: ghost-role-information-angry-slimes-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+
+- type: entity
   parent: MobAdultSlimes
+  id: MobAdultSlimesBlue
+  name: blue slime
   components:
   - type: DamageStateVisuals
     states:
@@ -169,26 +165,15 @@
         Base: blue_adult_slime_dead
 
 - type: entity
-  name: blue slime
-  parent: MobAdultSlimesBlue
+  parent: [ BaseAdultSlimesAngry, MobAdultSlimesBlue ]
   id: MobAdultSlimesBlueAngry
+  name: blue slime
   suffix: Angry
-  components:
-  - type: NpcFactionMember
-    factions:
-    - SimpleHostile
-  - type: GhostRole
-    description: ghost-role-information-angry-slimes-description
-    rules: ghost-role-information-angry-slimes-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
 
 - type: entity
-  name: green slime
   parent: MobAdultSlimes
   id: MobAdultSlimesGreen
+  name: green slime
   components:
   - type: Sprite
     layers:
@@ -204,31 +189,20 @@
     damage:
       types:
         Blunt: 6
-        Structural: 4
+
         Caustic: 1
         Poison: 4
 
 - type: entity
-  name: green slime
-  parent: MobAdultSlimesGreen
+  parent: [ BaseAdultSlimesAngry, MobAdultSlimesGreen ]
   id: MobAdultSlimesGreenAngry
+  name: green slime
   suffix: Angry
-  components:
-  - type: NpcFactionMember
-    factions:
-    - SimpleHostile
-  - type: GhostRole
-    description: ghost-role-information-angry-slimes-description
-    rules: ghost-role-information-angry-slimes-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short
 
 - type: entity
-  name: yellow slime
   parent: MobAdultSlimes
   id: MobAdultSlimesYellow
+  name: yellow slime
   components:
   - type: Sprite
     layers:
@@ -244,22 +218,11 @@
     damage:
       types:
         Blunt: 6
-        Structural: 4
+
         Caustic: 4
 
 - type: entity
-  name: yellow slime
-  parent: MobAdultSlimesYellow
+  parent: [ BaseAdultSlimesAngry, MobAdultSlimesYellow ]
   id: MobAdultSlimesYellowAngry
+  name: yellow slime
   suffix: Angry
-  components:
-  - type: NpcFactionMember
-    factions:
-    - SimpleHostile
-  - type: GhostRole
-    description: ghost-role-information-angry-slimes-description
-    rules: ghost-role-information-angry-slimes-rules
-    mindRoles:
-    - MindRoleGhostRoleTeamAntagonist
-    raffle:
-      settings: short

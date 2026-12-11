@@ -1,123 +1,67 @@
-# SPDX-FileCopyrightText: 2022 Andreas Kämper
-# SPDX-FileCopyrightText: 2022 Emisse
-# SPDX-FileCopyrightText: 2022 Fishfish458
-# SPDX-FileCopyrightText: 2022 Kai Shiba
-# SPDX-FileCopyrightText: 2022 fishfish458 <fishfish458>
-# SPDX-FileCopyrightText: 2022 mirrorcult
-# SPDX-FileCopyrightText: 2023 Dvir
-# SPDX-FileCopyrightText: 2023 Floofi
-# SPDX-FileCopyrightText: 2023 JoeHammad1844
-# SPDX-FileCopyrightText: 2023 Kilk
-# SPDX-FileCopyrightText: 2023 MagnusCrowe
-# SPDX-FileCopyrightText: 2023 Maxtone
-# SPDX-FileCopyrightText: 2023 Velcroboy
-# SPDX-FileCopyrightText: 2023 evilexecutive
-# SPDX-FileCopyrightText: 2024 Alekshhh
-# SPDX-FileCopyrightText: 2024 Checkraze
-# SPDX-FileCopyrightText: 2024 ErhardSteinhauer
-# SPDX-FileCopyrightText: 2024 GNF54
-# SPDX-FileCopyrightText: 2024 Hanz
-# SPDX-FileCopyrightText: 2024 Moomoobeef
-# SPDX-FileCopyrightText: 2024 Pieter-Jan Briers
-# SPDX-FileCopyrightText: 2024 SabatonShip
-# SPDX-FileCopyrightText: 2024 Whatstone
-# SPDX-FileCopyrightText: 2024 icekot8
-# SPDX-FileCopyrightText: 2024 lzk
-# SPDX-FileCopyrightText: 2025 Shy-ivy
-# SPDX-FileCopyrightText: 2025 Smith
-# SPDX-FileCopyrightText: 2025 starch
-#
-# SPDX-License-Identifier: MPL-2.0
-
 - type: vendingMachineInventory
   id: MediDrobeInventory
-  startingInventory:
-    ClothingBackpackMedical: 4
-    ClothingBackpackSatchelMedical: 4
-    ClothingBackpackDuffelMedical: 4
-    ClothingBackpackMessengerMedical: 4 # Frontier
-    ClothingOuterEVASuitMedic: 4 # Frontier
-    ClothingUniformJumpsuitMedicalDoctor: 4
-    ClothingUniformJumpskirtMedicalDoctor: 4
-    ClothingBeltMedical: 4
-    ClothingHeadHatBeretMedic: 4
-    ClothingHeadNurseHat: 4
-    ClothingOuterCoatLab: 4
-    ClothingOuterWinterMed: 2
-    ClothingShoesColorWhite: 4
-    ClothingShoesBootsWinterMed: 2
-    ClothingHandsGlovesLatex: 4
-    ClothingHandsGlovesNitrile: 2
-    ClothingEyesHudMedical: 4
-    ClothingEyesEyepatchHudMedical: 4 # Frontier
-    ClothingHeadsetMedical: 4
-    EncryptionKeyMedical: 10
-    ClothingMaskBreathMedical: 4
-    ClothingOuterHospitalGown: 5
-    UniformScrubsColorGreen: 4
-    UniformScrubsColorBlue: 4
-    UniformScrubsColorPurple: 4
-    ClothingHeadHatSurgcapGreen: 4
-    ClothingHeadHatSurgcapBlue: 4
-    ClothingHeadHatSurgcapPurple: 4
-# Paramed:
-    ClothingUniformJumpsuitParamedic: 4
-    ClothingUniformJumpskirtParamedic: 4
-    ClothingOuterWinterPara: 2
-    ClothingShoesBootsWinterParamedic: 2
-    ClothingOuterCoatParamedicWB: 2
-    ClothingHeadHatParamedicsoft: 2
-    ClothingBeltMedicalEMT: 4 # Frontier, empty
-    UndeterminedVoidsuitParamedic: 1
-    ClothingOuterDavidsJacket: 4 # Goobstation
-# Virology:
-    ClothingBackpackVirology: 2
-    ClothingBackpackSatchelVirology: 2
-    ClothingBackpackDuffelVirology: 2
-    ClothingBackpackMessengerVirology: 2 # Frontier
-    ClothingUniformJumpsuitVirology: 2
-    ClothingUniformJumpskirtVirology: 2
-    ClothingOuterWinterViro: 2
-    ClothingOuterCoatLabViro: 2
-    ClothingMaskSterile: 4
-    ClothingHeadHatHoodBioVirology: 2
-    ClothingOuterBioVirology: 2
-    ClothingShoesBootsWinterViro: 2 #Delta V: Add departmental winter boots
-# Chem:
-    ClothingBackpackChemistry: 2
-    ClothingBackpackSatchelChemistry: 2
-    ClothingBackpackDuffelChemistry: 2
-    ClothingBackpackMessengerChemistry: 2 # Frontier
-    ChemBag: 2
-    HandLabeler: 4
-    ClothingUniformJumpsuitChemistry: 2
-    ClothingUniformJumpskirtChemistry: 2
-    ClothingOuterWinterChem: 2
-    ClothingOuterCoatLabChem: 2
-    ClothingShoesBootsWinterChem: 2 #Delta V: Add departmental winter boots
-# Genetics:
-    ClothingUniformJumpsuitGenetics: 2
-    ClothingUniformJumpskirtGenetics: 2
-    ClothingOuterCoatLabGene: 2
-    ClothingOuterWinterGen: 2
-    ClothingBackpackGenetics: 2
-    ClothingBackpackSatchelGenetics: 2
-    ClothingBackpackDuffelGenetics: 2
-    ClothingShoesBootsWinterGenetics: 2 #Delta V: Add departmental winter boots
-# Physician:
-    ClothingUniformJumpsuitSeniorPhysician: 1
-    ClothingUniformJumpskirtSeniorPhysician: 1
-    ClothingOuterCoatLabSeniorPhysician: 1
-    ClothingHeadHatBeretBrigmedic: 1
-# Psychologist:
-    ClothingUniformJumpsuitPsychologist: 1
-    ClothingUniformJumpskirtPsychologist: 1
-    ClothingEyesGlasses: 1
-    ClothingShoesLeather: 1
-    RubberStampPsychologist: 1
-# CMO:
-  contrabandInventory: # Frontier - Hidden inventory
-    ClothingUniformJumpskirtOfLife: 1
-    ToyFigurineMedicalDoctor: 1
-    ToyFigurineParamedic: 1
-    ToyFigurineChiefMedicalOfficer: 1
+  categories:
+  - name: vending-machine-category-bags
+    icon: { entity: ClothingBackpackMedical }
+    startingInventory:
+      ClothingBackpackMedical: 2
+      ClothingBackpackDuffelMedical: 2
+      ClothingBackpackSatchelMedical: 2
+      ClothingBackpackMessengerMedical: 2 # Frontier
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitMedicalDoctor }
+    startingInventory:
+      ClothingUniformJumpsuitMedicalDoctor: 2
+      ClothingUniformJumpskirtMedicalDoctor: 2
+      UniformScrubsColorGreen: 2
+      UniformScrubsColorBlue: 2
+      UniformScrubsColorPurple: 2
+      ClothingUniformJumpsuitParamedic: 1
+      ClothingUniformJumpskirtParamedic: 1
+    contrabandInventory:
+      ClothingUniformJumpskirtOfLife: 1
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterCoatLab }
+    startingInventory:
+      ClothingOuterCoatLab: 2
+      ClothingOuterWinterMed: 2
+      ClothingOuterCoatParamedicWB: 1
+      ClothingOuterWinterPara: 1
+  - name: vending-machine-category-footwear
+    icon: { entity: ClothingShoesColorWhite }
+    startingInventory:
+      ClothingShoesColorBlue: 2
+      ClothingShoesColorWhite: 2
+      ClothingShoesBootsWinterMed: 2
+      ClothingShoesBootsWinterViro: 2 #Delta V: Add departmental winter boots
+      ClothingShoesBootsWinterChem: 2 #Delta V: Add departmental winter boots
+      ClothingShoesBootsWinterGenetics: 2 #Delta V: Add departmental winter boots
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatBeretMedic }
+    startingInventory:
+      ClothingHeadHatBeretMedic: 2
+      ClothingHeadNurseHat: 2
+      ClothingHeadHatParamedicsoft: 1
+      ClothingHeadHatSurgcapGreen: 2
+      ClothingHeadHatSurgcapBlue: 2
+      ClothingHeadHatSurgcapPurple: 2
+  - name: vending-machine-category-gloves
+    icon: { entity: ClothingHandsGlovesLatex }
+    startingInventory:
+      ClothingHandsGlovesLatex: 2
+      ClothingHandsGlovesNitrile: 2
+  - name: vending-machine-category-eyewear
+    icon: { entity: ClothingEyesHudMedical }
+    startingInventory:
+      ClothingEyesHudMedical: 2
+      ClothingEyesEyepatchHudMedical: 2
+  - name: vending-machine-category-equipment
+    icon: { entity: ClothingEyesHudMedical }
+    startingInventory:
+      ClothingMaskSterile: 2
+      ClothingHeadsetMedical: 2
+    contrabandInventory:
+      ToyFigurineMedicalDoctor: 1
+      ToyFigurineParamedic: 1
+      ToyFigurineChiefMedicalOfficer: 1
+      ClothingUniformJumpskirtOfLife: 1 # Frontier

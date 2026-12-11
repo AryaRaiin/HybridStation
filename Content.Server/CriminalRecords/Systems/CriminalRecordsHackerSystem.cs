@@ -1,26 +1,24 @@
 using Content.Server.Chat.Systems;
 using Content.Server.Station.Systems;
-using Content.Server.StationRecords.Systems;
 using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Components;
 using Content.Shared.CriminalRecords.Systems;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Security;
 using Content.Shared.StationRecords;
-using Robust.Shared.Prototypes;
+using Content.Shared.StationRecords.Systems;
 using Robust.Shared.Random;
 using Content.Server._NF.SectorServices; // Frontier
 
 namespace Content.Server.CriminalRecords.Systems;
 
-public sealed class CriminalRecordsHackerSystem : SharedCriminalRecordsHackerSystem
+public sealed partial class CriminalRecordsHackerSystem : SharedCriminalRecordsHackerSystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly CriminalRecordsSystem _criminalRecords = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    // [Dependency] private readonly StationSystem _station = default!; // Frontier
-    [Dependency] private readonly StationRecordsSystem _records = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private CriminalRecordsSystem _criminalRecords = default!;
+    [Dependency] private IRobustRandom _random = default!;
+//   [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private readonly SectorServiceSystem _sectorService = default!;
 
     public override void Initialize()
@@ -42,7 +40,7 @@ public sealed class CriminalRecordsHackerSystem : SharedCriminalRecordsHackerSys
             return;
         // End Frontier: sector-wide records
 
-        var reasons = _proto.Index(ent.Comp.Reasons);
+        var reasons = ProtoMan.Index(ent.Comp.Reasons);
         foreach (var (key, record) in _records.GetRecordsOfType<CriminalRecord>(station))
         {
             var reason = _random.Pick(reasons);

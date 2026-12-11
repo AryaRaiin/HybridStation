@@ -7,7 +7,6 @@
   - type: Tag
     tags:
     - FireAxe
-  - type: Sharp
   - type: Execution
     doAfterDuration: 4.0
   - type: Sprite
@@ -22,7 +21,7 @@
       types:
         # axes are kinda like sharp hammers, you know?
         Slash: 20
-        Structural: 10
+        Structural: 3
     soundHit:
       collection: MetalThud
   - type: Wieldable
@@ -30,8 +29,14 @@
     damage:
       types:
         Slash: 25
-        Structural: 40
+        Structural: 15
   - type: Item
+    shape:
+    - 1,0,2,5
+    - 0,0,0,2
+    storedSprite:
+      state: storage
+      sprite: Objects/Weapons/Melee/fireaxe.rsi
     size: Ginormous
   - type: Clothing
     sprite: Objects/Weapons/Melee/fireaxe.rsi
@@ -42,13 +47,16 @@
   - type: Tool
     qualities:
     - Prying
+    - Slicing
+    - Sawing
     - Axing # DeltaV - The return of fireaxe prying
   - type: ToolTileCompatible
   - type: Prying
   - type: UseDelay
     delay: 1
   - type: StealTarget
-    stealGroup: FireAxe
+    stealGroup:
+    - FireAxe
   - type: IgniteOnMeleeHit
     fireStacks: -4
   - type: Scalpel # Shitmed
@@ -62,11 +70,20 @@
 - type: entity
   id: FireAxeFlaming
   name: fire axe
-  parent: [BaseC3SyndicateContraband, FireAxe] # Frontier: BaseSyndicateContraband<BaseC3SyndicateContraband
+  parent: [ BaseC3SyndicateContraband, FireAxe] # Frontier: BaseSyndicateContraband<BaseC3SyndicateContraband
   description: Why fight fire with an axe when you can fight with fire and axe? Now featuring rugged rubberized handle!
   components:
   - type: MeleeWeapon
-    wideAnimationRotation: 90
+    wideAnimationRotation: 135
+    swingLeft: true
+  - type: Item
+    shape:
+    - 1,0,2,5
+    - 0,0,0,2
+    storedSprite:
+      state: storage
+      sprite: Objects/Weapons/Melee/fireaxeflaming.rsi
+    size: Ginormous
   - type: IgniteOnMeleeHit
     fireStacks: 1
   - type: Sprite

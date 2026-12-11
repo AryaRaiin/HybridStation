@@ -1,36 +1,6 @@
-# SPDX-FileCopyrightText: 2020 AJCM-git
-# SPDX-FileCopyrightText: 2020 DrSmugleaf
-# SPDX-FileCopyrightText: 2020 Paul Ritter
-# SPDX-FileCopyrightText: 2020 Swept
-# SPDX-FileCopyrightText: 2020 Víctor Aguilera Puerto
-# SPDX-FileCopyrightText: 2020 py01
-# SPDX-FileCopyrightText: 2021 20kdc
-# SPDX-FileCopyrightText: 2021 Julian Giebel
-# SPDX-FileCopyrightText: 2021 Pieter-Jan Briers
-# SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto
-# SPDX-FileCopyrightText: 2021 metalgearsloth
-# SPDX-FileCopyrightText: 2022 Jacob Tong
-# SPDX-FileCopyrightText: 2022 Peptide90
-# SPDX-FileCopyrightText: 2022 T-Stalker
-# SPDX-FileCopyrightText: 2023 Leon Friedrich
-# SPDX-FileCopyrightText: 2023 ProPandaBear
-# SPDX-FileCopyrightText: 2024 Kara
-# SPDX-FileCopyrightText: 2024 Ko4ergaPunk
-# SPDX-FileCopyrightText: 2024 Nemanja
-# SPDX-FileCopyrightText: 2024 Plykiya
-# SPDX-FileCopyrightText: 2024 Winkarst
-# SPDX-FileCopyrightText: 2025 LukeZurg22
-# SPDX-FileCopyrightText: 2025 Whatstone
-# SPDX-FileCopyrightText: 2025 dustylens
-# SPDX-FileCopyrightText: 2025 robinthedragon
-# SPDX-FileCopyrightText: 2025 spderman3333
-# SPDX-FileCopyrightText: 2025 starch
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: BaseBarSign
-  parent: [ BaseWallmountGlass, BaseWallmountMachine ]
+  parent: [ BaseWallmountGlass, BaseWallmountMachine, StructureHealthMachineWeak ]
   name: bar sign
   abstract: true
   components:
@@ -40,8 +10,9 @@
     sprite: Structures/Wallmounts/barsign.rsi
     state: empty
   - type: BarSign
+    emped: EmpBarSign
   - type: AccessReader
-  #   access: [["Bar"]] # Frontier
+    access: [["Bar"]]
   - type: ActivatableUIRequiresPower
   - type: ActivatableUIRequiresAccess
   - type: ActivatableUI
@@ -57,10 +28,8 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
+        damage: 100
       behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalGlassBreak
@@ -294,27 +263,34 @@
   parent: BaseBarSign
   id: BarSignSpacebucks
   name: Spacebucks
-  description: You can't get away from them, even in space, and even after we started calling them 'credits' instead.
+  description: You can't get away from them, even in space, and even after we started calling them 'spesos' instead.
   components:
   - type: BarSign
     current: Spacebucks
 
-# Frontier: use the /tg/ maltroach definition
-# - type: entity
-#   parent: BaseBarSign
-#   id: BarSignMaltroach
-#   name: The Maltroach
-#   description: Squeak!
-#   components:
-#   - type: BarSign
-#     current: Maltroach
-# End Frontier
+- type: entity
+  parent: BaseBarSign
+  id: BarSignMaltroach
+  name: The Maltroach
+  description: Squeak!
+  components:
+  - type: BarSign
+    current: Maltroach
 
 - type: entity
   parent: BaseBarSign
   id: BarSignWhiskeyEchoes
   name: Whiskey Echoes
-  description: An elite bar for elite oper-wait, this is TSF space. Why's this sign in the database?
+  description: An elite bar for elite oper-wait, this is a Nanotrasen station. Why's this sign in the database?
   components:
   - type: BarSign
     current: WhiskeyEchoes
+
+- type: entity
+  parent: BaseBarSign
+  id: BarSignEmped
+  name: glitchy bar sign
+  description: You imagine a good smack might fix it.
+  components:
+  - type: BarSign
+    current: EmpBarSign

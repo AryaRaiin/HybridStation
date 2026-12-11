@@ -1,6 +1,5 @@
-﻿using Content.Shared.Body.Components;
-using Content.Shared.Body.Events;
-using Content.Shared.Ghost;
+using Content.Shared.Body.Components;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
@@ -10,17 +9,17 @@ using Content.Shared._Shitmed.Body.Organ; // Shitmed
 
 namespace Content.Shared.Body.Systems;
 
-public sealed class BrainSystem : EntitySystem
+public sealed partial class BrainSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
     [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BrainComponent, OrganAddedToBodyEvent>(HandleAddition);
-        SubscribeLocalEvent<BrainComponent, OrganRemovedFromBodyEvent>(HandleRemoval); // Shitmed Change
+        SubscribeLocalEvent<BrainComponent, OrganGotInsertedEvent>((uid, _, args) => HandleMind(args.Target, uid));
+        SubscribeLocalEvent<BrainComponent, OrganGotRemovedEvent>((uid, _, args) => HandleMind(uid, args.Target));
         SubscribeLocalEvent<BrainComponent, PointAttemptEvent>(OnPointAttempt);
     }
 

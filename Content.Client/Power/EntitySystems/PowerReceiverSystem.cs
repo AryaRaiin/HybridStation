@@ -14,7 +14,7 @@ using Robust.Shared.GameStates;
 
 namespace Content.Client.Power.EntitySystems;
 
-public sealed class PowerReceiverSystem : SharedPowerReceiverSystem
+public sealed partial class PowerReceiverSystem : SharedPowerReceiverSystem
 {
     public override void Initialize()
     {

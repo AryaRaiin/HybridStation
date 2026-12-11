@@ -1,7 +1,3 @@
-// UPSTREAM: Ported from space-wizards/space-station-14
-// Commit: 4310a9e
-// URL: https://github.com/space-wizards/space-station-14/blob/4310a9e/Content.Shared/Roles/JobWeightPrototype.cs
-
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Roles;

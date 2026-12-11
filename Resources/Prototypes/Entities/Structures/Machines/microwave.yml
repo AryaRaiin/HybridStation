@@ -1,50 +1,6 @@
-# SPDX-FileCopyrightText: 2019 DamianX
-# SPDX-FileCopyrightText: 2019 L.E.D
-# SPDX-FileCopyrightText: 2020 AJCM-git
-# SPDX-FileCopyrightText: 2020 DrSmugleaf
-# SPDX-FileCopyrightText: 2020 FL-OZ
-# SPDX-FileCopyrightText: 2020 Hugo Laloge
-# SPDX-FileCopyrightText: 2020 JiimBob
-# SPDX-FileCopyrightText: 2020 Paul Ritter
-# SPDX-FileCopyrightText: 2020 Víctor Aguilera Puerto
-# SPDX-FileCopyrightText: 2020 nuke
-# SPDX-FileCopyrightText: 2020 py01
-# SPDX-FileCopyrightText: 2021 20kdc
-# SPDX-FileCopyrightText: 2021 Acruid
-# SPDX-FileCopyrightText: 2021 Leon Friedrich
-# SPDX-FileCopyrightText: 2021 Pieter-Jan Briers
-# SPDX-FileCopyrightText: 2021 Swept
-# SPDX-FileCopyrightText: 2021 SweptWasTaken
-# SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto
-# SPDX-FileCopyrightText: 2021 Ygg01
-# SPDX-FileCopyrightText: 2021 metalgearsloth
-# SPDX-FileCopyrightText: 2022 Jacob Tong
-# SPDX-FileCopyrightText: 2022 Peptide90
-# SPDX-FileCopyrightText: 2022 Rane
-# SPDX-FileCopyrightText: 2022 mirrorcult
-# SPDX-FileCopyrightText: 2023 Nemanja
-# SPDX-FileCopyrightText: 2023 Sir Winters
-# SPDX-FileCopyrightText: 2023 Vasilis
-# SPDX-FileCopyrightText: 2023 deltanedas
-# SPDX-FileCopyrightText: 2024 Cojoke
-# SPDX-FileCopyrightText: 2024 Dvir
-# SPDX-FileCopyrightText: 2024 Ian
-# SPDX-FileCopyrightText: 2024 ShadowCommander
-# SPDX-FileCopyrightText: 2024 SpeltIncorrectyl
-# SPDX-FileCopyrightText: 2024 TinManTim
-# SPDX-FileCopyrightText: 2024 Verm
-# SPDX-FileCopyrightText: 2024 Whatstone
-# SPDX-FileCopyrightText: 2024 lzk
-# SPDX-FileCopyrightText: 2024 themias
-# SPDX-FileCopyrightText: 2025 Ilya246
-# SPDX-FileCopyrightText: 2025 starch
-# SPDX-FileCopyrightText: 2025 tonotom
-#
-# SPDX-License-Identifier: MPL-2.0
-
 - type: entity
   id: KitchenMicrowave
-  parent: [ BaseMachinePowered, SmallConstructibleMachine ]
+  parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
   name: microwave
   description: It's magic.
   components:
@@ -86,7 +42,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: UserInterface
     interfaces:
@@ -122,31 +78,20 @@
       shader: unshaded
       map: ["bloodyunshaded"]
       visible: false
+  - type: Damageable
+    damageModifierSet: GlassMod
   - type: Destructible
     thresholds:
     - trigger: # Excess damage, don't spawn entities
         !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
         damage: 100
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Breakage"]
-    - trigger: # Mono - why the fuck was this indestructible?
-        !type:DamageTrigger
-        damage: 300
-      behaviors:
-      - !type:ChangeConstructionNodeBehavior
-        node: machineFrame
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
-          collection: MetalBreak
+          collection: MetalGlassBreak
+      - !type:EmptyContainersBehaviour
+        containers:
+        - microwave_entity_container
   - type: Explosive
     explosionType: Default
     maxIntensity: 10
@@ -155,7 +100,10 @@
     canCreateVacuum: false
     deleteAfterExplosion: false
   - type: ApcPowerReceiver
-    powerLoad: 400
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
   - type: Machine
     board: MicrowaveMachineCircuitboard
   - type: ContainerContainer
@@ -164,12 +112,12 @@
       machine_board: !type:Container
       machine_parts: !type:Container
   - type: AutomationSlots # Goobstation
-    slots:
-    - !type:AutomatedContainer
-      input: AutomationSlotInput
-      output: AutomationSlotInput
-      containerId: microwave_entity_container
-      maxItems: 10 # have to manually keep it in sync with capacity on Microwave at the top
+    slots: # Goobstation
+    - !type:AutomatedContainer # Goobstation
+      input: AutomationSlotInput # Goobstation
+      output: AutomationSlotInput # Goobstation
+      containerId: microwave_entity_container # Goobstation
+      maxItems: 10 # Goobstation to manually keep it in sync with capacity on Microwave at the top
   - type: EmptyOnMachineDeconstruct
     containers:
     - microwave_entity_container
@@ -180,6 +128,9 @@
   - type: Item
     sprite: Structures/Machines/microwave.rsi
     size: Ginormous
+    shape:
+    - 0,0,5,4
+    storedOffset: 0,7
   - type: MultiHandedItem
   - type: MeleeWeapon
     attackRate: 0.5
@@ -212,13 +163,13 @@
 
 - type: entity
   id: SyndicateMicrowave
-  parent: KitchenMicrowave
+  parent: [ KitchenMicrowave, BaseSyndicateContraband ]
   name: donk co. microwave
   description: So advanced, it can cook donk-pockets in a mere 2.5 seconds!
   components:
   - type: Microwave
     cookTimeMultiplier: 0.5
-    baseHeatMultiplier: 200
+    objectHeatMultiplier: 200
     capacity: 10
     canMicrowaveIdsSafely: false
     explosionChance: 1 # Frontier 0.3<1
@@ -235,6 +186,9 @@
   - type: Item
     sprite: Structures/Machines/microwave_syndie.rsi
     size: Ginormous
+    shape:
+    - 0,0,5,4
+    storedOffset: 0,7
   - type: MeleeWeapon
     attackRate: 0.75
     damage:

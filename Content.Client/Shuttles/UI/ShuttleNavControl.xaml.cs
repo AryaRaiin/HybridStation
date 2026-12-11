@@ -39,8 +39,7 @@ using Content.Client.Station; // Frontier
 using Content.Shared._Crescent.ShipShields; // Crescent
 using Content.Client._Mono.Radar; // Mono
 using Content.Shared._Mono.Detection; // Mono
-using Content.Shared._Mono.Radar;
-using Robust.Shared.Physics.Collision.Shapes;
+using Content.Shared._Mono.Radar; // Mono
 using Robust.Shared.Timing; // Mono
 
 namespace Content.Client.Shuttles.UI;
@@ -50,7 +49,7 @@ namespace Content.Client.Shuttles.UI;
 //public sealed partial class ShuttleNavControl : BaseShuttleControl
 public partial class ShuttleNavControl : BaseShuttleControl // Mono
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    private readonly SharedMapSystem _maps;
     [Dependency] private readonly IUserInterfaceManager _uiManager = default!; // Mono
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _transform;
@@ -77,6 +76,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public bool ShowIFF { get; set; } = true;
     public bool ShowIFFShuttles { get; set; } = true; // Mono
     public bool ShowDocks { get; set; } = true;
+    public bool ShowCargoDocks { get; set; } = true;
+    public bool ShowArrivalDocks { get; set; } = true;
     public bool RotateWithEntity { get; set; } = true;
 
     public float MaximumIFFDistance { get; set; } = 3000f; // Frontier // Mono - 3000 by default to not gigaclutter
@@ -123,6 +124,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public ShuttleNavControl(float minRange=64f, float maxRange=256f, float range=256f) : base(minRange, maxRange, range) // Mono allow overrides to default
     {
         RobustXamlLoader.Load(this);
+        _maps = EntManager.System<SharedMapSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();
         _station = EntManager.System<StationSystem>(); // Frontier
@@ -388,7 +390,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         var viewAABB = viewBounds.CalcBoundingBox();
 
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
+        _maps.FindGridsIntersecting(xform.MapID, new Box2(mapPos.Position - MaxRadarRangeVector, mapPos.Position + MaxRadarRangeVector), ref _grids, approx: true, includeMap: false);
 
         // Frontier - collect blip location data outside foreach - more changes ahead
         var blipDataList = new List<BlipData>();
@@ -466,15 +468,16 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
             if (shouldDrawIFF)
             {
+                // Display the coordinates of the center of the grid and its distance from the console.
                 //var gridCentre = Vector2.Transform(gridBody.LocalCenter, curGridToView);
                 //gridCentre.Y = -gridCentre.Y;
-
+                
                 // Frontier: IFF drawing functions
                 // The actual position in the UI. We offset the matrix position to render it off by half its width
                 // plus by the offset.
                 //var uiPosition = ScalePosition(gridCentre) / UIScale;
                 var uiPosition = gridUiPosition; // Mono
-
+                
                 // Confines the UI position within the viewport.
                 var uiXCentre = (int)Width / 2;
                 var uiYCentre = (int)Height / 2;
@@ -763,16 +766,24 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     }
     // UNKNOWN END
 
+    /// <summary>
+    /// Draws the docking ports: Cargo, Arrivals and General(ShowDocks) on the radar. This is a separate method to avoid cluttering the main Draw method.
+    /// </summary>
     private void DrawDocks(DrawingHandleScreen handle, EntityUid uid, Matrix3x2 gridToView)
     {
-        if (!ShowDocks)
+        if (!ShowDocks && !ShowCargoDocks && !ShowArrivalDocks)
             return;
 
-        const float DockScale = 0.6f;
+        const float dockScale = 0.6f;
+        var topLeft = new Vector2(-dockScale, -dockScale);
+        var topRight = new Vector2(dockScale, -dockScale);
+        var bottomRight = new Vector2(dockScale, dockScale);
+        var bottomLeft = new Vector2(-dockScale, dockScale);
+
         var nent = EntManager.GetNetEntity(uid);
 
         const float sqrt2 = 1.41421356f;
-        const float dockRadius = DockScale * sqrt2;
+        const float dockRadius = dockScale * sqrt2;
         // Worst-case bounds used to cull a dock:
         Box2 viewBounds = new Box2(
             -dockRadius * UIScale,
@@ -782,6 +793,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         if (_docks.TryGetValue(nent, out var docks))
         {
+            Span<Vector2> verts = new Vector2[4];
             foreach (var state in docks)
             {
                 var position = state.Coordinates.Position;
@@ -795,15 +807,23 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                 //var color = Color.ToSrgb(state.HighlightedColor);
                 var color = Color.ToSrgb(state.HighlightedRadarColor); // Frontier
 
-                var verts = new[]
-                {
-                    Vector2.Transform(position + new Vector2(-DockScale, -DockScale), gridToView),
-                    Vector2.Transform(position + new Vector2(DockScale, -DockScale), gridToView),
-                    Vector2.Transform(position + new Vector2(DockScale, DockScale), gridToView),
-                    Vector2.Transform(position + new Vector2(-DockScale, DockScale), gridToView),
-                };
+                verts[0] = Vector2.Transform(position + topLeft, gridToView);
+                verts[1] = Vector2.Transform(position + topRight, gridToView);
+                verts[2] = Vector2.Transform(position + bottomRight, gridToView);
+                verts[3] = Vector2.Transform(position + bottomLeft, gridToView);
 
-                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color.WithAlpha(0.8f));
+                switch (state.Category)
+                {
+                    case LegendCategory.Cargo when !ShowCargoDocks:
+                    case LegendCategory.Arrivals when !ShowArrivalDocks:
+                    case LegendCategory.General when !ShowDocks:
+                        continue;
+                }
+
+                if (state.GridDockedWith == null)
+                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color.WithAlpha(0.8f));
+                else
+                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color.WithAlpha(0.2f));
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, verts, color);
             }
 

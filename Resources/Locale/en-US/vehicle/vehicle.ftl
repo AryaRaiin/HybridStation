@@ -1,5 +1,5 @@
-vehicle-use-key = You use {THE($keys)} to start {THE($vehicle)}.
-# Frontier
-vehicle-cannot-pull = You need to stop pulling {THE($object)} before you can ride {THE($vehicle)}.
-
-vehicle-slot-component-slot-name-keys = Keys
+vehicle-slot-component-slot-name-keys = keys
+container-vehicle-verb-enter = Enter
+container-vehicle-verb-remove-operator = Remove operator
+container-vehicle-entry-denied = You cannot operate this.
+container-vehicle-operator-removal-started = {$user} is pulling the operator out of the {$vehicle}!

@@ -2,13 +2,18 @@
   parent: Clothing
   id: PortableRecharger
   name: portable recharger
-  description: A high-tech recharger adapted for portability equipped with an inbuilt microreactor. # Mono
+  description: High-tech recharger adapted for portability.
   components:
   - type: Item
-    size: Huge # Mono Revert
+    size: Huge
   - type: Sprite
     sprite: Objects/Power/portable_recharger.rsi
-    state: charging
+    layers:
+    - map: ["enum.PowerChargerVisualLayers.Base"]
+      state: charging
+    - map: ["enum.PowerChargerVisualLayers.Light"]
+      state: charging-unlit
+      shader: unshaded
   - type: Clothing
     equippedPrefix: charging
     quickEquip: false
@@ -32,11 +37,12 @@
     containers:
       charger_slot: !type:ContainerSlot
   - type: ItemSlots
+    allowSmartEquip: true
     slots:
       charger_slot:
         ejectOnInteract: false # Mono
         ejectOnUse: true # Mono
         whitelist:
           components:
-          - HitscanBatteryAmmoProvider
-          - ProjectileBatteryAmmoProvider
+          - BatteryAmmoProvider
+          - HitscanBatteryAmmoProvider # Mono

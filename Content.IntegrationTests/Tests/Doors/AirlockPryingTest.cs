@@ -6,6 +6,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+#nullable enable
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.Doors.Systems;
 using Content.Shared.Doors.Components;
@@ -14,19 +16,21 @@ namespace Content.IntegrationTests.Tests.Doors;
 
 public sealed class AirlockPryingTest : InteractionTest
 {
+    [SidedDependency(Side.Server)] private DoorSystem _sDoorSystem = default!;
+
     [Test]
     public async Task PoweredClosedAirlock_Pry_DoesNotOpen()
     {
         await SpawnTarget(Airlock);
-        await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
+        ToggleNeedPower();
 
-        await RunTicks(20); // Mono increase
+        await RunTicksSync(1);
 
-        Assert.That(TryComp<AirlockComponent>(out var airlockComp), "Airlock does not have AirlockComponent?");
-        Assert.That(airlockComp.Powered, "Airlock should be powered for this test.");
+        Assume.That(TryComp<AirlockComponent>(out var airlockComp), $"Airlock does not have {nameof(AirlockComponent)}");
+        Assume.That(airlockComp.Powered, "Airlock should be powered for this test.");
 
-        Assert.That(TryComp<DoorComponent>(out var doorComp), "Airlock does not have DoorComponent?");
-        Assert.That(doorComp.State, Is.EqualTo(DoorState.Closed), "Airlock did not start closed.");
+        Assume.That(TryComp<DoorComponent>(out var doorComp), $"Airlock does not have {nameof(DoorComponent)}");
+        Assume.That(doorComp.State, Is.EqualTo(DoorState.Closed), "Airlock did not start closed.");
 
         await InteractUsing(Pry);
 
@@ -37,18 +41,17 @@ public sealed class AirlockPryingTest : InteractionTest
     public async Task PoweredOpenAirlock_Pry_DoesNotClose()
     {
         await SpawnTarget(Airlock);
-        await SpawnEntity("APCBasic", SEntMan.GetCoordinates(TargetCoords));
+        ToggleNeedPower();
 
-        await RunTicks(20); // Mono change: 20 ticks instead of 1 due to power update change
+        await RunTicks(1);
 
-        Assert.That(TryComp<AirlockComponent>(out var airlockComp), "Airlock does not have AirlockComponent?");
-        Assert.That(airlockComp.Powered, "Airlock should be powered for this test.");
+        Assume.That(TryComp<AirlockComponent>(out var airlockComp), $"Airlock does not have {nameof(AirlockComponent)}");
+        Assume.That(airlockComp.Powered, "Airlock should be powered for this test.");
 
-        var doorSys = SEntMan.System<DoorSystem>();
-        await Server.WaitPost(() => doorSys.SetState(SEntMan.GetEntity(Target.Value), DoorState.Open));
+        await Server.WaitPost(() => _sDoorSystem.SetState(STarget.Value, DoorState.Open));
 
-        Assert.That(TryComp<DoorComponent>(out var doorComp), "Airlock does not have DoorComponent?");
-        Assert.That(doorComp.State, Is.EqualTo(DoorState.Open), "Airlock did not start open.");
+        Assume.That(TryComp<DoorComponent>(out var doorComp), $"Airlock does not have {nameof(DoorComponent)}");
+        Assume.That(doorComp.State, Is.EqualTo(DoorState.Open), "Airlock did not start open.");
 
         await InteractUsing(Pry);
 
@@ -60,11 +63,11 @@ public sealed class AirlockPryingTest : InteractionTest
     {
         await SpawnTarget(Airlock);
 
-        Assert.That(TryComp<AirlockComponent>(out var airlockComp), "Airlock does not have AirlockComponent?");
-        Assert.That(airlockComp.Powered, Is.False, "Airlock should not be powered for this test.");
+        Assume.That(TryComp<AirlockComponent>(out var airlockComp), $"Airlock does not have {nameof(AirlockComponent)}");
+        Assume.That(airlockComp.Powered, Is.False, "Airlock should not be powered for this test.");
 
-        Assert.That(TryComp<DoorComponent>(out var doorComp), "Airlock does not have DoorComponent?");
-        Assert.That(doorComp.State, Is.EqualTo(DoorState.Closed), "Airlock did not start closed.");
+        Assume.That(TryComp<DoorComponent>(out var doorComp), $"Airlock does not have {nameof(DoorComponent)}");
+        Assume.That(doorComp.State, Is.EqualTo(DoorState.Closed), "Airlock did not start closed.");
 
         await InteractUsing(Pry);
 
@@ -76,14 +79,13 @@ public sealed class AirlockPryingTest : InteractionTest
     {
         await SpawnTarget(Airlock);
 
-        Assert.That(TryComp<AirlockComponent>(out var airlockComp), "Airlock does not have AirlockComponent?");
-        Assert.That(airlockComp.Powered, Is.False, "Airlock should not be powered for this test.");
+        Assume.That(TryComp<AirlockComponent>(out var airlockComp), $"Airlock does not have {nameof(AirlockComponent)}");
+        Assume.That(airlockComp.Powered, Is.False, "Airlock should not be powered for this test.");
 
-        var doorSys = SEntMan.System<DoorSystem>();
-        await Server.WaitPost(() => doorSys.SetState(SEntMan.GetEntity(Target.Value), DoorState.Open));
+        await Server.WaitPost(() => _sDoorSystem.SetState(STarget.Value, DoorState.Open));
 
-        Assert.That(TryComp<DoorComponent>(out var doorComp), "Airlock does not have DoorComponent?");
-        Assert.That(doorComp.State, Is.EqualTo(DoorState.Open), "Airlock did not start open.");
+        Assume.That(TryComp<DoorComponent>(out var doorComp), $"Airlock does not have {nameof(DoorComponent)}");
+        Assume.That(doorComp.State, Is.EqualTo(DoorState.Open), "Airlock did not start open.");
 
         await InteractUsing(Pry);
 

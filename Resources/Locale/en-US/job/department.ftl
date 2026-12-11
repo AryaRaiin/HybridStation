@@ -1,12 +1,14 @@
 department-Cargo = Cargo
 department-Civilian = Civilian
-# department-Command = Command # Frontier: redefined in _NF
+department-Command = Command
 department-CentralCommand = Central Command
 department-Engineering = Engineering
-# department-Medical = Medical # Mono: redefined in _NF
-# department-Security = Security # Frontier: redefined in _NF
+department-Medical = Medical
 department-Science = Science
+department-Security = Security
+department-Service = Service
 department-Silicon = Silicon
+department-Task-Force = Task Force
 department-Specific = Station specific
 
 department-Unknown = Unknown

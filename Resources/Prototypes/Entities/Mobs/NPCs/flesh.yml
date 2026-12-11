@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ SimpleMobBase, MobCombat ]
+  parent: [ SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ]
   id: BaseMobFlesh
   name: aberrant flesh
   description: A shambling mass of flesh, animated through anomalous energy.
@@ -41,14 +41,16 @@
       0: Alive
       75: Dead
   - type: Stamina
-    critThreshold: 50
+    baseCritThreshold: 50
     animationThreshold: 25
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
-      amount: 1
   - type: Bloodstream
-    bloodMaxVolume: 100
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
   - type: CombatMode
   - type: MeleeWeapon
     soundHit:
@@ -64,7 +66,6 @@
 - type: entity
   parent: BaseMobFlesh
   id: MobFleshJared
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -90,7 +91,6 @@
 - type: entity
   parent: BaseMobFlesh
   id: MobFleshGolem
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -120,7 +120,6 @@
 - type: entity
   parent: BaseMobFlesh
   id: MobFleshClamp
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -145,7 +144,6 @@
 - type: entity
   parent: BaseMobFlesh
   id: MobFleshLover
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -206,7 +204,7 @@
         Blunt: 10
 
 - type: entity
-  parent: [ NFMobRestrictions, SimpleSpaceMobBase, MobCombat ] # Frontier: add NFMobRestrictions
+  parent: [ SimpleSpaceMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ]
   id: BaseMobFleshSalvage #This one is immune to space!
   name: aberrant flesh
   suffix: "Salvage Ruleset"
@@ -244,14 +242,16 @@
       0: Alive
       75: Dead
   - type: Stamina
-    critThreshold: 50
+    baseCritThreshold: 50
     animationThreshold: 25
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeat
-      amount: 1
   - type: Bloodstream
-    bloodMaxVolume: 100
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
   - type: CombatMode
   - type: MeleeWeapon
     soundHit:
@@ -263,11 +263,11 @@
         Slash: 6
   - type: ReplacementAccent
     accent: genericAggressive
+  - type: SalvageMobRestrictions
 
 - type: entity
   parent: BaseMobFleshSalvage
   id: MobFleshJaredSalvage
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -293,7 +293,6 @@
 - type: entity
   parent: BaseMobFleshSalvage
   id: MobFleshGolemSalvage
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -323,7 +322,6 @@
 - type: entity
   parent: BaseMobFleshSalvage
   id: MobFleshClampSalvage
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:
@@ -348,7 +346,6 @@
 - type: entity
   parent: BaseMobFleshSalvage
   id: MobFleshLoverSalvage
-  categories: [ HideSpawnMenu ] # Frontier
   components:
   - type: Sprite
     layers:

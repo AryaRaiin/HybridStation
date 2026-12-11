@@ -13,9 +13,9 @@ namespace Content.Shared.Clothing.EntitySystems;
 /// <summary>
 /// Handles <see cref="FactionClothingComponent"/> faction adding and removal.
 /// </summary>
-public sealed class FactionClothingSystem : EntitySystem
+public sealed partial class FactionClothingSystem : EntitySystem
 {
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private readonly InventorySystem _inventory = default!; // Frontier
 
     public override void Initialize()
@@ -28,9 +28,12 @@ public sealed class FactionClothingSystem : EntitySystem
         SubscribeLocalEvent<NpcFactionMemberComponent, PlayerDetachedEvent>(OnPlayerDetached); // Frontier
     }
 
-    // Frontier: rewritten from scratch
+    // Frontier START
     private void OnEquipped(Entity<FactionClothingComponent> ent, ref GotEquippedEvent args)
     {
+        TryComp<NpcFactionMemberComponent>(args.EquipTarget, out var factionComp);
+        var faction = (args.EquipTarget, factionComp);
+        ent.Comp.AlreadyMember = _faction.IsMember(faction, ent.Comp.Faction);
         var alreadyMember = CheckEntityEquipmentForFaction(args.Equipee, ent.Comp.Faction, args.Equipment);
         if (alreadyMember is null)
         {
@@ -60,6 +63,9 @@ public sealed class FactionClothingSystem : EntitySystem
             return;
         }
 
+        _faction.RemoveFaction(args.EquipTarget, ent.Comp.Faction);
+    }
+}
         // Do not edit factions on AI controlled mobs
         if (!HasComp<ActorComponent>(args.Equipee))
             return;
@@ -117,5 +123,5 @@ public sealed class FactionClothingSystem : EntitySystem
             }
         }
     }
-    // End Frontier
+    // Frontier END
 }

@@ -1,27 +1,20 @@
 - type: entity
+  parent: [ BaseStructureDynamic, StructureHealthContainer ]
   id: OreBox
   name: ore box
-  description: A large storage container for collecting and holding unprocessed ores and fragments. # Frontier - was: A large storage container for holding unprocessed ores.
-  parent: BaseStructureDynamic
+  description: A large storage container for holding unprocessed ores.
   components:
   - type: StaticPrice
     price: 625  # Frontier - 500<625
   - type: Anchorable
   - type: InteractionOutline
   - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: Wood
+    damageModifierSet: WoodMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 450 # Frontier - 150<450
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 300 # Frontier 100<300
       behaviors:
       - !type:EmptyAllContainersBehaviour
       - !type:SpawnEntitiesBehavior
@@ -29,8 +22,6 @@
           MaterialWoodPlank1:
             min: 3
             max: 5
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Climbable
   - type: PirateBountyItem # Frontier
     id: OreBox # Frontier
@@ -81,7 +72,6 @@
         # very not dense to make it easy to pull
         density: 20
         mask:
-        #- MachineMask
-        - SmallMobMask  # Frontier
+        - MachineMask
         layer:
         - MachineLayer

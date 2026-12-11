@@ -27,7 +27,7 @@ book-text-ame-scribbles = I don't know if you're trained already, so I hope this
       Higher will burn the engine out and eventually make it explode. Don't.
       Don't forget to refuel it, it tends to stop at the worst possible time.
 
-book-text-agrichemkit-manual = Thank you for choosing the safe-for-all-ages Rogue Agri-Chem is Fun! chemistry kit, the best learning-adjacent toy of 2468! Be prepared to discover all about the biggest innovations in agriculture since people buried fish with their corn seeds.
+book-text-agrichemkit-manual = Thank you for choosing the safe-for-all-ages NanoTrasen Agri-Chem is Fun! chemistry kit, the best learning-adjacent toy of 2468! Be prepared to discover all about the biggest innovations in agriculture since people buried fish with their corn seeds.
 
       Contents:
       5 handily labeled 30u bottles, 1 each of nitrogen, phosphorus, hydrogen, potassium, and ethanol
@@ -39,8 +39,8 @@ book-text-agrichemkit-manual = Thank you for choosing the safe-for-all-ages Rogu
       A little bottle of EZ Nutrient replaces a big stack of produce you'd otherwise compost to keep your plants growing strong. And crops you compost are crops you didn't make a profit on, so keep that EZ Nutrient flowing.
 
       Second Experiment: Ammonia and Diethylamine
-      Mix 3 parts hydrogen to 1 part nitrogen to make ammonia. It's a healthy, nutritious treat for your crops that aren't at their best.
-      But if you want to impress the judges at your local colony-sponsored County Fair, you'll need to add an equal amount of ethanol to your ammonia.
+      Mix 3 parts hydrogen to 1 part nitrogen and microwave for 30 seconds to make ammonia. It's a healthy, nutritious treat for your crops that aren't at their best.
+      But if you want to impress the judges at your local NanoTrasen-sponsored County Fair, you'll need to add an equal amount of ethanol to your ammonia.
       This will mix into Diethylamine, a miracle fertilizer that can make plants grow faster AND live longer! Keep the crops you love with you longer thanks to Diethylamine.
 
       Third Experiment: Unstable Mutagen
@@ -70,6 +70,18 @@ book-text-combat-bakery-kit = Thank you for choosing our combat bakery kit!
       Butter Slice x 1
       Glass Shard x 1
       Cook Time: 5 seconds
+
+book-text-reinforcement-initiation = [color=red][head=3]WELCOME TO THE SYNDICATE[/head][/color]
+
+    You have been chosen for an essential mission, and are to be discretely teleported into enemy territory. Observe the following upon your arrival:
+
+    - Aid the requester in their objectives, they are your commander. Their life is worth more than yours. Obey them without question.
+
+    - [italic]Do Not[/italic] reveal your identity to the enemies of the Syndicate unless ordered to by your commander. Consider equipping civilian clothing to blend in.
+
+    - Ensure your adaptive Syndicate ID Card properly displays your false identity, ask your commander how to do this if you have failed to remember your training.
+
+    - Above all, remember:[bold] DEATH TO NANOTRASEN. [/bold]
 
 book-text-cargo-instructions = You have tried to activate the machine without any product.
 

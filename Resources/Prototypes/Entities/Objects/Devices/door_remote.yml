@@ -13,22 +13,23 @@
   - type: DoorRemote
     options:
     - mode: OpenClose
-      tooltip: door-remote-open-close-text
-      icon:
-        sprite: /Textures/Structures/Doors/Airlocks/Standard/basic.rsi
+      tooltip: &TextOpenClose door-remote-open-close-text
+      icon: &IconOpenClose
+        sprite: /Textures/Structures/Doors/Airlocks/Standard/airlock-base.rsi
         state: assembly
     - mode: ToggleBolts
-      tooltip: door-remote-toggle-bolt-text
-      icon:
+      tooltip: &TextToggleBolt door-remote-toggle-bolt-text
+      icon: &IconToggleBolt
         sprite: /Textures/Interface/Actions/actions_ai.rsi
         state: bolt_door
     - mode: ToggleEmergencyAccess
-      tooltip: door-remote-emergency-access-text
-      icon:
+      tooltip: &TextEmergencyAccess door-remote-emergency-access-text
+      icon: &IconEmergencyAccess
         sprite: /Textures/Interface/Actions/actions_ai.rsi
         state: emergency_on
   - type: StealTarget
-    stealGroup: DoorRemote
+    stealGroup:
+    - DoorRemote
   - type: ActivatableUI
     inHandsOnly: true
     key: enum.DoorRemoteUiKey.Key
@@ -38,7 +39,29 @@
         type: DoorRemoteBoundUserInterface
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: DoorRemoteDefault
+  id: DoorRemoteCanEletrifyDoors
+  abstract: true
+  components:
+  - type: DoorRemote
+    options:
+    - mode: ToggleOvercharge
+      tooltip: door-remote-toggle-eletrify-text
+      icon:
+        sprite: /Textures/Interface/Actions/actions_ai.rsi
+        state: door_overcharge_on
+    - mode: OpenClose
+      tooltip: *TextOpenClose
+      icon: *IconOpenClose
+    - mode: ToggleBolts
+      tooltip: *TextToggleBolt
+      icon: *IconToggleBolt
+    - mode: ToggleEmergencyAccess
+      tooltip: *TextEmergencyAccess
+      icon: *IconEmergencyAccess
+
+- type: entity
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteCommand
   name: command door remote
   components:
@@ -72,7 +95,7 @@
     includeUserAccess: true
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteSecurity
   name: security door remote
   components:
@@ -88,7 +111,7 @@
     - Security
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseSecurityCommandContraband]
   id: DoorRemoteArmory
   name: armory door remote
   components:
@@ -104,7 +127,7 @@
     - Armory
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteService
   name: service door remote
   components:
@@ -120,7 +143,7 @@
     - Service
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteResearch
   name: research door remote
   components:
@@ -136,7 +159,7 @@
     - Research
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteCargo
   name: cargo door remote
   components:
@@ -152,7 +175,7 @@
     - Cargo
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteMedical
   name: medical door remote
   components:
@@ -168,7 +191,7 @@
     - Medical
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteDefault, BaseCommandContraband]
   id: DoorRemoteEngineering
   name: engineering door remote
   components:
@@ -184,9 +207,10 @@
     - Engineering
 
 - type: entity
-  parent: [DoorRemoteDefault, BaseC2ContrabandUnredeemable] # Frontier: BaseCommandContraband<BaseC2ContrabandUnredeemable
+  parent: [DoorRemoteCanEletrifyDoors, BaseCommandContraband]
   id: DoorRemoteAll
   name: super door remote
+  description: A gadget which can open and bolt doors remotely. This one works even on wooden doors!
   suffix: Admeme
   components:
   - type: Sprite
@@ -198,6 +222,8 @@
       color: "#22871a"
   - type: DoorRemote
     includeUserAccess: true
+    requireInRangeUnoccluded: false
+    requireTagWhitelist: false
   - type: Access
     groups:
     - AllAccess
@@ -209,7 +235,7 @@
     - Xenoborg
 
 - type: entity
-  parent: [ DoorRemoteDefault, BaseXenoborgContraband ]
+  parent: [DoorRemoteCanEletrifyDoors, BaseXenoborgContraband]
   id: DoorRemoteXenoborg
   name: xenoborg door remote
   components:

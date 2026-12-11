@@ -1,17 +1,6 @@
-# SPDX-FileCopyrightText: 2024 Dvir
-# SPDX-FileCopyrightText: 2024 Leon Friedrich
-# SPDX-FileCopyrightText: 2024 Nemanja
-# SPDX-FileCopyrightText: 2024 SpeltIncorrectyl
-# SPDX-FileCopyrightText: 2024 Tayrtahn
-# SPDX-FileCopyrightText: 2024 metalgearsloth
-# SPDX-FileCopyrightText: 2025 Havaren
-# SPDX-FileCopyrightText: 2025 cheetah1984
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: MachineFlatpacker
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
   name: Flatpacker 1001
   description: An industrial machine used for expediting machine construction across the station.
   components:
@@ -41,6 +30,14 @@
         anim:
           True: { visible: true }
           False: { visible: false }
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 175
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: FlatpackCreator
     baseMachineCost:
       Steel: 750
@@ -106,10 +103,8 @@
     - machine_parts
     - machine_board
     - board_slot
-  - type: MaterialStorageMagnetPickup # Frontier
-    range: 0.30 # Frontier
-#  - type: StaticPrice # Frontier
-#    price: 2000
+  - type: StaticPrice
+    price: 2000
 
 - type: entity
   id: FlatpackerNoBoardEffect

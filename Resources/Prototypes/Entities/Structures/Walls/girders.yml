@@ -1,43 +1,7 @@
-# SPDX-FileCopyrightText: 2019 Acruid
-# SPDX-FileCopyrightText: 2019 Injazz
-# SPDX-FileCopyrightText: 2019 L.E.D
-# SPDX-FileCopyrightText: 2020 AJCM-git
-# SPDX-FileCopyrightText: 2020 Hugo Laloge
-# SPDX-FileCopyrightText: 2020 Paul Ritter
-# SPDX-FileCopyrightText: 2020 Peter Wedder
-# SPDX-FileCopyrightText: 2020 Víctor Aguilera Puerto
-# SPDX-FileCopyrightText: 2020 lajolico
-# SPDX-FileCopyrightText: 2021 Daniel Castro Razo
-# SPDX-FileCopyrightText: 2021 DrSmugleaf
-# SPDX-FileCopyrightText: 2021 Pieter-Jan Briers
-# SPDX-FileCopyrightText: 2021 Swept
-# SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto
-# SPDX-FileCopyrightText: 2021 metalgearsloth
-# SPDX-FileCopyrightText: 2021 mirrorcult
-# SPDX-FileCopyrightText: 2022 Francesco
-# SPDX-FileCopyrightText: 2022 Jacob Tong
-# SPDX-FileCopyrightText: 2022 Moony
-# SPDX-FileCopyrightText: 2022 Peptide90
-# SPDX-FileCopyrightText: 2022 Profane McBane
-# SPDX-FileCopyrightText: 2023 Leon Friedrich
-# SPDX-FileCopyrightText: 2023 Velcroboy
-# SPDX-FileCopyrightText: 2023 Vordenburg
-# SPDX-FileCopyrightText: 2024 Dvir
-# SPDX-FileCopyrightText: 2024 ErhardSteinhauer
-# SPDX-FileCopyrightText: 2024 Ilya246
-# SPDX-FileCopyrightText: 2024 Kara
-# SPDX-FileCopyrightText: 2024 MACMAN2003
-# SPDX-FileCopyrightText: 2024 Nemanja
-# SPDX-FileCopyrightText: 2024 VividPups
-# SPDX-FileCopyrightText: 2025 Redrover1760
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
-  id: Girder
+  abstract: true
   parent: BaseStructureDynamic
-  name: girder
-  description: A large structural assembly made out of metal; It requires a layer of metal before it can be considered a wall.
+  id: BaseGirder
   components:
   - type: Transform
     anchored: true
@@ -52,10 +16,17 @@
           bounds: "-0.45,-0.45,0.45,0.45"
         density: 60
         mask:
-        - TableMask # Frontier - Stop AI Abuse - MachineMask<TableMask
+        - MachineMask
         layer:
-        - TableLayer # Frontier - Stop AI Abuse - GlassAirlockLayer<TableLayer
+        - GlassAirlockLayer
   - type: InteractionOutline
+
+- type: entity
+  parent: [ BaseGirder, StructureHealthBarrier ]
+  id: Girder
+  name: girder
+  description: A large structural assembly made out of metal; It requires a layer of metal before it can be considered a wall.
+  components:
   - type: Construction
     graph: Girder
     node: girder
@@ -63,84 +34,67 @@
     sprite: Structures/Walls/solid.rsi
     state: wall_girder
   - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
+    damageModifierSet: SteelStaticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200
-      behaviors: #excess damage, don't spawn entities.
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 50
+        damage: 80
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
           SheetSteel1:
-            min: 1
-            max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+            min: 0
+            max: 2
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
   - type: StaticPrice
-    price: 15 # Mono: 15
-  - type: Climbable # Frontier - Stop AI Abuse
+    price: 30
   - type: RCDDeconstructable # Frontier
     cost: 4 # Frontier
     delay: 4 # Frontier
     fx: EffectRCDDeconstruct4 # Frontier
 
 - type: entity
+  parent: [ BaseGirder, StructureHealthBarrierWeak ]
   id: ReinforcedGirder
-  parent: Girder
   name: reinforced girder
   description: A large structural assembly made out of metal and plasteel; It requires a layer of plasteel before it can be considered a reinforced wall.
   components:
-    - type: Sprite
-      sprite: Structures/Walls/solid.rsi
-      state: reinforced_wall_girder
-    - type: Construction
-      graph: Girder
-      node: reinforcedGirder
-    - type: Destructible
-      thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 200
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalBreak
-        - trigger:
-            !type:DamageTrigger
-            damage: 50
-          behaviors:
-            - !type:SpawnEntitiesBehavior
-              spawn:
-                SheetSteel1:
-                  min: 0 # Frontier: 1<0
-                  max: 1
-                SheetPlasteel1:
-                  min: 0 # Frontier: 1<0
-                  max: 1
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalBreak
-    - type: StaticPrice
-      price: 65 # Mono: 130<65
+  - type: Sprite
+    sprite: Structures/Walls/solid-reinforced.rsi
+    state: reinforced_wall_girder
+  - type: Construction
+    graph: Girder
+    node: reinforcedGirder
+  - type: Damageable
+    damageModifierSet: PlasteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 2
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -4
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+  - type: StaticPrice
+    price: 130
 
+# HS START
 - type: entity
+  parent: [ BaseGirder, StructureHealthBarrierWeak ]
   id: ClockworkGirder
-  parent: ReinforcedGirder
   name: wall gear
   description: A large gear with mounting brackets for additional plating; This could be made into a wall with more brass plating.
   components:
@@ -151,32 +105,27 @@
       graph: ClockworkGirder
       node: clockGirder
     - type: StaticPrice
-      price: 35 # Mono: 75>35
+      price: 75
     - type: Destructible
       thresholds:
         - trigger:
             !type:DamageTrigger
             damage: 200
           behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalBreak
-        - trigger:
-            !type:DamageTrigger
-            damage: 50
-          behaviors:
             - !type:SpawnEntitiesBehavior
-              spawn:
                 SheetBrass1:
                   min: 1
                   max: 2
                 PartRodMetal1:
                   min: 1
                   max: 2
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
-            - !type:PlaySoundBehavior
-              sound:
-                collection: MetalBreak
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+            params:
+              volume: -4
+        - !type:ChangeConstructionNodeBehavior
+          node: girder
+    - type: StaticPrice
+      price: 130
+# HS END

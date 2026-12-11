@@ -8,7 +8,6 @@
 
 using Content.Shared.DoAfter;
 using Content.Shared.Mech.Components;
-using Robust.Shared.Serialization;
 
 namespace Content.Shared.Mech.Equipment.Components;
 
@@ -21,7 +20,7 @@ public sealed partial class MechEquipmentComponent : Component
     /// <summary>
     /// How long does it take to install this piece of equipment
     /// </summary>
-    [DataField("installDuration")] public float InstallDuration = 5;
+    [DataField] public float InstallDuration = 5;
 
     /// <summary>
     /// The mech that the equipment is inside of.
@@ -36,7 +35,7 @@ public sealed partial class MechEquipmentComponent : Component
 }
 
 /// <summary>
-/// Raised on the equipment when the installation is finished successfully
+/// HS: Raised on the equipment when the installation is finished successfully
 /// </summary>
 public sealed class MechEquipmentInstallFinished : EntityEventArgs
 {
@@ -49,7 +48,7 @@ public sealed class MechEquipmentInstallFinished : EntityEventArgs
 }
 
 /// <summary>
-/// Raised on the equipment when the installation fails.
+/// HS: Raised on the equipment when the installation fails.
 /// </summary>
 public sealed class MechEquipmentInstallCancelled : EntityEventArgs
 {
@@ -64,4 +63,3 @@ public sealed partial class GrabberDoAfterEvent : SimpleDoAfterEvent
 public sealed partial class InsertEquipmentEvent : SimpleDoAfterEvent
 {
 }
-

@@ -32,7 +32,6 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
         [Dependency] private OpenableSystem _openable = default!;
         [Dependency] private HandsSystem _handsSystem = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!; // HS
 
         public override void Initialize()
         {
@@ -107,7 +106,7 @@ namespace Content.Server.Chemistry.EntitySystems
                 if (_solutionContainerSystem.TryGetDrainableSolution(storedContainer, out _, out var sol))
                 {
                     quantity = sol.Volume;
-                    sol.GetColor(_prototypeManager); // HS: ProtoMan -> _prototypeManager
+                    sol.GetColor(ProtoMan); // HS: ProtoMan -> _prototypeManager
                 }
 
                 inventory.Add(new ReagentInventoryItem(storageLocation, reagentLabel, quantity, reagentColor));

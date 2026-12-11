@@ -1,24 +1,20 @@
 - type: vendingMachineInventory
   id: TankDispenserEVAInventory
-  startingInventory:
-#    EmergencyOxygenTankFilled: 5 # Frontier
-#    ExtendedEmergencyOxygenTankFilled: 5 # Frontier
-    AirTankFilled: 10
-    DoubleEmergencyAirTankFilled: 10
-    OxygenTankFilled: 10
-    DoubleEmergencyOxygenTankFilled: 10
-#    EmergencyNitrogenTankFilled: 5 # Frontier
-#    ExtendedEmergencyNitrogenTankFilled: 5 # Frontier
-    NitrogenTankFilled: 10
-    DoubleEmergencyNitrogenTankFilled: 10
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: OxygenTankFilled }
+    startingInventory:
+      OxygenTankFilled: 10
+      NitrogenTankFilled: 10
+      DoubleEmergencyAirTankFilled: 5 # Frontier
+      DoubleEmergencyNitrogenTankFilled: 5 # Frontier
 
 - type: vendingMachineInventory
   id: TankDispenserEngineeringInventory
-  startingInventory:
-    PlasmaTankFilled: 10
-    NitrogenTankFilled: 10
-    OxygenTankFilled: 10
-  emaggedInventory:
-    DoubleEmergencyAirTankFilled: 1
-    DoubleEmergencyOxygenTankFilled: 1
-    DoubleEmergencyNitrogenTankFilled: 1
+  categories:
+  - name: vending-machine-category-equipment
+    icon: { entity: PlasmaTankFilled }
+    startingInventory:
+      PlasmaTankFilled: 10
+      NitrogenTankFilled: 10
+      OxygenTankFilled: 10

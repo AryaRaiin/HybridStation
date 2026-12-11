@@ -24,7 +24,7 @@
     delay: 1.0
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset
-    maxOffset: 5
+    maxOffset: 12
     pvsIncrease: 0.5
   - type: SpeedModifiedOnWield
     walkModifier: 0.95

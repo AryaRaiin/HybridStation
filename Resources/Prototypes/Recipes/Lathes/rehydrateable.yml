@@ -75,6 +75,11 @@
     Biomass: 16
 
 - type: latheRecipe
+  parent: BaseCubeRecipe
+  id: SlimeCube
+  result: SlimeCube
+
+- type: latheRecipe
   id: SpaceCarpCube
   result: SpaceCarpCube
   categories: # Mono

@@ -81,7 +81,7 @@ public sealed partial class ResearchSystem
         // Frontier? END
     }
 
-    private void OnClientShutdown(EntityUid uid, ResearchClientComponent component, ComponentShutdown args)
+    private void OnClientShutdown(EntityUid uid, ResearchClientComponent component, ref ComponentShutdown args)
     {
         UnregisterClient(uid, component);
     }

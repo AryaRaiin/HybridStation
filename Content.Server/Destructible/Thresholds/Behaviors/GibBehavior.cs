@@ -19,7 +19,7 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
         {
             if (system.EntityManager.TryGetComponent(owner, out BodyComponent? body))
             {
-                //system.BodySystem.GibBody(owner, _recursive, body); // Shitmed Change
+                // system.Gibbing.Gib(owner, _recursive);
                 system.BodySystem.GibBody(owner, _recursive, body, gib: GibType, contents: GibContents); // Shitmed Change
             }
         }

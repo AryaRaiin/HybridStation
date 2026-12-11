@@ -1,12 +1,3 @@
-﻿// SPDX-FileCopyrightText: 2024 Dvir
-// SPDX-FileCopyrightText: 2024 ElectroJr
-// SPDX-FileCopyrightText: 2025 Leon Friedrich
-// SPDX-FileCopyrightText: 2025 Redrover1760
-// SPDX-FileCopyrightText: 2025 Whatstone
-// SPDX-FileCopyrightText: 2025 sleepyyapril
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
@@ -24,14 +15,11 @@ namespace Content.Server.Maps;
 /// <summary>
 ///     Performs basic map migration operations by listening for engine <see cref="MapLoaderSystem"/> events.
 /// </summary>
-public sealed class MapMigrationSystem : EntitySystem
+public sealed partial class MapMigrationSystem : EntitySystem
 {
-#pragma warning disable CS0414
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-#pragma warning restore CS0414
-    [Dependency] private readonly IResourceManager _resMan = default!;
+    [Dependency] private IResourceManager _resMan = default!;
 
-    private static readonly string[] MigrationFiles = { "/migration.yml", "/nf_migration.yml", "/mono_migration.yml" }; // Monolith: custom migration file
+    private const string MigrationFile = "/migration.yml";
 
     public override void Initialize()
     {
@@ -39,49 +27,23 @@ public sealed class MapMigrationSystem : EntitySystem
         SubscribeLocalEvent<BeforeEntityReadEvent>(OnBeforeReadEvent);
 
 #if DEBUG
-        if (!TryReadFiles(out var mappings)) // Frontier: TryReadFile<TryReadFiles
+        if (!TryReadFile(out var mappings))
             return;
 
         // Verify that all of the entries map to valid entity prototypes.
-        // Delta-V: use list of migrations
-        foreach (var mapping in mappings)
+        foreach (var node in mappings.Children.Values)
         {
-            foreach (var node in mapping.Values)
-            {
-                var newId = ((ValueDataNode)node).Value;
-                if (!string.IsNullOrEmpty(newId) && newId != "null")
-                    DebugTools.Assert(_protoMan.HasIndex<EntityPrototype>(newId), $"{newId} is not an entity prototype.");
-            }
+            var newId = ((ValueDataNode) node).Value;
+            if (!string.IsNullOrEmpty(newId) && newId != "null")
+                DebugTools.Assert(ProtoMan.HasIndex<EntityPrototype>(newId), $"{newId} is not an entity prototype.");
         }
-        // End Delta-V
 #endif
     }
 
-    // Frontier: wrap single file reader
-    private bool TryReadFiles([NotNullWhen(true)] out List<MappingDataNode>? mappings)
+    private bool TryReadFile([NotNullWhen(true)] out MappingDataNode? mappings)
     {
         mappings = null;
-
-        if (MigrationFiles.Count() <= 0)
-            return false;
-
-        foreach (var migrationFile in MigrationFiles)
-        {
-            if (!TryReadFile(migrationFile, out var mapping))
-                continue;
-
-            mappings = mappings ?? new List<MappingDataNode>();
-            mappings.Add(mapping);
-        }
-
-        return mappings != null && mappings.Count > 0;
-    }
-    // End Frontier
-
-    private bool TryReadFile(string migrationFile, [NotNullWhen(true)] out MappingDataNode? mappings) // Frontier: add migrationFile
-    {
-        mappings = null;
-        var path = new ResPath(migrationFile); // Frontier: MigrationFile<migrationFile
+        var path = new ResPath(MigrationFile);
         if (!_resMan.TryContentFileRead(path, out var stream))
             return false;
 
@@ -97,24 +59,18 @@ public sealed class MapMigrationSystem : EntitySystem
 
     private void OnBeforeReadEvent(BeforeEntityReadEvent ev)
     {
-        //if (!TryReadFile(out var mappings))
-        if (!TryReadFiles(out var mappings)) // Delta-V
+        if (!TryReadFile(out var mappings))
             return;
 
-        // Delta-V START: apply a set of mappings
-        foreach (var mapping in mappings)
+        foreach (var (key, value) in mappings)
         {
-            foreach (var (key, value) in mapping)
-            {
-                if (value is not ValueDataNode valueNode)
-                    continue;
+            if (value is not ValueDataNode valueNode)
+                continue;
 
-                if (string.IsNullOrWhiteSpace(valueNode.Value) || valueNode.Value == "null")
-                    ev.DeletedPrototypes.Add(key);
-                else
-                    ev.RenamedPrototypes.Add(key, valueNode.Value);
-            }
+            if (string.IsNullOrWhiteSpace(valueNode.Value) || valueNode.Value == "null")
+                ev.DeletedPrototypes.Add(key);
+            else
+                ev.RenamedPrototypes.Add(key, valueNode.Value);
         }
-        // Delta-V END
     }
 }

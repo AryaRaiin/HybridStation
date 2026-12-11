@@ -4,6 +4,8 @@ melee-inject-failed-jumpsuit = You cannot inject through their protective suit!
 
 melee-balloon-pop = {CAPITALIZE(THE($balloon))} popped!
 
+melee-weapon-dealt-no-damage = {CAPITALIZE(THE($weapon))} is not damaging {THE($target)}!
+melee-self-weapon-dealt-no-damage = You are not damaging {THE($target)}!
 
-# BatteryComponent
-melee-battery-examine = It has enough charge for [color={$color}]{$count}[/color] hits.
+# MeleeBatteryHitsLeftSystem
+examine-battery-hits-left = It has enough charge for [color={$color}]{$count}[/color] hits.

@@ -1,35 +1,19 @@
-// SPDX-FileCopyrightText: 2023 Kara
-// SPDX-FileCopyrightText: 2023 Kevin Zheng
-// SPDX-FileCopyrightText: 2024 Leon Friedrich
-// SPDX-FileCopyrightText: 2024 Nemanja
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers
-// SPDX-FileCopyrightText: 2025 Ilya246
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
-using Content.Server.Atmos.EntitySystems;
-using Content.Server.Atmos.Piping.Components;
-using Content.Server.Atmos.Piping.Unary.Components;
-using Content.Server.Atmos;
 using Content.Server.Atmos.Components;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
-using Content.Server.NodeContainer;
-using Content.Shared.Atmos.Piping;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components;
 using Content.Shared.CCVar;
-using Content.Shared.Interaction;
-using JetBrains.Annotations;
 using Robust.Shared.Configuration;
 
 namespace Content.Server.Atmos.EntitySystems;
 
-public sealed class HeatExchangerSystem : EntitySystem
+public sealed partial class HeatExchangerSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private NodeContainerSystem _nodeContainer = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     float tileLoss;
 
@@ -52,7 +36,7 @@ public sealed class HeatExchangerSystem : EntitySystem
         // make sure that the tile the device is on isn't blocked by a wall or something similar.
         if (args.Grid is {} grid
             && _transform.TryGetGridTilePosition(uid, out var tile)
-            && _atmosphereSystem.IsTileAirBlocked(grid, tile))
+            && _atmosphereSystem.IsTileAirBlockedCached(grid, tile))
         {
             return;
         }
@@ -62,50 +46,33 @@ public sealed class HeatExchangerSystem : EntitySystem
 
         var dt = args.dt;
 
-        // Goobstation
-        var isInline = inlet == outlet;
-        var fromInlet = true;
+        // Let n = moles(inlet) - moles(outlet), really a Δn
+        var P = inlet.Air.Pressure - outlet.Air.Pressure; // really a ΔP
+        // Such that positive P causes flow from the inlet to the outlet.
 
-        // Goobstation - moved here from below
+        // We want moles transferred to be proportional to the pressure difference, i.e.
+        // dn/dt = G*P
+
+        // To solve this we need to write dn in terms of P. Since PV=nRT, dP/dn=RT/V.
+        // This assumes that the temperature change from transferring dn moles is negligible.
+        // Since we have P=Pi-Po, then dP/dn = dPi/dn-dPo/dn = R(Ti/Vi - To/Vo):
+        float dPdn = Atmospherics.R * (outlet.Air.Temperature / outlet.Air.Volume + inlet.Air.Temperature / inlet.Air.Volume);
+
+        // Multiplying both sides of the differential equation by dP/dn:
+        // dn/dt * dP/dn = dP/dt = G*P * (dP/dn)
+        // Which is a first-order linear differential equation with constant (heh...) coefficients:
+        // dP/dt + kP = 0, where k = -G*(dP/dn).
+        // This differential equation has a closed-form solution, namely:
+        float Pfinal = P * MathF.Exp(-comp.G * dPdn * dt);
+
+        // Finally, back out n, the moles transferred in this tick:
+        float n = (P - Pfinal) / dPdn;
+
         GasMixture xfer;
-
-        if (!isInline) // Goobstation
-        {
-
-            // Let n = moles(inlet) - moles(outlet), really a Δn
-            var P = inlet.Air.Pressure - outlet.Air.Pressure; // really a ΔP
-            // Such that positive P causes flow from the inlet to the outlet.
-
-            // We want moles transferred to be proportional to the pressure difference, i.e.
-            // dn/dt = G*P
-
-            // To solve this we need to write dn in terms of P. Since PV=nRT, dP/dn=RT/V.
-            // This assumes that the temperature change from transferring dn moles is negligible.
-            // Since we have P=Pi-Po, then dP/dn = dPi/dn-dPo/dn = R(Ti/Vi - To/Vo):
-            float dPdn = Atmospherics.R * (outlet.Air.Temperature / outlet.Air.Volume + inlet.Air.Temperature / inlet.Air.Volume);
-
-            // Multiplying both sides of the differential equation by dP/dn:
-            // dn/dt * dP/dn = dP/dt = G*P * (dP/dn)
-            // Which is a first-order linear differential equation with constant (heh...) coefficients:
-            // dP/dt + kP = 0, where k = -G*(dP/dn).
-            // This differential equation has a closed-form solution, namely:
-            float Pfinal = P * MathF.Exp(-comp.G * dPdn * dt);
-
-            // Finally, back out n, the moles transferred in this tick:
-            float n = (P - Pfinal) / dPdn;
-            fromInlet = n > 0; // Goobstation
-
-            if (fromInlet) // Goobstation
-                xfer = inlet.Air.Remove(n);
-            else
-                xfer = outlet.Air.Remove(-n);
-        }
-        // Goobstation
+        if (n > 0)
+            xfer = inlet.Air.Remove(n);
         else
-        {
-            // if we're inline just operate on the pipenet's air directly
-            xfer = inlet.Air;
-        }
+            xfer = outlet.Air.Remove(-n);
 
         float CXfer = _atmosphereSystem.GetHeatCapacity(xfer, true);
         if (CXfer < Atmospherics.MinimumHeatCapacity)
@@ -156,14 +123,10 @@ public sealed class HeatExchangerSystem : EntitySystem
             _atmosphereSystem.AddHeat(environment, dE);
         }
 
-        // Goobstation - if we're inline we're directly operating on the pipe's air so no need to re-merge
-        if (!isInline)
-        {
-            if (fromInlet) // Goobstation
-                _atmosphereSystem.Merge(outlet.Air, xfer);
-            else
-                _atmosphereSystem.Merge(inlet.Air, xfer);
-        }
+        if (n > 0)
+            _atmosphereSystem.Merge(outlet.Air, xfer);
+        else
+            _atmosphereSystem.Merge(inlet.Air, xfer);
 
     }
 }

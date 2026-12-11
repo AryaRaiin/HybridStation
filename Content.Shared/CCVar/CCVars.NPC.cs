@@ -1,11 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Simon
-// SPDX-FileCopyrightText: 2025 Whatstone
-// SPDX-FileCopyrightText: 2025 ark1368
-// SPDX-FileCopyrightText: 2025 monolith8319
-// SPDX-FileCopyrightText: 2025 sleepyyapril
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using Robust.Shared.Configuration;
 
 namespace Content.Shared.CCVar;
@@ -21,6 +13,11 @@ public sealed partial class CCVars
     ///     Should NPCs pathfind when steering. For debug purposes.
     /// </summary>
     public static readonly CVarDef<bool> NPCPathfinding = CVarDef.Create("npc.pathfinding", true);
+
+    /// <summary>
+    ///     Controls whether the server pathfinding graph and path requests are processed.
+    /// </summary>
+    public static readonly CVarDef<bool> PathfindingEnabled = CVarDef.Create("pathfinding.enabled", true);
 
     /// <summary>
     ///     Mono: Should NPCs check player distances when moving? Mostly because fuck debugging this reliably.

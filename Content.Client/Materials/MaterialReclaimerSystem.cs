@@ -1,9 +1,9 @@
-﻿using Content.Shared.Materials;
+using Content.Shared.Materials;
 
 namespace Content.Client.Materials;
 
 /// <inheritdoc/>
-public sealed class MaterialReclaimerSystem : SharedMaterialReclaimerSystem
+public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSystem;
 {
     // Frontier: shut the reclaimer up when it's done if we missed something.
     public override bool TryFinishProcessItem(EntityUid uid, MaterialReclaimerComponent? component = null, ActiveMaterialReclaimerComponent? active = null)

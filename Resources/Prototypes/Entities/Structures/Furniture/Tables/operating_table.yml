@@ -1,16 +1,8 @@
-# SPDX-FileCopyrightText: 2022 Deahaka
-# SPDX-FileCopyrightText: 2023 Emisse
-# SPDX-FileCopyrightText: 2023 metalgearsloth
-# SPDX-FileCopyrightText: 2025 Ark
-# SPDX-FileCopyrightText: 2025 Coenx-flex
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: OperatingTable
-  parent: [Bed, ConstructibleMachine]
+  parent: Bed
   name: operating table
-  description: Used for advanced medical procedures. # Shitmed
+  description: Special medical table for advanced medical procedures.
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/optable.rsi
@@ -19,6 +11,7 @@
   - type: Icon
     sprite: Structures/Furniture/Tables/optable.rsi
     state: operating_table
+  - type: AmbientMusicMarkerMedical
   - type: OperatingTable
   # Begin Shitmed Changes
   - type: Machine

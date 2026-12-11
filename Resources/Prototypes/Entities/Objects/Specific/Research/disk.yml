@@ -1,156 +1,34 @@
-# SPDX-FileCopyrightText: 2022 Rane
-# SPDX-FileCopyrightText: 2022 metalgearsloth
-# SPDX-FileCopyrightText: 2023 Ed
-# SPDX-FileCopyrightText: 2023 LankLTE
-# SPDX-FileCopyrightText: 2023 Nemanja
-# SPDX-FileCopyrightText: 2023 crazybrain23
-# SPDX-FileCopyrightText: 2023 lzk
-# SPDX-FileCopyrightText: 2024 Dvir
-# SPDX-FileCopyrightText: 2024 Whatstone
-# SPDX-FileCopyrightText: 2025 Killerqu00
-# SPDX-FileCopyrightText: 2025 Onezero0
-# SPDX-FileCopyrightText: 2025 core-mene
-# SPDX-FileCopyrightText: 2025 significant harassment
-# SPDX-FileCopyrightText: 2025 starch
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   parent: BaseItem
   id: ResearchDisk
-  name: research point disk (10000)
-  description: A disk for the R&D server containing 10000 points.
+  name: research point disk (1000)
+  description: A disk for the R&D server containing 1000 points.
   components:
-  # Goobstation edit start
-  - type: EmitSoundOnPickup
-    sound:
-      path: /Audio/_Goobstation/Items/handling/disk_pickup.ogg
-      params:
-        volume: -6
-  - type: EmitSoundOnDrop
-    sound:
-      path: /Audio/_Goobstation/Items/handling/disk_drop.ogg
-      params:
-        volume: -6
-  - type: EmitSoundOnLand
-    sound:
-      path: /Audio/_Goobstation/Items/handling/disk_drop.ogg
-      params:
-        volume: -6
-  # Goobstation edit end
   - type: Sprite
     sprite: Objects/Specific/Research/researchdisk.rsi
     state: icon
   - type: ResearchDisk
-    points: 10000
   - type: GuideHelp
     guides:
     - Science
-  - type: StaticPrice # Frontier
-    price: 200 # Frontier
-
-#Mono start
-- type: entity
-  parent: ResearchDisk
-  id: ResearchDisk35000
-  name: research point disk (35000)
-  description: A disk for the R&D server containing 35000 points.
-  components:
-  - type: ResearchDisk
-    points: 35000
-  - type: StaticPrice # Frontier
-    price: 1000 # Frontier
-
-- type: entity
-  parent: ResearchDisk
-  id: ResearchDisk65000
-  name: research point disk (65000)
-  description: A disk for the R&D server containing 65000 points.
-  components:
-  - type: ResearchDisk
-    points: 65000
-  - type: StaticPrice # Frontier
-    price: 2000 # Frontier
-
-#Rogue silicon disks
-- type: entity
-  parent: ResearchDisk
-  id: RogueSiliconResearchDisk50000
-  name: research point disk (50000)
-  description: A rogue silicon data disk for an R&D server containing 50000 points.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Specific/Research/researchdisk.rsi
-    state: research-disk-boss
-  - type: ResearchDisk
-    points: 50000
-  - type: StaticPrice
-    price: 1000
-
-- type: entity
-  parent: ResearchDisk
-  id: RogueSiliconResearchDisk25000
-  name: research point disk (25000)
-  description: A rogue silicon data disk for an R&D server containing 25000 points.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Specific/Research/researchdisk.rsi
-    state: research-disk-advanced
-  - type: ResearchDisk
-    points: 25000
-  - type: StaticPrice
-    price: 2000
-
-- type: entity
-  parent: ResearchDisk
-  id: RogueSiliconResearchDisk10000
-  name: research point disk (10000)
-  description: A rogue silicon data disk for an R&D server containing 10000 points.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Specific/Research/researchdisk.rsi
-    state: research-disk
-  - type: ResearchDisk
-    points: 10000
-  - type: StaticPrice
-    price: 2000
-
-- type: entity
-  parent: ResearchDisk
-  id: RogueSiliconResearchDisk5000
-  name: research point disk (5000)
-  description: A rogue silicon data disk for an R&D server containing 5000 points.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Specific/Research/researchdisk.rsi
-    state: research-disk
-  - type: ResearchDisk
-    points: 5000
-  - type: StaticPrice
-    price: 2000
-#Mono end
 
 - type: entity
   parent: ResearchDisk
   id: ResearchDisk5000
-  name: research point disk (5000) #old ones
+  name: research point disk (5000)
   description: A disk for the R&D server containing 5000 points.
   components:
   - type: ResearchDisk
     points: 5000
-  - type: StaticPrice # Frontier
-    price: 1000 # Frontier
 
 - type: entity
   parent: ResearchDisk
   id: ResearchDisk10000
-  name: research point disk (10000) #old ones
+  name: research point disk (10000)
   description: A disk for the R&D server containing 10000 points.
   components:
   - type: ResearchDisk
     points: 10000
-  - type: StaticPrice # Frontier
-    price: 2000 # Frontier
 
 - type: entity
   parent: ResearchDisk
@@ -163,38 +41,117 @@
   - type: ResearchDisk
     unlockAllTech: true
 
-# MONO: commented out to avoid linter fail
-#- type: entity
-#  parent: BaseItem
-#  id: TechnologyDisk
-#  name: technology disk
-#  description: A disk for the R&D server containing research technology.
-#  categories: [ HideSpawnMenu ] # Frontier: no tech disks
-#  components:
-#  - type: Sprite
-#    sprite: Objects/Misc/module.rsi
-#    layers:
-#    - state: datadisk_base
-#      map: ["enum.DamageStateVisualLayers.Base"]
-#    - state: datadisk_label
-#  - type: RandomSprite
-#    available:
-#    - enum.DamageStateVisualLayers.Base:
-#        datadisk_base: Sixteen
-#  - type: TechnologyDisk
-#    tierWeightPrototype: TechDiskTierWeights # Frontier
-#  - type: StaticPrice
-#    price: 0.01 # Frontier 100<0.01 - research points are a means to an end, not an end of their own
-#  - type: StealTarget
-#    stealGroup: TechnologyDisk
-#  - type: PirateBountyItem # Frontier
-#    id: TechnologyDisk # Frontier
+- type: entity
+  parent: BaseItem
+  id: TechnologyDisk
+  name: technology disk
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    layers:
+    - state: datadisk_base
+      map: [ "base" ]
+    - state: datadisk_label
+    - state: datadisk_t2_marks
+      shader: unshaded
+      map: [ "t2_marks" ]
+      visible: false
+    - state: datadisk_t2_border
+      map: [ "t2_border" ]
+      visible: false
+    - state: datadisk_t3_marks
+      map: [ "t3_marks" ]
+      shader: unshaded
+      visible: false
+    - state: datadisk_t3_border
+      map: [ "t3_border" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.TechDiskVisuals.Discipline:
+        base:
+          Industrial: { color: "#eeac34" }
+          Arsenal: { color: "#dc373b" }
+          Experimental: { color: "#9a6ef0" }
+          CivilianServices: { color: "#7ecd48" }
 
-# - type: entity
-#  parent: TechnologyDisk
-#  id: TechnologyDiskRare
-#  suffix: rare.
-#  categories: [ HideSpawnMenu ] # Frontier: no tech disks
-#  components:
-#  - type: TechnologyDisk
-#    tierWeightPrototype: RareTechDiskTierWeights
+      enum.TechDiskVisuals.Tier:
+        t2_marks:
+          2: { visible: true }
+        t2_border:
+          2: { visible: true }
+        t3_marks:
+          3: { visible: true }
+        t3_border:
+          3: { visible: true }
+  - type: StealTarget
+    stealGroup:
+    - TechnologyDisk
+  - type: TechnologyDisk
+
+# random tech disks by tier
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskT1
+  suffix: Tier 1
+  components:
+  - type: TechnologyDisk
+    tier: 1
+
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskT2
+  suffix: Tier 2
+  components:
+  - type: TechnologyDisk
+    tier: 2
+
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskT3
+  suffix: Tier 3
+  components:
+  - type: TechnologyDisk
+    tier: 3
+
+# random tech disks by discipline
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskIndustrial
+  suffix: Industrial
+  components:
+  - type: TechnologyDisk
+    discipline: Industrial
+
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskArsenal
+  suffix: Arsenal
+  components:
+  - type: TechnologyDisk
+    discipline: Arsenal
+
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskExperimental
+  suffix: Experimental
+  components:
+  - type: TechnologyDisk
+    discipline: Experimental
+
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskCivilianServices
+  suffix: Civilian Services
+  components:
+  - type: TechnologyDisk
+    discipline: CivilianServices
+
+- type: entity
+  parent: TechnologyDisk
+  id: TechnologyDiskRare
+  suffix: rare.
+  components:
+  - type: TechnologyDisk
+    tierWeightPrototype: RareTechDiskTierWeights

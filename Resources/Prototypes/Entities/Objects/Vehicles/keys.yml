@@ -4,15 +4,12 @@
   name: janicart keys
   description: Interesting design.
   components:
-  - type: Item
-    size: Tiny
-  - type: Tag
-    tags:
-    - VehicleKey
-    - JanicartKeys
   - type: Sprite
     sprite: Objects/Vehicles/janicart.rsi
     state: keys
+  - type: Item
+    size: Small
+    tags: [ JanicartKeys ]
 
 - type: entity
   parent: VehicleKeyJanicart

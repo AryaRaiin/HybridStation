@@ -2,26 +2,19 @@ using Content.Client.Gameplay;
 using Content.Client.Ghost;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Client.UserInterface.Systems.Ghost.Widgets;
-using Content.Shared.CCVar;
-using Content.Shared._NF.CCVar; // Frontier
-using Content.Shared.Ghost;
-using Robust.Client.Console;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Ghost.Systems;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
-using Robust.Shared.IoC;
-using Robust.Shared.Configuration;
-using Robust.Shared.Console;
-using Robust.Shared.Timing;
+using Content.Shared._NF.CCVar; // Frontier
 using Content.Client._Corvax.Respawn; // Frontier
 
 namespace Content.Client.UserInterface.Systems.Ghost;
 
 // TODO hud refactor BEFORE MERGE fix ghost gui being too far up
-public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSystem>, IOnSystemChanged<RespawnSystem>
+public sealed partial class GhostUIController : UIController, IOnSystemChanged<GhostSystem>
 {
-    [Dependency] private readonly IEntityNetworkManager _net = default!;
-    [Dependency] private readonly IConsoleHost _consoleHost = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityNetworkManager _net = default!;
 
     [UISystemDependency] private readonly GhostSystem? _system = default;
     [UISystemDependency] private readonly RespawnSystem? _respawn = default;
@@ -68,22 +61,6 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         system.GhostRoleCountUpdated -= OnRoleCountUpdated;
     }
 
-    public void OnSystemLoaded(RespawnSystem system)
-    {
-        system.RespawnReseted += OnRespawnReseted;
-    }
-
-    public void OnSystemUnloaded(RespawnSystem system)
-    {
-        system.RespawnReseted -= OnRespawnReseted;
-    }
-
-    private void OnRespawnReseted()
-    {
-        UpdateGui();
-        UpdateRespawn(_respawn?.RespawnResetTime);
-    }
-
     public void UpdateGui()
     {
         if (Gui == null)
@@ -93,7 +70,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
 
         Gui.Visible = _system?.IsGhost ?? false;
         Gui.Update(_system?.AvailableGhostRoleCount, _system?.Player?.CanReturnToBody,
-            _canUncryo && _cfg.GetCVar(NFCCVars.CryoReturnEnabled));
+            _canUncryo && _cfg.GetCVar(NFCCVars.CryoReturnEnabled)); // HS
     }
 
     private void UpdateRespawn(TimeSpan? timeOfDeath)
@@ -104,12 +81,10 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
     private void OnPlayerRemoved(GhostComponent component)
     {
         Gui?.Hide();
-//        UpdateRespawn(component.TimeOfDeath);
     }
 
     private void OnPlayerUpdated(GhostComponent component)
     {
-//        UpdateRespawn(component.TimeOfDeath);
         UpdateGui();
     }
 
@@ -119,7 +94,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
             return;
 
         Gui.Visible = true;
-        UpdateRespawn(_respawn?.RespawnResetTime);
+        UpdateRespawn(_respawn?.RespawnResetTime); // HS
         UpdateGui();
     }
 
@@ -154,6 +129,18 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         _net.SendSystemNetworkMessage(msg);
     }
 
+    private void OnWarpToRandomFollowedClicked()
+    {
+        var msg = new WarpToRandomFollowedRequestEvent();
+        _net.SendSystemNetworkMessage(msg);
+    }
+
+    private void OnWarpToRandomClicked()
+    {
+        var msg = new WarpToRandomRequestEvent();
+        _net.SendSystemNetworkMessage(msg);
+    }
+
     public void LoadGui()
     {
         if (Gui == null)
@@ -164,14 +151,18 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         Gui.GhostRolesPressed += GhostRolesPressed;
         Gui.TargetWindow.WarpClicked += OnWarpClicked;
         Gui.TargetWindow.OnGhostnadoClicked += OnGhostnadoClicked;
-        Gui.GhostRespawnPressed += GuiOnGhostRespawnPressed;
+        Gui.TargetWindow.OnWarpToRandomFollowedClicked += OnWarpToRandomFollowedClicked;
+        Gui.TargetWindow.OnWarpToRandomClicked += OnWarpToRandomClicked;
+        Gui.GhostRespawnPressed += GuiOnGhostRespawnPressed; // HS
         UpdateGui();
     }
 
+    // HS START
     private void GuiOnGhostRespawnPressed()
     {
         _consoleHost.ExecuteCommand("ghostrespawn");
     }
+    // HS END
 
     public void UnloadGui()
     {
@@ -182,7 +173,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         Gui.ReturnToBodyPressed -= ReturnToBody;
         Gui.GhostRolesPressed -= GhostRolesPressed;
         Gui.TargetWindow.WarpClicked -= OnWarpClicked;
-        Gui.GhostRespawnPressed -= GuiOnGhostRespawnPressed;
+        Gui.GhostRespawnPressed -= GuiOnGhostRespawnPressed; // HS
 
         Gui.Hide();
     }
@@ -204,8 +195,10 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         _system?.OpenGhostRoles();
     }
 
+    // HS START
     private void RespawnPressed()
     {
         IoCManager.Resolve<IClientConsoleHost>().RemoteExecuteCommand(null, "ghostrespawn");
     }
+    // HS END
 }

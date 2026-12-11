@@ -21,24 +21,27 @@ public enum SignalTimerUiKey : byte
 public sealed class SignalTimerBoundUserInterfaceState : BoundUserInterfaceState
 {
     public string CurrentText;
-    public TimeSpan CurrentDelay; // Mono
-    public bool CurrentRepeat; //Frontier
+    public string CurrentDelayMinutes;
+    public string CurrentDelaySeconds;
+    public bool CurrentRepeat; // Frontier
     public bool ShowText;
     public TimeSpan TriggerTime;
     public bool TimerStarted;
     public bool HasAccess;
 
     public SignalTimerBoundUserInterfaceState(string currentText,
-        TimeSpan currentDelay, // Mono
-        bool currentRepeat, //Frontier
+        string currentDelayMinutes,
+        string currentDelaySeconds,
+        bool currentRepeat, // Frontier
         bool showText,
         TimeSpan triggerTime,
         bool timerStarted,
         bool hasAccess)
     {
         CurrentText = currentText;
-        CurrentDelay = currentDelay; // Mono
-        CurrentRepeat = currentRepeat; //Frontier
+        CurrentDelayMinutes = currentDelayMinutes;
+        CurrentDelaySeconds = currentDelaySeconds;
+        CurrentRepeat = currentRepeat; // Frontier
         ShowText = showText;
         TriggerTime = triggerTime;
         TimerStarted = timerStarted;
@@ -57,19 +60,6 @@ public sealed class SignalTimerTextChangedMessage : BoundUserInterfaceMessage
     }
 }
 
-//Frontier: SignalTimerRepeatToggled class
-[Serializable, NetSerializable]
-public sealed class SignalTimerRepeatToggled : BoundUserInterfaceMessage
-{
-    public bool Repeat { get; }
-
-    public SignalTimerRepeatToggled(bool repeat)
-    {
-        Repeat = repeat;
-    }
-}
-//End Frontier
-
 [Serializable, NetSerializable]
 public sealed class SignalTimerDelayChangedMessage : BoundUserInterfaceMessage
 {
@@ -84,4 +74,18 @@ public sealed class SignalTimerDelayChangedMessage : BoundUserInterfaceMessage
 public sealed class SignalTimerStartMessage : BoundUserInterfaceMessage
 {
 
+}
+
+/// <summary>
+/// Message requesting a toggle to the signal timer's repeat state.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class SignalTimerRepeatToggled : BoundUserInterfaceMessage
+{
+    public bool Repeat { get; }
+
+    public SignalTimerRepeatToggled(bool repeat)
+    {
+        Repeat = repeat;
+    }
 }

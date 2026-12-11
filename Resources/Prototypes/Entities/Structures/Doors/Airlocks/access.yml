@@ -32,17 +32,23 @@
 #
 # SPDX-License-Identifier: MPL-2.0
 
+## Suffix formatting ##
+# [ 1, 2-3 , 4 5 ]
+# 1. Custom - maps specific or special information - ex. ( 3x4, Exo )
+# 2. Group - what group of doors does it fall in to - not always laybaled to not clutter - ex. ( Medical )
+# 3. What the door is for, what department is it for, if specified in name, leave blank - ex. ( Mourge )
+# 4. Is it locked or not - ex. ( Locked )
+# 5. If it is locked, what access can unlock it, if it is the same as the 3, leave blank - ex. ( Medical-Detective-Chaplin )
+
 # Airlocks
 - type: entity
-  parent: Airlock
+  parent: AirlockService
   id: AirlockServiceLocked
   suffix: Service, Locked
   components:
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsService ]
-  - type: Wires
-    layoutId: AirlockService
 
 - type: entity
   parent: AirlockServiceLocked
@@ -65,7 +71,7 @@
 - type: entity
   parent: AirlockServiceLocked
   id: AirlockServiceTheatreLocked
-  suffix: Service, Theatre, Locked
+  suffix: Theatre, Locked Theatre-Service
   components:
   - type: ContainerFill
     containers:
@@ -110,7 +116,7 @@
 - type: entity
   parent: AirlockServiceLocked
   id: AirlockBarKitchenLocked
-  suffix: Bar&Kitchen, Locked
+  suffix: Bar-Kitchen, Locked
   components:
   - type: ContainerFill
     containers:
@@ -128,7 +134,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalLocked
-  suffix: External, Locked
+  suffix: External, Locked # HS: add external
   components:
   - type: ContainerFill
     containers:
@@ -137,7 +143,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalCargoLocked
-  suffix: External, Cargo, Locked
+  suffix: Cargo, Locked
   components:
   - type: ContainerFill
     containers:
@@ -148,7 +154,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalEngineeringLocked
-  suffix: External, Engineering, Locked
+  suffix: Engineering, Locked
   components:
   - type: ContainerFill
     containers:
@@ -159,7 +165,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalCommandLocked
-  suffix: External, Command, Locked
+  suffix: Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -170,7 +176,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassCommandLocked
-  suffix: External, Glass, Command, Locked
+  suffix: Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -181,7 +187,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalAtmosphericsLocked
-  suffix: External, Atmospherics, Locked
+  suffix: Atmospherics, Locked
   components:
   - type: ContainerFill
     containers:
@@ -192,7 +198,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalSyndicateLocked
-  suffix: External, Syndicate, Locked
+  suffix: Syndicate, Locked
   components:
   - type: ContainerFill
     containers:
@@ -203,7 +209,7 @@
 - type: entity
   parent: AirlockExternal
   id: AirlockExternalNukeopLocked
-  suffix: External, Nukeop, Locked
+  suffix: NukeOp, Locked
   components:
   - type: ContainerFill
     containers:
@@ -214,7 +220,7 @@
 - type: entity
   parent: AirlockFreezer
   id: AirlockFreezerLocked
-  suffix: Kitchen, Locked
+  suffix: Kitchen-Freezer, Locked
   components:
   - type: ContainerFill
     containers:
@@ -223,7 +229,7 @@
 - type: entity
   parent: AirlockFreezer
   id: AirlockFreezerKitchenHydroLocked
-  suffix: Kitchen/Hydroponics, Locked
+  suffix: Kitchen-Hydroponics-Freezer, Locked
   components:
   - type: ContainerFill
     containers:
@@ -232,7 +238,7 @@
 - type: entity
   parent: AirlockFreezer
   id: AirlockFreezerHydroponicsLocked
-  suffix: Hydroponics, Locked
+  suffix: Hydroponics-Freezer, Locked
   components:
   - type: ContainerFill
     containers:
@@ -275,9 +281,18 @@
       board: [ DoorElectronicsSalvage ]
 
 - type: entity
+  parent: AirlockSalvage
+  id: AirlockCargoSalvageLocked
+  suffix: Cargo, Salvage, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCargoSalvage ]
+
+- type: entity
   parent: AirlockMining
   id: AirlockMiningLocked
-  suffix: Mining(Salvage), Locked
+  suffix: Mining, Locked Salvage
   components:
   - type: ContainerFill
     containers:
@@ -295,7 +310,7 @@
 - type: entity
   parent: AirlockVirology
   id: AirlockVirologyLocked
-  suffix: Virology, Locked
+  suffix: Virology, Locked Medical
   components:
   - type: ContainerFill
     containers:
@@ -313,7 +328,7 @@
 - type: entity
   parent: AirlockMedical
   id: AirlockMedicalMorgueLocked
-  suffix: Morgue, Locked
+  suffix: Medical-Morgue, Locked Medical-Detective-Chapel # group suffix, to not forget to put morgue door instead of normal med door
   components:
   - type: ContainerFill
     containers:
@@ -331,7 +346,7 @@
 - type: entity
   parent: AirlockScience
   id: AirlockMedicalScienceLocked
-  suffix: Medical/Science, Locked
+  suffix: Science-Medical, Locked # uses sci door sprite
   components:
   - type: ContainerFill
     containers:
@@ -340,7 +355,7 @@
 - type: entity
   parent: AirlockCentralCommand
   id: AirlockCentralCommandLocked
-  suffix: Central Command, Locked
+  suffix: CentralCommand, Locked
   components:
   - type: ContainerFill
     containers:
@@ -358,7 +373,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockCaptainLocked
-  suffix: Captain, Locked
+  suffix: Command, Locked Captain
   components:
   - type: ContainerFill
     containers:
@@ -367,7 +382,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockChiefMedicalOfficerLocked
-  suffix: ChiefMedicalOfficer, Locked
+  suffix: Command, Locked ChiefMedicalOfficer
   components:
   - type: ContainerFill
     containers:
@@ -376,7 +391,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockChiefEngineerLocked
-  suffix: ChiefEngineer, Locked
+  suffix: Command, Locked ChiefEngineer
   components:
   - type: ContainerFill
     containers:
@@ -385,7 +400,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockHeadOfSecurityLocked
-  suffix: HeadOfSecurity, Locked
+  suffix: Command, Locked HeadOfSecurity
   components:
   - type: ContainerFill
     containers:
@@ -394,7 +409,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockResearchDirectorLocked
-  suffix: ResearchDirector, Locked
+  suffix: Command, Locked ResearchDirector
   components:
   - type: ContainerFill
     containers:
@@ -403,7 +418,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockHeadOfPersonnelLocked
-  suffix: HeadOfPersonnel, Locked
+  suffix: Command, Locked HeadOfPersonnel
   components:
   - type: ContainerFill
     containers:
@@ -412,7 +427,7 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockQuartermasterLocked
-  suffix: Quartermaster, Locked
+  suffix: Command, Locked Quartermaster
   components:
   - type: ContainerFill
     containers:
@@ -430,7 +445,7 @@
 - type: entity
   parent: AirlockSecurity
   id: AirlockDetectiveLocked
-  suffix: Detective, Locked
+  suffix: Detective, Locked # only detective, no sec access
   components:
   - type: ContainerFill
     containers:
@@ -439,7 +454,7 @@
 - type: entity
   parent: AirlockSecurity
   id: AirlockBrigLocked
-  suffix: Brig, Locked
+  suffix: Security-Brig, Locked Brig # sec group
   components:
   - type: ContainerFill
     containers:
@@ -448,7 +463,7 @@
 - type: entity
   parent: AirlockSecurity
   id: AirlockSecurityLawyerLocked
-  suffix: Security/Lawyer, Locked
+  suffix: Security-Lawyer, Locked # sec group
   components:
   - type: ContainerFill
     containers:
@@ -457,7 +472,7 @@
 - type: entity
   parent: AirlockSecurity
   id: AirlockArmoryLocked
-  suffix: Armory, Locked
+  suffix: Security-Armory, Locked Armory # sec group
   components:
   - type: ContainerFill
     containers:
@@ -468,7 +483,7 @@
 - type: entity
   parent: AirlockSecurity
   id: AirlockVaultLocked
-  suffix: Vault, Locked
+  suffix: Security-Vault, Locked Security-Command # sec group
   components:
   - type: ContainerFill
     containers:
@@ -477,11 +492,11 @@
 - type: entity
   parent: AirlockCommand
   id: AirlockEVALocked
-  suffix: EVA, Locked
+  suffix: EVA, Locked External-Command
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsExternal ]
+      board: [ DoorElectronicsEVA ]
 
 # Glass Airlocks
 - type: entity
@@ -498,7 +513,7 @@
 - type: entity
   parent: AirlockServiceGlassLocked
   id: AirlockLawyerGlassLocked
-  suffix: Lawyer, Locked
+  suffix: Lawyer, Locked # only detective, no sec access
   components:
   - type: ContainerFill
     containers:
@@ -516,7 +531,7 @@
 - type: entity
   parent: AirlockServiceGlassLocked
   id: AirlockServiceTheatreGlassLocked
-  suffix: Service, Theatre, Locked
+  suffix: Theatre, Locked Theatre-Service
   components:
   - type: ContainerFill
     containers:
@@ -534,7 +549,7 @@
 - type: entity
   parent: AirlockServiceGlassLocked
   id: AirlockBarKitchenGlassLocked
-  suffix: Bar&Kitchen, Locked
+  suffix: Bar-Kitchen, Locked
   components:
   - type: ContainerFill
     containers:
@@ -544,7 +559,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassLocked
-  suffix: External, Glass, Locked
+  suffix:  Locked, External # HS: Add external
   components:
   - type: ContainerFill
     containers:
@@ -553,7 +568,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassCargoLocked
-  suffix: External, Glass, Cargo, Locked
+  suffix: Cargo, Locked
   components:
   - type: ContainerFill
     containers:
@@ -564,7 +579,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassSyndicateLocked
-  suffix: External, Glass, Syndicate, Locked
+  suffix: Syndicate, Locked
   components:
   - type: ContainerFill
     containers:
@@ -575,7 +590,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassNukeopLocked
-  suffix: External, Glass, Nukeop, Locked
+  suffix: NukeOp, Locked
   components:
   - type: ContainerFill
     containers:
@@ -586,7 +601,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassEngineeringLocked
-  suffix: External, Glass, Engineering, Locked
+  suffix: Engineering, Locked
   components:
   - type: ContainerFill
     containers:
@@ -597,7 +612,7 @@
 - type: entity
   parent: AirlockExternalGlass
   id: AirlockExternalGlassAtmosphericsLocked
-  suffix: External, Glass, Atmospherics, Locked
+  suffix: Atmospherics, Locked
   components:
   - type: ContainerFill
     containers:
@@ -642,17 +657,6 @@
       board: [ DoorElectronicsChapel ]
 
 - type: entity
-  parent: AirlockStandardGlass
-  id: AirlockChapelStandardGlassLocked
-  suffix: Chapel, Locked
-  components:
-  - type: ContainerFill
-    containers:
-      board: [ DoorElectronicsChapel ]
-  - type: Wires
-    layoutId: AirlockService
-
-- type: entity
   parent: AirlockEngineeringGlass
   id: AirlockEngineeringGlassLocked
   suffix: Engineering, Locked
@@ -669,6 +673,15 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsAtmospherics ]
+
+- type: entity
+  parent: AirlockAtmosphericsGlass
+  id: AirlockAtmosphericsEngineeringGlassLocked
+  suffix: Atmospherics-Engineering, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsAtmosphericsEngineering ]
 
 - type: entity
   parent: AirlockCargoGlass
@@ -689,9 +702,18 @@
       board: [ DoorElectronicsSalvage ]
 
 - type: entity
+  parent: AirlockSalvageGlass
+  id: AirlockCargoSalvageGlassLocked
+  suffix: Cargo, Salvage, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCargoSalvage ]
+
+- type: entity
   parent: AirlockMiningGlass
   id: AirlockMiningGlassLocked
-  suffix: Mining(Salvage), Locked
+  suffix: Mining, Locked Salvage
   components:
   - type: ContainerFill
     containers:
@@ -707,9 +729,18 @@
       board: [ DoorElectronicsChemistry ]
 
 - type: entity
+  parent: AirlockChemistryGlass
+  id: AirlockChemistryGlassMedicalLocked
+  suffix: Chemistry, Medical, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMedicalChemistry ]
+
+- type: entity
   parent: AirlockMedicalGlass
   id: AirlockMedicalMorgueGlassLocked
-  suffix: Morgue, Locked
+  suffix: Medical-Morgue, Locked Medical-Detective-Chapel # med group
   components:
   - type: ContainerFill
     containers:
@@ -727,7 +758,7 @@
 - type: entity
   parent: AirlockVirologyGlass
   id: AirlockVirologyGlassLocked
-  suffix: Virology, Locked
+  suffix: Virology, Locked Medical
   components:
   - type: ContainerFill
     containers:
@@ -745,7 +776,7 @@
 - type: entity
   parent: AirlockScienceGlass
   id: AirlockMedicalScienceGlassLocked
-  suffix: Medical/Science, Locked
+  suffix: Science-Medical, Locked # uses sci door sprite
   components:
   - type: ContainerFill
     containers:
@@ -754,7 +785,7 @@
 - type: entity
   parent: AirlockCentralCommandGlass
   id: AirlockCentralCommandGlassLocked
-  suffix: Central Command, Locked
+  suffix: CentralCommand, Locked
   components:
   - type: ContainerFill
     containers:
@@ -772,7 +803,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockCaptainGlassLocked
-  suffix: Captain, Locked
+  suffix: Command, Locked Captain
   components:
   - type: ContainerFill
     containers:
@@ -781,7 +812,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockChiefMedicalOfficerGlassLocked
-  suffix: ChiefMedicalOfficer, Locked
+  suffix: Command, Locked ChiefMedicalOfficer
   components:
   - type: ContainerFill
     containers:
@@ -790,7 +821,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockChiefEngineerGlassLocked
-  suffix: ChiefEngineer, Locked
+  suffix: Command, Locked ChiefEngineer
   components:
   - type: ContainerFill
     containers:
@@ -799,7 +830,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockHeadOfSecurityGlassLocked
-  suffix: HeadOfSecurity, Locked
+  suffix: Command, Locked HeadOfSecurity
   components:
   - type: ContainerFill
     containers:
@@ -808,7 +839,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockResearchDirectorGlassLocked
-  suffix: ResearchDirector, Locked
+  suffix: Command, Locked ResearchDirector
   components:
   - type: ContainerFill
     containers:
@@ -817,7 +848,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockHeadOfPersonnelGlassLocked
-  suffix: HeadOfPersonnel, Locked
+  suffix: Command, Locked HeadOfPersonnel
   components:
   - type: ContainerFill
     containers:
@@ -826,7 +857,7 @@
 - type: entity
   parent: AirlockCommandGlass
   id: AirlockQuartermasterGlassLocked
-  suffix: Quartermaster, Locked
+  suffix: Command, Locked Quartermaster
   components:
   - type: ContainerFill
     containers:
@@ -853,7 +884,7 @@
 - type: entity
   parent: AirlockSecurityGlass
   id: AirlockBrigGlassLocked
-  suffix: Brig, Locked
+  suffix: Security-Brig, Locked Brig
   components:
   - type: ContainerFill
     containers:
@@ -862,7 +893,7 @@
 - type: entity
   parent: AirlockSecurityGlass
   id: AirlockSecurityLawyerGlassLocked
-  suffix: Security/Lawyer, Locked
+  suffix: Security-Lawyer, Locked
   components:
   - type: ContainerFill
     containers:
@@ -871,7 +902,7 @@
 - type: entity
   parent: AirlockSecurityGlass
   id: AirlockArmoryGlassLocked
-  suffix: Armory, Locked
+  suffix: Security-Armory, Locked Armory
   components:
   - type: ContainerFill
     containers:
@@ -880,11 +911,11 @@
 - type: entity
   parent: AirlockCommandGlassLocked
   id: AirlockEVAGlassLocked
-  suffix: EVA, Locked
+  suffix: EVA, Locked External-Command
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsExternal ]
+      board: [ DoorElectronicsEVA ]
 
 - type: entity
   parent: AirlockSyndicateGlass
@@ -898,7 +929,7 @@
 - type: entity
   parent: AirlockSyndicateGlass
   id: AirlockSyndicateNukeopGlassLocked
-  suffix: Nukeop, Locked
+  suffix: NukeOp, Locked
   components:
   - type: ContainerFill
     containers:
@@ -908,7 +939,7 @@
 - type: entity
   parent: AirlockMaint
   id: AirlockMaintLocked
-  suffix: Locked
+  suffix: Maintenance, Locked
   components:
   - type: ContainerFill
     containers:
@@ -917,7 +948,7 @@
 - type: entity
   parent: AirlockXeno
   id: AirlockXenoMaintLocked
-  suffix: Maintenance, Locked
+  suffix: Exo, Maintenance, Locked
   components:
   - type: ContainerFill
     containers:
@@ -926,228 +957,180 @@
 - type: entity
   parent: AirlockMaintGlass
   id: AirlockMaintGlassLocked
-  suffix: Locked
+  suffix: Maintenance, Locked
   components:
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsMaintenance ]
 
+# Maints variants
 - type: entity
-  parent: AirlockSalvageLocked
+  abstract: true
+  id: AirlockMaintSprite
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/Airlocks/Standard/airlock-maints.rsi
+
+- type: entity
+  parent: [AirlockMaintSprite, AirlockSalvageLocked]
   id: AirlockMaintSalvageLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Salvage-Maint, Locked
 
 - type: entity
-  parent: AirlockCargoLocked
+  parent: [AirlockMaintSprite, AirlockCargoLocked]
   id: AirlockMaintCargoLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Cargo-Maint, Locked
 
 - type: entity
-  parent: AirlockCommandLocked
+  parent: [AirlockMaintSprite, AirlockCommandLocked]
   id: AirlockMaintCommandLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked
 
 - type: entity
-  parent: AirlockEngineeringLocked
+  parent: [AirlockMaintSprite, AirlockEngineeringLocked]
   id: AirlockMaintEngiLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Engineering-Maint, Locked
 
 - type: entity
-  parent: AirlockAtmosphericsLocked
+  parent: [AirlockMaintSprite, AirlockAtmosphericsLocked]
   id: AirlockMaintAtmoLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Atmospherics-Maint, Locked
 
 - type: entity
-  parent: AirlockBarLocked
+  parent: [AirlockMaintSprite, AirlockBarLocked]
   id: AirlockMaintBarLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Bar-Maint, Locked
 
 - type: entity
-  parent: AirlockBarKitchenLocked
+  parent: [AirlockMaintSprite, AirlockBarKitchenLocked]
   id: AirlockMaintBarKitchenLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Bar-Kitchen-Maint, Locked
 
 - type: entity
-  parent: AirlockChapelLocked
+  parent: [AirlockMaintSprite, AirlockChapelLocked]
   id: AirlockMaintChapelLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Chapel-Maint, Locked
 
 - type: entity
-  parent: AirlockHydroponicsLocked
+  parent: [AirlockMaintSprite, AirlockHydroponicsLocked]
   id: AirlockMaintHydroLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Hydroponics-Maint, Locked
 
 - type: entity
-  parent: AirlockJanitorLocked
+  parent: [AirlockMaintSprite, AirlockJanitorLocked]
   id: AirlockMaintJanitorLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Janitor-Maint, Locked
 
 - type: entity
-  parent: AirlockLawyerLocked
+  parent: [AirlockMaintSprite, AirlockLawyerLocked]
   id: AirlockMaintLawyerLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Lawyer-Maint, Locked
 
 - type: entity
-  parent: AirlockServiceLocked
+  parent: [AirlockMaintSprite, AirlockServiceLocked]
   id: AirlockMaintServiceLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Service-Maint, Locked
 
 - type: entity
-  parent: AirlockTheatreLocked
+  parent: [AirlockMaintSprite, AirlockTheatreLocked]
   id: AirlockMaintTheatreLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Theatre-Maint, Locked
 
 - type: entity
-  parent: AirlockServiceTheatreLocked
+  parent: [AirlockMaintSprite, AirlockServiceTheatreLocked]
   id: AirlockMaintServiceTheatreLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Theatre-Maint, Locked Theatre-Service
 
 - type: entity
-  parent: AirlockKitchenLocked
+  parent: [AirlockMaintSprite, AirlockKitchenLocked]
   id: AirlockMaintKitchenLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Kitchen-Maint, Locked
 
 - type: entity
-  parent: AirlockFreezerKitchenHydroLocked
+  parent: [AirlockMaintSprite, AirlockFreezerKitchenHydroLocked]
   id: AirlockMaintKitchenHydroLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Kitchen-Hydroponics-Maint, Locked
 
 - type: entity
-  parent: AirlockMedicalLocked
+  parent: [AirlockMaintSprite, AirlockMedicalLocked]
   id: AirlockMaintMedLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Medical-Maint, Locked
 
 - type: entity
-  parent: AirlockMedicalMorgueLocked
+  parent: [AirlockMaintSprite, AirlockMedicalMorgueLocked]
   id: AirlockMedicalMorgueMaintLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Medical-Morgue-Maint, Locked Medical-Detective-Chapel
 
 - type: entity
-  parent: AirlockChemistryLocked
+  parent: [AirlockMaintSprite, AirlockChemistryLocked]
   id: AirlockMaintChemLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Chemistry-Maint, Locked
 
 - type: entity
-  parent: AirlockScienceLocked
+  parent: [AirlockMaintSprite, AirlockScienceLocked]
   id: AirlockMaintRnDLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Science-Maint, Locked
 
 - type: entity
-  parent: AirlockMedicalScienceLocked
+  parent: [AirlockMaintSprite, AirlockMedicalScienceLocked]
   id: AirlockMaintRnDMedLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Science-Medical-Maint, Locked
 
 - type: entity
-  parent: AirlockSecurityLocked
+  parent: [AirlockMaintSprite, AirlockSecurityLocked]
   id: AirlockMaintSecLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Security-Maint, Locked
 
 - type: entity
-  parent: AirlockDetectiveLocked
+  parent: [AirlockMaintSprite, AirlockDetectiveLocked]
   id: AirlockMaintDetectiveLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Detective-Maint, Locked
 
 - type: entity
-  parent: AirlockHeadOfPersonnelLocked
+  parent: [AirlockMaintSprite, AirlockHeadOfPersonnelLocked]
   id: AirlockMaintHOPLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked HeadOfPersonnel
 
 - type: entity
-  parent: AirlockCaptainLocked
+  parent: [AirlockMaintSprite, AirlockCaptainLocked]
   id: AirlockMaintCaptainLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked Captain
 
 - type: entity
-  parent: AirlockChiefEngineerLocked
+  parent: [AirlockMaintSprite, AirlockChiefEngineerLocked]
   id: AirlockMaintChiefEngineerLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked ChiefEngineer
 
 - type: entity
-  parent: AirlockChiefMedicalOfficerLocked
+  parent: [AirlockMaintSprite, AirlockChiefMedicalOfficerLocked]
   id: AirlockMaintChiefMedicalOfficerLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked ChiefMedicalOfficer
 
 - type: entity
-  parent: AirlockHeadOfSecurityLocked
+  parent: [AirlockMaintSprite, AirlockHeadOfSecurityLocked]
   id: AirlockMaintHeadOfSecurityLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked HeadOfSecurity
 
 - type: entity
-  parent: AirlockResearchDirectorLocked
+  parent: [AirlockMaintSprite, AirlockResearchDirectorLocked]
   id: AirlockMaintResearchDirectorLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked ResearchDirector
 
 - type: entity
-  parent: AirlockQuartermasterLocked
+  parent: [AirlockMaintSprite, AirlockQuartermasterLocked]
   id: AirlockMaintQuartermasterLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Command-Maint, Locked Quartermaster
 
 - type: entity
-  parent: AirlockArmoryLocked
+  parent: [AirlockMaintSprite, AirlockArmoryLocked]
   id: AirlockMaintArmoryLocked
-  components:
-  - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+  suffix: Security-Armory-Maint, Locked Armory
+
+- type: entity
+  parent: [AirlockMaintSprite, AirlockEVALocked]
+  id: AirlockMaintEVALocked
+  suffix: EVA-Maint, Locked External-Command
+# Maints end
 
 - type: entity
   parent: AirlockSyndicate
@@ -1161,7 +1144,7 @@
 - type: entity
   parent: AirlockSyndicate
   id: AirlockSyndicateNukeopLocked
-  suffix: Nukeop, Locked
+  suffix: NukeOp, Locked
   components:
   - type: ContainerFill
     containers:
@@ -1182,7 +1165,7 @@
 - type: entity
   parent: AirlockShuttle
   id: AirlockExternalShuttleLocked
-  suffix: External, Docking, Locked
+  suffix: Locked External, Docking # HS: Add docking
   components:
   - type: ContainerFill
     containers:
@@ -1191,7 +1174,7 @@
 - type: entity
   parent: AirlockShuttleSyndicate
   id: AirlockExternalShuttleSyndicateLocked
-  suffix: External, Docking, Syndicate, Locked
+  suffix: Syndicate, Locked, Docking # HS: Add docking
   components:
   - type: ContainerFill
     containers:
@@ -1200,7 +1183,7 @@
 - type: entity
   parent: AirlockShuttleSyndicate
   id: AirlockExternalShuttleNukeopLocked
-  suffix: External, Docking, Nukeop, Locked
+  suffix: NukeOp, Locked, Docking # HS: Add docking
   components:
   - type: ContainerFill
     containers:
@@ -1209,7 +1192,7 @@
 - type: entity
   parent: AirlockShuttleXenoborg
   id: AirlockGlassShuttleXenoborgLocked
-  suffix: External, Docking, Xenoborg, Locked
+  suffix: Xenoborg, Locked, Docking # HS: Add docking
   components:
   - type: StationAiWhitelist
     enabled: false
@@ -1220,7 +1203,7 @@
 - type: entity
   parent: AirlockGlassShuttle
   id: AirlockExternalGlassShuttleLocked
-  suffix: External, Glass, Docking, Locked
+  suffix: Locked External, Docking # HS: Add docking
   components:
   - type: ContainerFill
     containers:
@@ -1229,7 +1212,7 @@
 - type: entity
   parent: AirlockGlassShuttleSyndicate
   id: AirlockExternalGlassShuttleSyndicateLocked
-  suffix: Syndicate, Locked, Glass
+  suffix: Syndicate, Locked, Docking # HS: Add docking
   components:
   - type: ContainerFill
     containers:
@@ -1238,7 +1221,7 @@
 - type: entity
   parent: AirlockGlassShuttleSyndicate
   id: AirlockExternalGlassShuttleNukeopLocked
-  suffix: Nukeop, Locked, Glass
+  suffix: NukeOp, Locked, Docking # HS: Add docking
   components:
   - type: ContainerFill
     containers:
@@ -1247,7 +1230,8 @@
 - type: entity
   parent: AirlockGlassShuttle
   id: AirlockExternalGlassShuttleEmergencyLocked
-  suffix: External, Emergency, Glass, Docking, Locked
+  name: emergency docking glass airlock
+  suffix: Locked External, Docking # HS: Add docking
   components:
   - type: PriorityDock
     tag: DockEmergency
@@ -1258,18 +1242,39 @@
 - type: entity
   parent: AirlockGlassShuttle
   id: AirlockExternalGlassShuttleArrivals
-  suffix: External, Arrivals, Glass, Docking
+  name: arrivals docking glass airlock
+  suffix: Locked External, Docking # HS: Add docking
   components:
   - type: PriorityDock
     tag: DockArrivals
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsExternal ]
+  - type: Docking
+    radarColor: "#B22222"
+    highlightedRadarColor: Red
+    dockLegendCategory: Arrivals
+  - type: AmbientMusicMarkerArrivals
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockExternalGlassShuttleCargo
+  name: cargo docking glass airlock
+  suffix: Locked External
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsExternal ]
+  - type: Docking
+    radarColor: "#FFFF9F"
+    highlightedRadarColor: LightYellow
+    dockLegendCategory: Cargo
 
 - type: entity
   parent: AirlockGlassShuttle
   id: AirlockExternalGlassShuttleEscape
-  suffix: External, Escape 3x4, Glass, Docking
+  name: escape pod docking glass airlock
+  suffix: 3x4, Locked External
   components:
   - type: GridFill
     addComponents:
@@ -1284,7 +1289,7 @@
 - type: entity
   parent: HighSecDoor
   id: HighSecCentralCommandLocked
-  suffix: Central Command, Locked
+  suffix: Locked CentralCommand
   components:
   - type: ContainerFill
     containers:
@@ -1293,7 +1298,7 @@
 - type: entity
   parent: HighSecDoor
   id: HighSecCommandLocked
-  suffix: Command, Locked
+  suffix: Locked Command
   components:
   - type: ContainerFill
     containers:
@@ -1302,7 +1307,7 @@
 - type: entity
   parent: HighSecDoor
   id: HighSecCaptainLocked
-  suffix: Captain, Locked
+  suffix: Locked Captain
   components:
   - type: ContainerFill
     containers:
@@ -1331,7 +1336,7 @@
 - type: entity
   parent: AirlockHatchMaintenance
   id: AirlockHatchMaintenanceLocked
-  suffix: Locked
+  suffix: Maintenance, Locked
   components:
   - type: ContainerFill
     containers:

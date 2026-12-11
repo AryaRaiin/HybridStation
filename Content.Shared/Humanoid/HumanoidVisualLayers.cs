@@ -1,4 +1,4 @@
-﻿using Content.Shared.Humanoid.Markings;
+using Content.Shared.Humanoid.Markings;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Humanoid
@@ -8,7 +8,8 @@ namespace Content.Shared.Humanoid
     {
         Special, // for the cat ears
         Tail,
-        Wings, // For IPC wings porting from SimpleStation
+        TailOverlay, // markings that go ontop of tails
+        Wings, // HS: For IPC wings porting from SimpleStation
         Hair,
         FacialHair,
         UndergarmentTop,
@@ -20,6 +21,8 @@ namespace Content.Shared.Humanoid
         HeadSide, // side parts (i.e., frills)
         HeadTop,  // top parts (i.e., ears)
         Eyes,
+        Eyelids,
+        OverEyes,
         RArm,
         LArm,
         RHand,
@@ -28,6 +31,7 @@ namespace Content.Shared.Humanoid
         LLeg,
         RFoot,
         LFoot,
+        Overlay,
         Handcuffs,
         StencilMask,
         Ensnare,

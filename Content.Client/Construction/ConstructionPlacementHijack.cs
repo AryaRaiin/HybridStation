@@ -1,87 +1,82 @@
-// SPDX-FileCopyrightText: 2019 Pieter-Jan Briers
-// SPDX-FileCopyrightText: 2019 Silver
-// SPDX-FileCopyrightText: 2019 ZelteHonor
-// SPDX-FileCopyrightText: 2020 Víctor Aguilera Puerto
-// SPDX-FileCopyrightText: 2021 Acruid
-// SPDX-FileCopyrightText: 2021 DrSmugleaf
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto
-// SPDX-FileCopyrightText: 2023 08A
-// SPDX-FileCopyrightText: 2023 metalgearsloth
-// SPDX-FileCopyrightText: 2025 ArtisticRoomba
-// SPDX-FileCopyrightText: 2025 ScyronX
-// SPDX-FileCopyrightText: 2025 chromiumboy
-// SPDX-FileCopyrightText: 2025 starch
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
-using System.Linq;
 using Content.Shared.Construction.Prototypes;
+using Robust.Client.GameObjects;
 using Robust.Client.Placement;
 using Robust.Shared.Map;
-using Robust.Client.GameObjects; // HS
-using Robust.Shared.Prototypes; // HS
+using Robust.Shared.Prototypes;
 
-namespace Content.Client.Construction
+namespace Content.Client.Construction;
+
+public sealed partial class ConstructionPlacementHijack : PlacementHijack
 {
-    public sealed class ConstructionPlacementHijack : PlacementHijack
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+
+    private EntityQuery<ConstructionGhostComponent> _constructionGhostQuery;
+    private EntityQuery<SpriteComponent> _spriteQuery;
+
+    private readonly AppearanceSystem _appearanceSystem;
+    private readonly ConstructionSystem _constructionSystem;
+
+    private readonly ConstructionPrototype? _prototype;
+
+    public ConstructionPrototype? CurrentPrototype => _prototype;
+
+    public override bool CanRotate { get; }
+
+    public ConstructionPlacementHijack(ConstructionPrototype? prototype)
     {
-        private readonly ConstructionSystem _constructionSystem;
-        private readonly ConstructionPrototype? _prototype;
+        IoCManager.InjectDependencies(this);
 
-        public ConstructionSystem? CurrentConstructionSystem { get { return _constructionSystem; } }
-        public ConstructionPrototype? CurrentPrototype { get { return _prototype; } }
+        _appearanceSystem = _entMan.System<AppearanceSystem>();
+        _constructionSystem = _entMan.System<ConstructionSystem>();
+        _constructionGhostQuery = _entMan.GetEntityQuery<ConstructionGhostComponent>();
+        _spriteQuery = _entMan.GetEntityQuery<SpriteComponent>();
+        _prototype = prototype;
+        CanRotate = prototype?.CanRotate ?? true;
+    }
 
-        public override bool CanRotate { get; }
-
-        public ConstructionPlacementHijack(ConstructionSystem constructionSystem, ConstructionPrototype? prototype)
+    /// <inheritdoc />
+    public override bool HijackPlacementRequest(EntityCoordinates coordinates)
+    {
+        if (_prototype != null)
         {
-            _constructionSystem = constructionSystem;
-            _prototype = prototype;
-            CanRotate = prototype?.CanRotate ?? true;
+            var dir = Manager.Direction;
+            _constructionSystem.SpawnGhost(_prototype, coordinates, dir);
         }
+        return true;
+    }
 
-        /// <inheritdoc />
-        public override bool HijackPlacementRequest(EntityCoordinates coordinates)
+    /// <inheritdoc />
+    public override bool HijackDeletion(EntityUid entity)
+    {
+        if (_constructionGhostQuery.HasComp(entity))
+            _constructionSystem.ClearGhost(entity.GetHashCode());
+        return true;
+    }
+
+    /// <inheritdoc />
+    public override void StartHijack(PlacementManager manager)
+    {
+        base.StartHijack(manager);
+
+        if (_prototype is null || !_constructionSystem.TryGetRecipePrototype(_prototype.ID, out var targetProtoId))
+            return;
+
+        if (!_protoMan.HasIndex(targetProtoId))
+            return;
+
+        // Set up our placement sprite from a test entity (deleted afterwards)
+        var targetUid = _entMan.Spawn(targetProtoId);
+        try
         {
-            if (_prototype != null)
-            {
-                var dir = Manager.Direction;
-                _constructionSystem.SpawnGhost(_prototype, coordinates, dir);
-            }
-            return true;
+            var sprite = _spriteQuery.Comp(targetUid);
+
+            _appearanceSystem.OnChangeData(targetUid, sprite);
+            manager.PreparePlacementSprite((targetUid, sprite));
         }
-
-        /// <inheritdoc />
-        public override bool HijackDeletion(EntityUid entity)
+        finally
         {
-            if (IoCManager.Resolve<IEntityManager>().HasComponent<ConstructionGhostComponent>(entity))
-            {
-                _constructionSystem.ClearGhost(entity.GetHashCode());
-            }
-            return true;
-        }
-
-        /// <inheritdoc />
-        public override void StartHijack(PlacementManager manager)
-        {
-            base.StartHijack(manager);
-            // HS START: Handles construction placement preview of object under the cursor, using the SpriteSystem.GetPrototypeTextures helper
-            var entities = IoCManager.Resolve<IEntityManager>();
-            var prototypes = IoCManager.Resolve<IPrototypeManager>();
-
-            if (_prototype != null &&
-                _constructionSystem.TryGetRecipePrototype(_prototype.ID, out var targetId) &&
-                prototypes.TryIndex(targetId, out EntityPrototype? target))
-            {
-                manager.CurrentTextures = entities.System<SpriteSystem>()
-                    .GetPrototypeTextures(target)
-                    .ToList();
-            }
-            else
-            {
-                manager.CurrentTextures = null;
-            }
-            // HS END
+            _entMan.DeleteEntity(targetUid);
         }
     }
 }

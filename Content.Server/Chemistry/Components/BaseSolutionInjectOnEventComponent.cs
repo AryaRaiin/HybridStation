@@ -1,9 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Tayrtahn
-// SPDX-FileCopyrightText: 2025 starch
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
-using Content.Shared.Damage; // Goobstation - Armor resisting syringe gun
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
 
@@ -42,8 +36,9 @@ public abstract partial class BaseSolutionInjectOnEventComponent : Component
     [DataField]
     public string Solution = "default";
 
+    // Goobstation - Armor resisting syringe gun
     /// <summary>
-    /// Whether this will inject through armor or not. // Goobstation - Armor resisting syringe gun
+    /// Whether this will inject through armor or not.
     /// </summary>
     [DataField]
     public bool PierceArmor = false; // Mono

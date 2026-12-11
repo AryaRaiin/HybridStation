@@ -1,30 +1,16 @@
-# SPDX-FileCopyrightText: 2023 Emisse
-# SPDX-FileCopyrightText: 2023 I.K
-# SPDX-FileCopyrightText: 2023 JessePretendstoCode
-# SPDX-FileCopyrightText: 2023 Jessetriesagain
-# SPDX-FileCopyrightText: 2023 metalgearsloth
-# SPDX-FileCopyrightText: 2023 notquitehadouken <1isthisameme>
-# SPDX-FileCopyrightText: 2023 stopbreaking
-# SPDX-FileCopyrightText: 2024 ErhardSteinhauer
-# SPDX-FileCopyrightText: 2024 Nemanja
-# SPDX-FileCopyrightText: 2025 Ark
-# SPDX-FileCopyrightText: 2025 Ghost581
-# SPDX-FileCopyrightText: 2025 LemonBlemon
-#
-# SPDX-License-Identifier: MPL-2.0
-
 - type: entity
   name: chainsaw
   parent: BaseItem
   id: Chainsaw
   description: A very large chainsaw. Usually you use this for cutting down trees... usually.
   components:
+  - type: Tool
+    qualities:
+    - Slicing
+    - Sawing
   - type: Wieldable
     wieldSound: !type:SoundPathSpecifier
-      path: /Audio/Weapons/chainsawwield.ogg
-      params:
-        volume: -3
-  - type: Sharp
+      path: /Audio/Weapons/chainsaw_pull.ogg
   - type: Sprite
     sprite: Objects/Weapons/Melee/chainsaw.rsi
     state: icon
@@ -36,37 +22,23 @@
     attackRate: 4
     damage:
       types:
-        Slash: 4
-        Blunt: 4
+        Slash: 2
+        Blunt: 2
         Structural: 4
     soundHit:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
       params:
-        volume: -3
+        volume: -2
   - type: IncreaseDamageOnWield
     damage:
       types:
         Slash: 6
         Structural: 6 # Mono increased damage from 4 to 6 for an even 10 struct, keep in mind a breaching hammer does 300 in one hit and that would be about 30 attacks from this
   - type: Item
-    size: Normal
+    size: Large
+    shape:
+    - 0,0,2,2
     sprite: Objects/Weapons/Melee/chainsaw.rsi
   - type: DisarmMalus
-  - type: RefillableSolution
-    solution: Welder
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 300
-        maxVol: 300
   - type: UseDelay
     delay: 1
-  - type: BoneSaw # Shitmed
-    speed: 0.5 # TODO: arm-mounted version becomes 0.65
-  - type: SurgeryTool # Shitmed
-    startSound:
-      path: /Audio/Weapons/chainsawwield.ogg
-    endSound:
-      path: /Audio/Weapons/chainsaw.ogg

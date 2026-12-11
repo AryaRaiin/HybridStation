@@ -25,7 +25,7 @@ public sealed partial class SSDIndicatorComponent : Component
     /// </summary>
     [DataField]
     [AutoNetworkedField] // Frontier: update client when icon changes
-    public ProtoId<SsdIconPrototype> Icon = "SSDIcon";
+    public ProtoId<StatusIconPrototype> Icon = "SSDIcon";
 
     /// <summary>
     /// The time at which the entity will fall asleep, if <see cref="CCVars.ICSSDSleep"/> is true.

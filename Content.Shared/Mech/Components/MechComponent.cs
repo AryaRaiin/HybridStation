@@ -44,7 +44,7 @@ public sealed partial class MechComponent : Component
     /// <summary>
     /// The maximum amount of damage the mech can take.
     /// </summary>
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
+    [DataField, AutoNetworkedField]
     public FixedPoint2 MaxIntegrity = 250;
 
     /// <summary>
@@ -58,7 +58,7 @@ public sealed partial class MechComponent : Component
     /// The maximum amount of energy the mech can have.
     /// Derived from the currently inserted battery.
     /// </summary>
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
+    [DataField, AutoNetworkedField]
     public FixedPoint2 MaxEnergy = 0;
 
     /// <summary>
@@ -71,8 +71,8 @@ public sealed partial class MechComponent : Component
     public readonly string BatterySlotId = "mech-battery-slot";
 
     /// <summary>
-    /// A multiplier used to calculate how much of the damage done to a mech
-    /// is transfered to the pilot
+    /// Monolith: A multiplier used to calculate how much of the damage done to a mech
+    /// is transfered to the pilot, this was originally upstream.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public float MechToPilotDamageMultiplier;
@@ -96,15 +96,6 @@ public sealed partial class MechComponent : Component
     public bool Broken = false;
 
     /// <summary>
-    /// The slot the pilot is stored in.
-    /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
-    public ContainerSlot PilotSlot = default!;
-
-    [ViewVariables]
-    public readonly string PilotSlotId = "mech-pilot-slot";
-
-    /// <summary>
     /// The current selected equipment of the mech.
     /// If null, the mech is using just its fists.
     /// </summary>
@@ -114,7 +105,7 @@ public sealed partial class MechComponent : Component
     /// <summary>
     /// The maximum amount of equipment items that can be installed in the mech
     /// </summary>
-    [DataField("maxEquipmentAmount"), ViewVariables(VVAccess.ReadWrite)]
+    [DataField]
     public int MaxEquipmentAmount = 3;
 
     /// <summary>
@@ -122,9 +113,6 @@ public sealed partial class MechComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? EquipmentWhitelist;
-
-    [DataField]
-    public EntityWhitelist? PilotWhitelist;
 
     /// <summary>
     /// A container for storing the equipment entities.
@@ -136,22 +124,9 @@ public sealed partial class MechComponent : Component
     public readonly string EquipmentContainerId = "mech-equipment-container";
 
     /// <summary>
-    /// How long it takes to enter the mech.
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float EntryDelay = 3;
-
-    /// <summary>
-    /// How long it takes to pull *another person*
-    /// outside of the mech. You can exit instantly yourself.
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float ExitDelay = 3;
-
-    /// <summary>
     /// How long it takes to pull out the battery.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    [DataField]
     public float BatteryRemovalDelay = 2;
 
     /// <summary>
@@ -161,25 +136,22 @@ public sealed partial class MechComponent : Component
     /// This needs to be redone
     /// when mech internals are added
     /// </remarks>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public bool Airtight;
-
-    /// <summary>
-    /// The equipment that the mech initially has when it spawns.
-    /// Good for things like nukie mechs that start with guns.
-    /// </summary>
     [DataField]
-    public List<EntProtoId> StartingEquipment = new();
+    public bool Airtight;
 
     #region Action Prototypes
     [DataField]
     public EntProtoId MechCycleAction = "ActionMechCycleEquipment";
+
     [DataField]
-    public EntProtoId ToggleAction = "ActionToggleLight"; //Goobstation Mech Lights toggle action
+    public EntProtoId ToggleAction = "ActionToggleLight"; // Goobstation Mech Lights toggle action
+
     [DataField]
     public EntProtoId MechUiAction = "ActionMechOpenUI";
+
     [DataField]
     public EntProtoId MechEjectAction = "ActionMechEject";
+
     [DataField]
     public EntProtoId MechRadarUiAction = "ActionRadarUiButton";
     #endregion
@@ -187,8 +159,10 @@ public sealed partial class MechComponent : Component
     #region Visualizer States
     [DataField]
     public string? BaseState;
+
     [DataField]
     public string? OpenState;
+
     [DataField]
     public string? BrokenState;
     #endregion
@@ -196,6 +170,6 @@ public sealed partial class MechComponent : Component
     [DataField] public EntityUid? MechCycleActionEntity;
     [DataField] public EntityUid? MechUiActionEntity;
     [DataField] public EntityUid? MechEjectActionEntity;
-    [DataField, AutoNetworkedField] public EntityUid? ToggleActionEntity; //Goobstation Mech Lights toggle action
-    [DataField] public EntityUid? MechRadarUiActionEntity;
+    [DataField, AutoNetworkedField] public EntityUid? ToggleActionEntity; // Goobstation Mech Lights toggle action
+    [DataField] public EntityUid? MechRadarUiActionEntity; // Mono
 }

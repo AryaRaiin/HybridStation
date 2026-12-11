@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2024 Partmedia
+// SPDX-FileCopyrightText: 2024 Partmedia
 // SPDX-FileCopyrightText: 2024 Pieter-Jan Briers
 // SPDX-FileCopyrightText: 2025 ArtisticRoomba
 //
@@ -25,8 +25,8 @@ namespace Content.Client.SensorMonitoring;
 [GenerateTypedNameReferences]
 public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindow<ConsoleUIState>
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
 
     private TimeSpan _retentionTime;
     private readonly Dictionary<int, SensorData> _sensorData = new();
@@ -71,7 +71,7 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
             var sensor = new SensorData
             {
                 Name = netSensor.Name,
-                Address = netSensor.Address,
+                Address = netSensor.Address.ToString(),
                 DeviceType = netSensor.DeviceType
             };
 
@@ -175,7 +175,7 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
                 });
 
                 Asdf.AddChild(new GraphView(stream.Samples, startTime, curTime, maxValue * 1.1f, this) { MinHeight = 150 });
-                Asdf.AddChild(new PanelContainer { StyleClasses = { StyleClass.LowDivider } });
+                Asdf.AddChild(new Separator { StyleClasses = { StyleClass.LowDivider } });
             }
         }
     }

@@ -1,23 +1,34 @@
 - type: vendingMachineInventory
   id: HyDrobeInventory
-  startingInventory:
-    ClothingBackpackHydroponics: 3
-    ClothingBackpackSatchelHydroponics: 3
-    ClothingBackpackDuffelHydroponics: 3
-    ClothingBackpackMessengerHydroponics: 3 # Frontier
-    ClothingOuterEVASuitHydro: 3 # Frontier
-    ClothingBeltPlant: 3 # Frontier
-    ClothingOuterApronBotanist: 3
-    ClothingUniformOveralls: 3
-    ClothingUniformJumpsuitHydroponics: 3
-    ClothingUniformJumpskirtHydroponics: 3
-    ClothingNeckScarfStripedGreen: 3
-    ClothingHeadBandBotany: 3
-    ClothingHeadHatTrucker: 3 # Frontier
-#    ClothingHeadsetService: 2 # Frontier
-    ClothingOuterWinterHydro: 3 # Frontier: 2<3
-    ClothingHandsGlovesLeather: 3 # Frontier
-    ClothingShoesColorBrown: 3 # Frontier
-    ClothingShoesBootsWinterHydro: 2 #Delta V: Add departmental winter boots
-  contrabandInventory:
-    ToyFigurineBotanist: 1
+  categories:
+  - name: vending-machine-category-bags
+    icon: { entity: ClothingBackpackHydroponics }
+    startingInventory:
+      ClothingBackpackHydroponics: 2
+      ClothingBackpackSatchelHydroponics: 2
+      ClothingBackpackDuffelHydroponics: 2
+      ClothingBackpackMessengerHydroponics: 2 # Frontier
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitHydroponics }
+    startingInventory:
+      ClothingUniformOveralls: 3
+      ClothingUniformJumpsuitHydroponics: 3
+      ClothingUniformJumpskirtHydroponics: 3
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterApronBotanist }
+    startingInventory:
+      ClothingOuterApronBotanist: 2
+      ClothingOuterWinterHydro: 2
+      ClothingShoesColorBrown: 3 # Frontier
+      ClothingShoesBootsWinterHydro: 2 #Delta V: Add departmental winter boots
+  - name: vending-machine-category-equipment
+    icon: { entity: ClothingOuterApronBotanist }
+    startingInventory:
+      ClothingNeckScarfStripedGreen: 3
+      ClothingHeadBandBotany: 3
+      ClothingHeadHatTrucker: 3 # Frontier
+      ClothingHeadsetService: 2
+      ClothingBeltPlant: 3 # Frontier
+      ClothingHandsGlovesLeather: 3 # Frontier
+    contrabandInventory:
+      ToyFigurineBotanist: 1

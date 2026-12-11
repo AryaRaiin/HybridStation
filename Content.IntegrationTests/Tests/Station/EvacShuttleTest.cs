@@ -6,10 +6,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.IntegrationTests.Fixtures;
 using Content.Server.GameTicking;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.CCVar;
+using Content.Shared.GameTicking;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Station.Components;
 using Robust.Shared.GameObjects;
@@ -19,8 +21,14 @@ namespace Content.IntegrationTests.Tests.Station;
 
 [TestFixture]
 [TestOf(typeof(EmergencyShuttleSystem))]
-public sealed class EvacShuttleTest
+public sealed class EvacShuttleTest : GameTest
 {
+    public override PoolSettings PoolSettings => new PoolSettings()
+    {
+        DummyTicker = true,
+        Dirty = true,
+    };
+
     /// <summary>
     /// Ensure that the emergency shuttle can be called, and that it will travel to centcomm
     /// </summary>
@@ -28,10 +36,10 @@ public sealed class EvacShuttleTest
     [Ignore("We don't have an evac shuttle on Mono")] // Mono change: disable test... we ain't getting a flight back to cc
     public async Task EmergencyEvacTest()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { DummyTicker = true, Dirty = true });
+        var pair = Pair;
         var server = pair.Server;
         var entMan = server.EntMan;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
 
         // Dummy ticker tests should not have centcomm
         Assert.That(entMan.Count<StationCentcommComponent>(), Is.Zero);
@@ -130,6 +138,5 @@ public sealed class EvacShuttleTest
         server.CfgMan.SetCVar(CCVars.EmergencyShuttleDockTime, dockTime);
         pair.Server.CfgMan.SetCVar(CCVars.EmergencyShuttleEnabled, false);
         pair.Server.CfgMan.SetCVar(CCVars.GameMap, gameMap);
-        await pair.CleanReturnAsync();
     }
 }

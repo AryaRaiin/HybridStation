@@ -36,4 +36,19 @@ public sealed class DockingPortState
     public bool ReceiveOnly;
     public DockType DockType;
     // End Frontier
+
+    /// <summary>
+    /// The category of the dock, used to determine what kind of dock it is for the purposes of the radar screen legend
+    /// </summary>
+    public LegendCategory Category = LegendCategory.General;
+}
+
+/// <summary>
+/// The category of the dock, used to determine what kind of dock it is for the purposes of the radar screen legend
+/// </summary>
+public enum LegendCategory
+{
+    General,
+    Cargo,
+    Arrivals
 }

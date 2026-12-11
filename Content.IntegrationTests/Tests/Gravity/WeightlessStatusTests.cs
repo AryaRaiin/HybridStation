@@ -1,39 +1,26 @@
-// SPDX-FileCopyrightText: 2020 DamianX
-// SPDX-FileCopyrightText: 2020 chairbender
-// SPDX-FileCopyrightText: 2021 DrSmugleaf
-// SPDX-FileCopyrightText: 2021 Javier Guardia Fernández
-// SPDX-FileCopyrightText: 2021 Pieter-Jan Briers
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto
-// SPDX-FileCopyrightText: 2021 metalgearsloth
-// SPDX-FileCopyrightText: 2022 Acruid
-// SPDX-FileCopyrightText: 2022 mirrorcult
-// SPDX-FileCopyrightText: 2022 wrexbe
-// SPDX-FileCopyrightText: 2023 Leon Friedrich
-// SPDX-FileCopyrightText: 2023 TemporalOroboros
-// SPDX-FileCopyrightText: 2023 Visne
-// SPDX-FileCopyrightText: 2024 Julian Giebel
-// SPDX-FileCopyrightText: 2024 Nemanja
-// SPDX-FileCopyrightText: 2025 Redrover1760
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
+#nullable enable
+using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
+using Content.IntegrationTests.NUnit.Constraints;
 using Content.Server.Gravity;
 using Content.Shared.Alert;
 using Content.Shared.Gravity;
 using Robust.Shared.GameObjects;
 
-namespace Content.IntegrationTests.Tests.Gravity
+namespace Content.IntegrationTests.Tests.Gravity;
+
+[TestOf(typeof(GravitySystem))]
+[TestOf(typeof(GravityGeneratorComponent))]
+public sealed class WeightlessStatusTests : GameTest
 {
-    [TestFixture]
-    [TestOf(typeof(GravitySystem))]
-    [TestOf(typeof(GravityGeneratorComponent))]
-    public sealed class WeightlessStatusTests
-    {
-        [TestPrototypes]
-        private const string Prototypes = @"
+    private const string HumanWeightlessDummy = "HumanWeightlessDummy";
+    private const string WeightlessGravityGeneratorDummy = "WeightlessGravityGeneratorDummy";
+
+    [TestPrototypes]
+    private const string Prototypes = $@"
 - type: entity
-  name: HumanWeightlessDummy
-  id: HumanWeightlessDummy
+  name: {HumanWeightlessDummy}
+  id: {HumanWeightlessDummy}
   components:
   - type: Alerts
   - type: Physics
@@ -41,8 +28,8 @@ namespace Content.IntegrationTests.Tests.Gravity
   - type: GravityAffected
 
 - type: entity
-  name: WeightlessGravityGeneratorDummy
-  id: WeightlessGravityGeneratorDummy
+  name: {WeightlessGravityGeneratorDummy}
+  id: {WeightlessGravityGeneratorDummy}
   components:
   - type: GravityGenerator
   - type: PowerCharge
@@ -54,59 +41,53 @@ namespace Content.IntegrationTests.Tests.Gravity
     needsPower: false
   - type: UserInterface
 ";
-        [Test]
-        public async Task WeightlessStatusTest()
+
+    [SidedDependency(Side.Server)] private AlertsSystem _sAlertsSystem = default!;
+
+    [Test]
+    public async Task WeightlessStatusTest()
+    {
+        var weightlessAlert = SharedGravitySystem.WeightlessAlert;
+        EntityUid human = default;
+
+        await CreateTestMap();
+
+        await Server.WaitAssertion(() =>
         {
-            await using var pair = await PoolManager.GetServerClient();
-            var server = pair.Server;
+            human = SSpawnAtPosition(HumanWeightlessDummy, TestMap.GridCoords);
 
-            var entityManager = server.ResolveDependency<IEntityManager>();
-            var alertsSystem = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<AlertsSystem>();
-            var weightlessAlert = SharedGravitySystem.WeightlessAlert;
+            Assert.That(human, Has.Comp<AlertsComponent>(Server));
+        });
 
-            EntityUid human = default;
+        // Let WeightlessSystem and GravitySystem tick
+        await RunTicksSync(10);
+        var generatorUid = EntityUid.Invalid;
+        await Server.WaitAssertion(() =>
+        {
+            // No gravity without a gravity generator
+            Assert.That(_sAlertsSystem.IsShowingAlert(human, weightlessAlert));
 
-            var testMap = await pair.CreateTestMap();
+            generatorUid = SSpawnAtPosition(WeightlessGravityGeneratorDummy, SComp<TransformComponent>(human).Coordinates);
+        });
 
-            await server.WaitAssertion(() =>
-            {
-                human = entityManager.SpawnEntity("HumanWeightlessDummy", testMap.GridCoords);
+        // Let WeightlessSystem and GravitySystem tick
+        await RunTicksSync(10);
 
-                Assert.That(entityManager.TryGetComponent(human, out AlertsComponent alerts));
-            });
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(_sAlertsSystem.IsShowingAlert(human, weightlessAlert), Is.False);
 
-            // Let WeightlessSystem and GravitySystem tick
-            await pair.RunTicksSync(30);
-            var generatorUid = EntityUid.Invalid;
-            await server.WaitAssertion(() =>
-            {
-                // No gravity without a gravity generator
-                Assert.That(alertsSystem.IsShowingAlert(human, weightlessAlert));
+            // This should kill gravity
+            SDeleteNow(generatorUid);
+        });
 
-                generatorUid = entityManager.SpawnEntity("WeightlessGravityGeneratorDummy", entityManager.GetComponent<TransformComponent>(human).Coordinates);
-            });
+        await RunTicksSync(10);
 
-            // Let WeightlessSystem and GravitySystem tick
-            await pair.RunTicksSync(30);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(_sAlertsSystem.IsShowingAlert(human, weightlessAlert));
+        });
 
-            await server.WaitAssertion(() =>
-            {
-                Assert.That(alertsSystem.IsShowingAlert(human, weightlessAlert), Is.False);
-
-                // This should kill gravity
-                entityManager.DeleteEntity(generatorUid);
-            });
-
-            await pair.RunTicksSync(30);
-
-            await server.WaitAssertion(() =>
-            {
-                Assert.That(alertsSystem.IsShowingAlert(human, weightlessAlert));
-            });
-
-            await pair.RunTicksSync(30);
-
-            await pair.CleanReturnAsync();
-        }
+        await RunTicksSync(10);
     }
 }

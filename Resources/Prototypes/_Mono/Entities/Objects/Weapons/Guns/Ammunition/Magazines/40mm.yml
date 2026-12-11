@@ -1,12 +1,53 @@
 - type: entity
-  id: BaseMagazine40mm
-  name: 40mm grenade cartridge
-  parent: [ BaseCartridge, BaseC2ContrabandUnredeemable ] # Frontier: BaseSecurityContraband<BaseC2ContrabandUnredeemable
+  abstract: true
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: BaseMagazineGrenade
+  name: grenade cartridge
+  components:
+  - type: Tag
+    tags:
+    - MagazineGrenade
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - Grenade
+    capacity: 5
+    soundRack:
+      path: /Audio/Weapons/Guns/Bolt/lmg_bolt_closed.ogg
+      params:
+        variation: 0.05
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
+      params:
+        variation: 0.05
+  - type: Item
+    size: Large
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Grenade/grenade_cartridge.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: BaseMagazineGrenade
+  name: grenade cartridge
+  parent: [ BaseItem, BaseSecurityContraband ]
   abstract: true
   components:
   - type: Tag
     tags:
-    - Magazine40mm
+    - MagazineGrenade
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -27,7 +68,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/40mm_grenade/40mm_grenade_cartridge.rsi
+    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Grenade/grenade_cartridge.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -40,48 +81,48 @@
   - type: Appearance
 
 - type: entity
-  id: Magazine40mmEmpty
-  name: 40mm grenade cartridge
-  parent: BaseMagazine40mm
+  parent: BaseMagazineGrenade
+  id: MagazineGrenadeEmpty
+  name: grenade cartridge
   components:
   - type: BallisticAmmoProvider
 
 - type: entity
-  id: Magazine40mmFrag
-  name: frag 40mm grenade cartridge
-  parent: BaseMagazine40mm
+  parent: BaseMagazineGrenade
+  id: MagazineGrenadeFrag
+  name: frag grenade cartridge
   components:
   - type: BallisticAmmoProvider
-    proto: 40mmGrenadeFragmentation
+    proto: GrenadeFrag
 
 - type: entity
-  id: Magazine40mmEMP
-  name: EMP 40mm grenade cartridge
-  parent: BaseMagazine40mm
+  parent: BaseMagazineGrenade
+  id: MagazineGrenadeEMP
+  name: EMP grenade cartridge
   components:
   - type: BallisticAmmoProvider
-    proto: 40mmGrenadeEMP
+    proto: GrenadeEMP
 
 - type: entity
-  id: Magazine40mmFlash
-  name: flash 40mm grenade cartridge
-  parent: BaseMagazine40mm
+  parent: BaseMagazineGrenade
+  id: MagazineGrenadeFlash
+  name: flash grenade cartridge
   components:
   - type: BallisticAmmoProvider
-    proto: 40mmGrenadeFlash
+    proto: GrenadeFlash
 
 - type: entity
-  id: Magazine40mmBlast
-  name: blast 40mm grenade cartridge
-  parent: BaseMagazine40mm
+  parent: BaseMagazineGrenade
+  id: MagazineGrenadeBlast
+  name: blast grenade cartridge
   components:
   - type: BallisticAmmoProvider
-    proto: 40mmGrenadeThermobaric
+    proto: GrenadeBlast
 
 - type: entity
-  id: Magazine40mmBaton
-  name: baton 40mm grenade cartridge
-  parent: BaseMagazine40mm
+  parent: BaseMagazineGrenade
+  id: MagazineGrenadeBaton
+  name: baton grenade cartridge
   components:
   - type: BallisticAmmoProvider
-    proto: 40mmGrenadeBaton
+    proto: GrenadeBaton

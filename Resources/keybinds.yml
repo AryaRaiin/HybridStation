@@ -1,4 +1,4 @@
-﻿# SPDX-FileCopyrightText: 2018 Pieter-Jan Briers
+# SPDX-FileCopyrightText: 2018 Pieter-Jan Briers
 # SPDX-FileCopyrightText: 2020 Clyybber
 # SPDX-FileCopyrightText: 2020 DamianX
 # SPDX-FileCopyrightText: 2020 Exp
@@ -46,8 +46,6 @@
 # SPDX-FileCopyrightText: 2025 ScyronX
 # SPDX-FileCopyrightText: 2025 Whatstone
 # SPDX-FileCopyrightText: 2025 ark1368
-#
-# SPDX-License-Identifier: MPL-2.0
 
 version: 1 # Not used right now, whatever.
 binds:
@@ -95,12 +93,6 @@ binds:
 - function: Walk
   type: State
   key: Shift
-- function: ToggleStanding
-  type: State
-  key: R
-- function: ToggleFocus
-  type: State
-  key: Space
 # Shuttle
 - function: ShuttleStrafeUp
   type: State
@@ -123,7 +115,7 @@ binds:
 - function: ShuttleBrake
   type: State
   key: Space
-# Camera - Shitmed Change Start
+# Camera
 - function: CameraRotateLeft
   type: State
   key: NumpadNum7
@@ -251,9 +243,6 @@ binds:
 - function: OpenEmotesMenu
   type: State
   key: Y
-- function: OpenLanguageMenu # Einstein Engines - Language
-  type: State
-  key: L
 - function: TextCursorSelect
   # TextCursorSelect HAS to be above ExamineEntity
   # So that LineEdit receives it correctly.
@@ -354,10 +343,6 @@ binds:
   type: State
   key: c
   mod1: Alt
-- function: MouseMiddle
-  type: State
-  key: MouseMiddle
-  canFocus: true
 - function: RotateObjectClockwise
   type: State
   key: R
@@ -555,7 +540,7 @@ binds:
   type: State
   key: F8
 - function: ToggleRoundEndSummaryWindow
-  type: Toggle
+  type: State
   key: F9
 - function: OpenSandboxWindow
   type: State
@@ -646,6 +631,46 @@ binds:
 - function: Hotbar9
   type: State
   key: Num9
+- function: HotbarShift0
+  type: State
+  key: Num0
+  mod1: Shift
+- function: HotbarShift1
+  type: State
+  key: Num1
+  mod1: Shift
+- function: HotbarShift2
+  type: State
+  key: Num2
+  mod1: Shift
+- function: HotbarShift3
+  type: State
+  key: Num3
+  mod1: Shift
+- function: HotbarShift4
+  type: State
+  key: Num4
+  mod1: Shift
+- function: HotbarShift5
+  type: State
+  key: Num5
+  mod1: Shift
+- function: HotbarShift6
+  type: State
+  key: Num6
+  mod1: Shift
+- function: HotbarShift7
+  type: State
+  key: Num7
+  mod1: Shift
+- function: HotbarShift8
+  type: State
+  key: Num8
+  mod1: Shift
+- function: HotbarShift9
+  type: State
+  key: Num9
+  mod1: Shift
 - function: MappingUnselect
   type: State
   key: MouseRight
@@ -676,9 +701,3 @@ binds:
   type: State
   key: MouseRight
   canFocus: true
-# region Frontier
-- function: SwapHandsPrevious
-  type: State
-  key: X
-  mod1: Shift
-# endregion Frontier

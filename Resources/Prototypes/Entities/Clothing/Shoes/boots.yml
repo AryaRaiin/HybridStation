@@ -1,41 +1,3 @@
-# SPDX-FileCopyrightText: 2020 Swept
-# SPDX-FileCopyrightText: 2021 Peptide90
-# SPDX-FileCopyrightText: 2021 Pieter-Jan Briers
-# SPDX-FileCopyrightText: 2022 FunkySphere
-# SPDX-FileCopyrightText: 2022 Lamrr
-# SPDX-FileCopyrightText: 2022 Morb
-# SPDX-FileCopyrightText: 2022 Rane
-# SPDX-FileCopyrightText: 2022 ZeroDayDaemon
-# SPDX-FileCopyrightText: 2023 Dvir
-# SPDX-FileCopyrightText: 2023 IProduceWidgets
-# SPDX-FileCopyrightText: 2023 Jackal298
-# SPDX-FileCopyrightText: 2023 Kilk
-# SPDX-FileCopyrightText: 2023 Nairod
-# SPDX-FileCopyrightText: 2023 Ubaser
-# SPDX-FileCopyrightText: 2023 deltanedas
-# SPDX-FileCopyrightText: 2023 deltanedas <@deltanedas:kde.org>
-# SPDX-FileCopyrightText: 2023 justproggramer
-# SPDX-FileCopyrightText: 2023 lapatison
-# SPDX-FileCopyrightText: 2023 ninruB
-# SPDX-FileCopyrightText: 2024 Cojoke
-# SPDX-FileCopyrightText: 2024 ErhardSteinhauer
-# SPDX-FileCopyrightText: 2024 Kara
-# SPDX-FileCopyrightText: 2024 LittleNyanCat
-# SPDX-FileCopyrightText: 2024 Nemanja
-# SPDX-FileCopyrightText: 2024 Preston Smith
-# SPDX-FileCopyrightText: 2024 RedBookcase
-# SPDX-FileCopyrightText: 2024 Whatstone
-# SPDX-FileCopyrightText: 2024 Winkarst
-# SPDX-FileCopyrightText: 2024 checkraze
-# SPDX-FileCopyrightText: 2024 lzk
-# SPDX-FileCopyrightText: 2024 themias
-# SPDX-FileCopyrightText: 2024 wafehling
-# SPDX-FileCopyrightText: 2025 BramvanZijp
-# SPDX-FileCopyrightText: 2025 Centronias
-# SPDX-FileCopyrightText: 2025 Redrover1760
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   parent: ClothingShoesBaseButcherable
   id: ClothingShoesBootsWork
@@ -49,18 +11,17 @@
   - type: Matchbox
 
 - type: entity
-  parent: [ClothingShoesMilitaryBase, BaseC1Contraband] # Frontier: BaseSecurityContraband<BaseC1Contraband
+  parent: [ClothingShoesMilitaryBase, BaseSecurityContraband]
   id: ClothingShoesBootsJack
   name: jackboots
-  # description: Nanotrasen-issue Security combat boots for combat scenarios or combat situations. All combat, all the time. # Frontier
   description: Combat boots for combat scenarios or combat situations. All combat, all the time. # Frontier
   components:
   - type: Sprite
     sprite: Clothing/Shoes/Boots/jackboots.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/jackboots.rsi
-  # - type: ClothingSlowOnDamageModifier # Mono: Added to parent
-  #   modifier: 0.5 
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -75,18 +36,7 @@
   - type: Matchbox
 
 - type: entity
-  parent: ClothingShoesBaseButcherable
-  id: ClothingShoesBootsPerformer
-  name: performer's boots
-  description: These boots provide great traction for when you're up on stage.
-  components:
-  - type: Sprite
-    sprite: Clothing/Shoes/Boots/performer.rsi
-  - type: Clothing
-    sprite: Clothing/Shoes/Boots/performer.rsi
-
-- type: entity
-  parent: [ClothingShoesMilitaryBase, BaseC1Contraband] # Frontier: BaseSecurityContraband<BaseC1Contraband
+  parent: [ClothingShoesMilitaryBase, BaseSecurityContraband]
   id: ClothingShoesBootsCombat
   name: combat boots
   description: Robust combat boots for combat scenarios or combat situations. All combat, all the time.
@@ -95,6 +45,8 @@
     sprite: Clothing/Shoes/Boots/combatboots.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/combatboots.rsi
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
 
 - type: entity
   parent: ClothingShoesMilitaryBase
@@ -118,8 +70,8 @@
         variation: 0.09
 
 - type: entity
-  parent: [ ClothingShoesMilitaryBase ] # Frontier: removed BaseRestrictedContraband
-  id: ClothingShoesBootsMercenary # Frontier: Merc to Mercenary
+  parent: [ ClothingShoesMilitaryBase ]
+  id: ClothingShoesBootsMerc
   name: mercenary boots
   description: Boots that have gone through many conflicts and that have proven their combat reliability.
   components:
@@ -127,6 +79,8 @@
     sprite: Clothing/Shoes/Boots/mercboots.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/mercboots.rsi
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -190,7 +144,7 @@
     sprite: Clothing/Shoes/Boots/winterbootssci.rsi
 
 - type: entity
-  parent: [ClothingShoesBaseWinterBoots, ClothingShoesMilitaryBase, BaseC2ContrabandUnredeemable] # Frontier: BaseSecurityContraband<BaseC2ContrabandUnredeemable
+  parent: [ClothingShoesBaseWinterBoots, ClothingShoesMilitaryBase, BaseSecurityContraband]
   id: ClothingShoesBootsWinterSec
   name: security winter boots
   components:
@@ -200,7 +154,7 @@
     sprite: Clothing/Shoes/Boots/winterbootssec.rsi
 
 - type: entity
-  parent: [ClothingShoesBaseWinterBoots, BaseC3SyndicateContraband] # Frontier: BaseSyndicateContraband<BaseC3SyndicateContraband
+  parent: [ClothingShoesBaseWinterBoots, BaseSyndicateContraband]
   id: ClothingShoesBootsWinterSyndicate
   name: syndicate's winter boots
   description: Durable heavy boots, looks like merch from "Syndieland".
@@ -211,7 +165,7 @@
     sprite: Clothing/Shoes/Boots/winterbootssyndicate.rsi
 
 - type: entity
-  parent: ClothingShoesBaseWinterBoots
+  parent: [ClothingShoesBaseWinterBoots, BaseSlicingRefinable]
   id: ClothingShoesBootsWinterWeb
   name: web winter boots
   description: Boots made out of dense webbing to help survive even the coldest of winters.
@@ -225,15 +179,13 @@
       - cobwebs
     ignoreReagents:
       - Fiber
-  - type: SolutionContainerManager
-    solutions: # 6 (3 (fiber count of web) * 2 (to craft)) + 4 (magical crafting bonus)
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
-  - type: Butcherable
-    spawned:
+  - type: Solution
+    solution: # 20 (10 (fiber count of web) * 2 (to craft))
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 20
+  - type: ToolRefinable
+    refineResult:
     - id: MaterialWebSilk1
       amount: 2
   - type: Construction
@@ -286,3 +238,58 @@
     sprite: Clothing/Shoes/Boots/cowboybootsfancy.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/cowboybootsfancy.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesBootsVirtualSinger
+  name: virtual singer's boots
+  description: The superposition of boots and stockings is possible!
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/virtual_singer.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/virtual_singer.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesBootsVirtualChimera
+  name: chimera singer's boots
+  description: These boots are reminiscent of military combat boots, but they make you want to dance. They come in the unusual size 0401.
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/virtual_chimera.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/virtual_chimera.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesBootsVirtualFan
+  name: singer's fan boots
+  description: Knee-high boots with yellow soles. If things get really boring, you can just go to sleep in them.
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/virtual_fan.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/virtual_fan.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesBootsVirtualForeigner
+  name: foreign singer's boots
+  description: Stylish and unique shoes that complement a futuristic look.
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/virtual_foreigner.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/virtual_foreigner.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesBootsVirtualIce
+  name: ice singer's boots
+  description: What was originally conceived as sneakers turned into tall, black boots for a virtual singer.
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/virtual_ice.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/virtual_ice.rsi

@@ -1,4 +1,4 @@
-﻿using Content.Server.Anomaly.Components;
+using Content.Server.Anomaly.Components;
 using Content.Server.Construction;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Anomaly;
@@ -37,7 +37,7 @@ public sealed partial class AnomalySystem
             : Loc.GetString("anomaly-vessel-component-assigned"));
     }
 
-    private void OnVesselShutdown(EntityUid uid, AnomalyVesselComponent component, ComponentShutdown args)
+    private void OnVesselShutdown(EntityUid uid, AnomalyVesselComponent component, ref ComponentShutdown args)
     {
         if (component.Anomaly is not { } anomaly)
             return;
@@ -82,16 +82,7 @@ public sealed partial class AnomalySystem
         if (!this.IsPowered(uid, EntityManager) || component.Anomaly is not {} anomaly)
             return;
 
-        var rawPointValue = GetAnomalyPointValue(anomaly); // Frontier: cache value
-        args.Points += (int)(rawPointValue * component.PointMultiplier); // Frontier: GetAnomalyPointValue() < rawPointValue
-        // Frontier: increase anomaly points
-        if (TryComp<AnomalyComponent>(anomaly, out var anomalyComp)
-            && anomalyComp.LastTickPointsEarned != Timing.CurTick)
-        {
-            anomalyComp.LastTickPointsEarned = Timing.CurTick;
-            anomalyComp.PointsEarned += rawPointValue;
-        }
-        // End Frontier
+        args.Points += (int) (GetAnomalyPointValue(anomaly) * component.PointMultiplier);
     }
 
     private void OnVesselAnomalyShutdown(ref AnomalyShutdownEvent args)

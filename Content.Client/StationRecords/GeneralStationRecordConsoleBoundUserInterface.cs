@@ -1,15 +1,18 @@
+using Content.Shared.Station.Systems;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
+using Content.Shared.StationRecords.Systems;
 using Robust.Client.UserInterface;
-using Content.Shared._NF.StationRecords; // Frontier
-using Content.Shared.Roles; // Frontier
-using Robust.Shared.Prototypes; // Frontier
 
 namespace Content.Client.StationRecords;
 
-public sealed class GeneralStationRecordConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class GeneralStationRecordConsoleBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
-    private GeneralStationRecordConsoleWindow? _window = default!;
+    private GeneralStationRecordConsoleWindow? _window;
+
+    [Dependency] private StationSystem _stationSys = default!;
+    [Dependency] private StationRecordsSystem _recordsSys = default!;
 
     public GeneralStationRecordConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -20,34 +23,51 @@ public sealed class GeneralStationRecordConsoleBoundUserInterface : BoundUserInt
         base.Open();
 
         _window = this.CreateWindow<GeneralStationRecordConsoleWindow>();
-        _window.OnKeySelected += key =>
-            SendMessage(new SelectStationRecord(key));
-        _window.OnFiltersChanged += (type, filterValue) =>
-            SendMessage(new SetStationRecordFilter(type, filterValue));
-        _window.OnDeleted += id => SendMessage(new DeleteStationRecord(id));
+        _window.OnKeySelected += SelectStationRecord;
+        _window.OnFiltersChanged += SetStationRecordFilter;
+        _window.OnDeleted += id => SendPredictedMessage(new DeleteStationRecord(id));
+        Update();
     }
 
-    // Frontier: job modification buttons, ship advertisements
-    private void OnJobsAdd(ProtoId<JobPrototype> job)
+    public override void Update()
     {
-        SendMessage(new AdjustStationJobMsg(job, 1));
-    }
-    private void OnJobsSubtract(ProtoId<JobPrototype> job)
-    {
-        SendMessage(new AdjustStationJobMsg(job, -1));
-    }
-    private void OnAdvertisementChanged(string text)
-    {
-        SendMessage(new SetStationAdvertisementMsg(text));
-    }
-    // End Frontier
-    protected override void UpdateState(BoundUserInterfaceState state)
-    {
-        base.UpdateState(state);
+        base.Update();
 
-        if (state is not GeneralStationRecordConsoleState cast)
+        if (!EntMan.TryGetComponent(Owner, out GeneralStationRecordConsoleComponent? comp))
             return;
 
-        _window?.UpdateState(cast);
+        var owningStation = _stationSys.GetOwningStation(Owner);
+
+        if (!EntMan.TryGetComponent(owningStation, out StationRecordsComponent? stationRecords))
+            return;
+
+        var listing = _recordsSys.BuildListing((owningStation.Value, stationRecords), comp.Filter);
+
+        GeneralStationRecord? record = null;
+        if (comp.ActiveKey != null)
+        {
+            var key = new StationRecordKey(comp.ActiveKey.Value, owningStation.Value);
+            _recordsSys.TryGetRecord(key, out record, stationRecords);
+        }
+
+        _window?.UpdateState(comp.ActiveKey, record, listing, comp.Filter, comp.CanDeleteEntries);
+    }
+
+    private void SelectStationRecord(uint? key)
+    {
+        if (!EntMan.TryGetComponent(Owner, out GeneralStationRecordConsoleComponent? comp))
+            return;
+
+        comp.ActiveKey = key;
+        Update();
+    }
+
+    private void SetStationRecordFilter(StationRecordFilterType type, string value)
+    {
+        if (!EntMan.TryGetComponent(Owner, out GeneralStationRecordConsoleComponent? comp))
+            return;
+
+        comp.Filter = new StationRecordsFilter(type, value);
+        Update();
     }
 }

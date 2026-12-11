@@ -5,7 +5,6 @@ using Content.Shared.Procedural.DungeonLayers;
 using Robust.Shared.Collections;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared.Maps; // HS
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -18,10 +17,11 @@ public sealed partial class DungeonJob
         OreDunGen gen,
         List<Dungeon> dungeons,
         HashSet<Vector2i> reservedTiles,
-        Random random)
+        IRobustRandom random)
     {
         foreach (var dungeon in dungeons)
         {
+            var emptyTiles = false;
             var replaceEntities = new Dictionary<Vector2i, EntityUid>();
             var availableTiles = new List<Vector2i>();
 
@@ -31,29 +31,25 @@ public sealed partial class DungeonJob
                     continue;
 
                 // Empty tile, skip if relevant.
-                if (!_maps.TryGetTile(_grid, node, out var tile) || tile.IsEmpty)
+                if (!emptyTiles && (!_maps.TryGetTile(_grid, node, out var tile) || tile.IsEmpty))
                     continue;
 
                 // Check if it's a valid spawn, if so then use it.
-                if (gen.TileMask != null &&
-                    !gen.TileMask.Contains(((ContentTileDefinition) _tileDefManager[tile.TypeId]).ID))
-                    continue;
+                var enumerator = _maps.GetAnchoredEntities(_gridUid, _grid, node);
+                var found = false;
 
-                var enumerator = _maps.GetAnchoredEntitiesEnumerator(_gridUid, _grid, node);
-                var found = gen.EntityMask == null;
-
+                // We use existing entities as a mark to spawn in place
+                // OR
+                // We check for any existing entities to see if we can spawn there.
                 while (enumerator.MoveNext(out var uid))
                 {
-                    if (gen.EntityMask == null)
-                    {
-                        // We can't replace so just stop here.
-                        found = false;
+                    // We can't replace so just stop here.
+                    if (gen.Replacement == null)
                         break;
-                    }
 
                     var prototype = _entManager.GetComponent<MetaDataComponent>(uid.Value).EntityPrototype;
 
-                    if (prototype != null && gen.EntityMask.Contains(prototype.ID))
+                    if (prototype?.ID == gen.Replacement)
                     {
                         replaceEntities[node] = uid.Value;
                         found = true;
@@ -79,7 +75,7 @@ public sealed partial class DungeonJob
             if (_prototype.Resolve(gen.Entity, out var proto) &&
                 proto.Components.TryGetComponent("EntityRemap", out var comps))
             {
-                var remappingComp = (EntityRemapComponent) comps;
+                var remappingComp = (EntityRemapComponent)comps;
                 remapping = remappingComp.Mask;
             }
 
@@ -147,7 +143,7 @@ public sealed partial class DungeonJob
 
                 if (groupSize > 0)
                 {
-                    _sawmill.Warning($"Found remaining group size for ore veins of {gen.Entity}!"); // HS
+                    _sawmill.Warning($"Found remaining group size for ore veins of {gen.Replacement ?? "null"}!");
                 }
             }
         }

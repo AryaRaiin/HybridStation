@@ -1,138 +1,122 @@
-// SPDX-FileCopyrightText: 2022 Flipp Syder
-// SPDX-FileCopyrightText: 2022 Nemanja
-// SPDX-FileCopyrightText: 2022 Paul Ritter
-// SPDX-FileCopyrightText: 2022 keronshb
-// SPDX-FileCopyrightText: 2023 DrSmugleaf
-// SPDX-FileCopyrightText: 2023 Pieter-Jan Briers
-// SPDX-FileCopyrightText: 2023 Slava0135
-// SPDX-FileCopyrightText: 2023 metalgearsloth
-// SPDX-FileCopyrightText: 2023 themias
-// SPDX-FileCopyrightText: 2024 Aviu00
-// SPDX-FileCopyrightText: 2024 nikthechampiongr
-// SPDX-FileCopyrightText: 2025 Redrover1760
-// SPDX-FileCopyrightText: 2025 starch
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Blocking.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Containers;
-using Content.Shared.Blocking.Components; // Mono
-using Content.Shared._Mono.Blocking;
 using Content.Shared.Item.ItemToggle.Components; // Mono
+using Content.Shared._Mono.Blocking; // Mono
+using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Blocking;
 
-//public sealed partial class BlockingSystem
 public sealed partial class BlockingSystem : SharedBlockingSystem // Mono
 {
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
 
-    private void InitializeUser()
+    [SubscribeLocalEvent]
+    private void OnParentChanged(Entity<BlockingUserComponent> entity, ref EntParentChangedMessage args)
     {
-        SubscribeLocalEvent<BlockingUserComponent, DamageModifyEvent>(OnUserDamageModified);
-        SubscribeLocalEvent<BlockingComponent, DamageModifyEvent>(OnDamageModified);
-
-        SubscribeLocalEvent<BlockingUserComponent, EntParentChangedMessage>(OnParentChanged);
-        SubscribeLocalEvent<BlockingUserComponent, ContainerGettingInsertedAttemptEvent>(OnInsertAttempt);
-        SubscribeLocalEvent<BlockingUserComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<BlockingUserComponent, EntityTerminatingEvent>(OnEntityTerminating);
+        UserStopBlocking(entity);
     }
 
-    private void OnParentChanged(EntityUid uid, BlockingUserComponent component, ref EntParentChangedMessage args)
+    [SubscribeLocalEvent]
+    private void OnInsertAttempt(Entity<BlockingUserComponent> entity, ref ContainerGettingInsertedAttemptEvent args)
     {
-        UserStopBlocking(uid, component);
+        UserStopBlocking(entity);
     }
 
-    private void OnInsertAttempt(EntityUid uid, BlockingUserComponent component, ContainerGettingInsertedAttemptEvent args)
-    {
-        UserStopBlocking(uid, component);
-    }
-
-    private void OnAnchorChanged(EntityUid uid, BlockingUserComponent component, ref AnchorStateChangedEvent args)
+    [SubscribeLocalEvent]
+    private void OnAnchorChanged(Entity<BlockingUserComponent> entity, ref AnchorStateChangedEvent args)
     {
         if (args.Anchored)
             return;
 
-        UserStopBlocking(uid, component);
+        UserStopBlocking(entity);
     }
 
-    private void OnUserDamageModified(EntityUid uid, BlockingUserComponent component, DamageModifyEvent args)
+    [SubscribeLocalEvent]
+    private void OnUserDamageModified(Entity<BlockingUserComponent> entity, ref DamageModifyEvent args)
     {
-        //MONO OVERRIDE START if (component.BlockingItem is not { } item || !TryComp<BlockingComponent>(item, out var blocking))
-        if (component.BlockingItem is not { } item)
+        // Mono: Require an activated toggle and a valid blocking component.
+        if (entity.Comp.BlockingItem is not { } item)
             return;
 
-        if (!TryComp<ItemToggleComponent>(item, out var toggleComponent))
+        if (!TryComp<ItemToggleComponent>(item, out var toggleComponent) || !toggleComponent.Activated)
             return;
 
-        if (!TryComp<BlockingComponent>(item, out var blocking))
+        if (!_blockQuery.TryComp(item, out var blocking))
             return;
-        // MONO OVERRIDE END
 
         if (args.Damage.GetTotal() <= 0)
             return;
 
-        // A shield should only block damage it can itself absorb. To determine that we need the Damageable component on it.
+        // A shield should only block damage it can itself absorb.
         if (!TryComp<DamageableComponent>(item, out var dmgComp))
             return;
 
-        if (!toggleComponent.Activated) // Mono
-            return; // Mono
+        var blockFraction = blocking.IsRaised
+            ? blocking.ActiveBlockFraction
+            : blocking.PassiveBlockFraction;
 
-        var blockFraction = blocking.IsBlocking ? blocking.ActiveBlockFraction : blocking.PassiveBlockFraction;
         blockFraction = Math.Clamp(blockFraction, 0, 1);
-        _damageable.TryChangeDamage((item, dmgComp), blockFraction * args.OriginalDamage,
-            armorPenetration: args.ArmorPenetration); // Goob edit
 
-        var modify = new DamageModifierSet();
-        foreach (var key in dmgComp.Damage.DamageDict.Keys)
-        {
-            modify.Coefficients.TryAdd(key, 1 - blockFraction);
-        }
+        // Damage the shield attempts to absorb.
+        var split = args.OriginalDamage * blockFraction;
 
-        //args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, modify);
-        args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, // Goob edit
-            DamageSpecifier.PenetrateArmor(modify, args.ArmorPenetration)); // Goob edit
+        // Goob: Preserve armor penetration when damaging the shield.
+        _damageable.TryChangeDamage(
+            (item, dmgComp),
+            split,
+            armorPenetration: args.ArmorPenetration);
 
-        if (blocking.IsBlocking && !args.Damage.Equals(args.OriginalDamage))
-        {
-            _audio.PlayPvs(blocking.BlockSound, uid);
-        }
+        // Upstream: Calculate damage that passes through the shield's
+        // own damage modifiers.
+        var modifier = GetBlockingModifier((item, blocking));
+
+        // Goob: Preserve armor penetration when calculating blowthrough.
+        var blowthrough = DamageSpecifier.ApplyModifierSet(
+            split,
+            DamageSpecifier.PenetrateArmor(modifier, args.ArmorPenetration));
+
+        args.Damage *= 1f - blockFraction;
+        args.Damage += blowthrough;
+
+        if (blocking.IsRaised && !args.Damage.Equals(args.OriginalDamage))
+            _audio.PlayPvs(blocking.BlockSound, entity);
     }
 
-    private void OnDamageModified(EntityUid uid, BlockingComponent component, DamageModifyEvent args)
+    [SubscribeLocalEvent]
+    private void OnEntityTerminating(Entity<BlockingUserComponent> entity, ref EntityTerminatingEvent args)
     {
-        var modifier = component.IsBlocking ? component.ActiveBlockDamageModifier : component.PassiveBlockDamageModifer;
-        if (modifier == null)
-        {
+        if (!_blockQuery.TryComp(entity.Comp.BlockingItem, out var blockComponent))
             return;
-        }
+
+        StopBlocking((entity.Comp.BlockingItem.Value, blockComponent), entity.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnDamageModified(Entity<BlockingComponent> entity, ref DamageModifyEvent args)
+    {
+        // Preserve the shield's own passive/active damage resistance.
+        var modifier = entity.Comp.IsRaised
+            ? entity.Comp.ActiveBlockModifier ?? entity.Comp.PassiveBlockModifier
+            : entity.Comp.PassiveBlockModifier;
 
         args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, modifier);
     }
 
-    private void OnEntityTerminating(EntityUid uid, BlockingUserComponent component, ref EntityTerminatingEvent args)
+    /// <summary>
+    /// Check for the shield and have the user stop blocking.
+    /// Used where you'd like the user to stop blocking, but also don't want
+    /// to remove the <see cref="BlockingUserComponent"/>.
+    /// </summary>
+    /// <param name="entity">The user blocking.</param>
+    private void UserStopBlocking(Entity<BlockingUserComponent> entity)
     {
-        if (!TryComp<BlockingComponent>(component.BlockingItem, out var blockingComponent))
+        if (!_blockQuery.TryComp(entity.Comp.BlockingItem, out var blockComponent))
             return;
 
-        StopBlockingHelper(component.BlockingItem.Value, blockingComponent, uid);
-
-    }
-
-    /// <summary>
-    /// Check for the shield and has the user stop blocking
-    /// Used where you'd like the user to stop blocking, but also don't want to remove the <see cref="BlockingUserComponent"/>
-    /// </summary>
-    /// <param name="uid">The user blocking</param>
-    /// <param name="component">The <see cref="BlockingUserComponent"/></param>
-    private void UserStopBlocking(EntityUid uid, BlockingUserComponent component)
-    {
-        if (TryComp<BlockingComponent>(component.BlockingItem, out var blockComp) && blockComp.IsBlocking)
-            StopBlocking(component.BlockingItem.Value, blockComp, uid);
+        LowerShield((entity.Comp.BlockingItem.Value, blockComponent), entity.Owner);
     }
 }

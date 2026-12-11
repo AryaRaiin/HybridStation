@@ -1,47 +1,18 @@
-# SPDX-FileCopyrightText: 2022 Nemanja
-# SPDX-FileCopyrightText: 2023 DrSmugleaf
-# SPDX-FileCopyrightText: 2023 Dvir
-# SPDX-FileCopyrightText: 2023 Flareguy
-# SPDX-FileCopyrightText: 2023 Kara
-# SPDX-FileCopyrightText: 2023 Leon Friedrich
-# SPDX-FileCopyrightText: 2023 Morb
-# SPDX-FileCopyrightText: 2023 OttoMaticode
-# SPDX-FileCopyrightText: 2023 brainfood1183
-# SPDX-FileCopyrightText: 2023 crazybrain23
-# SPDX-FileCopyrightText: 2023 deltanedas
-# SPDX-FileCopyrightText: 2023 deltanedas <@deltanedas:kde.org>
-# SPDX-FileCopyrightText: 2023 lzk
-# SPDX-FileCopyrightText: 2023 metalgearsloth
-# SPDX-FileCopyrightText: 2024 Jophire
-# SPDX-FileCopyrightText: 2024 LittleNyanCat
-# SPDX-FileCopyrightText: 2024 Mr. 27
-# SPDX-FileCopyrightText: 2024 Tayrtahn
-# SPDX-FileCopyrightText: 2024 Token
-# SPDX-FileCopyrightText: 2024 Whatstone
-# SPDX-FileCopyrightText: 2024 deepdarkdepths
-# SPDX-FileCopyrightText: 2025 Ark
-# SPDX-FileCopyrightText: 2025 Avalon
-# SPDX-FileCopyrightText: 2025 BeeRobynn
-# SPDX-FileCopyrightText: 2025 Havaren
-# SPDX-FileCopyrightText: 2025 Honestly101
-# SPDX-FileCopyrightText: 2025 Ilya246
-# SPDX-FileCopyrightText: 2025 Redrover1760
-# SPDX-FileCopyrightText: 2025 ScyronX
-# SPDX-FileCopyrightText: 2025 starch
-# SPDX-FileCopyrightText: 2025 tonotom
-# SPDX-FileCopyrightText: 2025 tonotom1
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
+  abstract: true
+  parent: StructureHealthMachineMassive
   id: BaseMech
   save: false
-  abstract: true
   components:
   - type: MobMover
   - type: Mech
     maxEquipmentAmount: 2
   - type: MechAir
+  - type: Vehicle
+    canAttack: true
+  - type: ContainerVehicle
+    containerId: "mech-pilot-slot"
+  - type: ContainerVehicleEntry
   - type: AirFilter
     # everything except oxygen and nitrogen
     gases:
@@ -86,13 +57,12 @@
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
   - type: MeleeWeapon
-    canWideSwing: false
     hidden: true
     attackRate: 0.75
     damage:
       types:
         Blunt: 25 #thwack
-        Structural: 20
+        Structural: 9
     soundHit:
       collection: MetalThud
   - type: Puller
@@ -102,7 +72,6 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 1
     baseSprintSpeed: 2
-    baseWeightlessModifier: 5 # Mono
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -132,8 +101,7 @@
       mech-battery-slot: !type:ContainerSlot
       paper_label: !type:ContainerSlot # Goobstation
   - type: Damageable
-    damageContainer: Inorganic
-    damageModifierSet: LightArmor # Goobstation
+    damageModifierSet: SteelMod
   - type: FootstepModifier
     footstepSoundCollection:
       path: /Audio/Mecha/mechmove03.ogg
@@ -144,7 +112,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 2500 # Mono
+        damage: 400
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -199,7 +167,7 @@
 
 - type: entity
   id: MechRipley
-  parent: [ BaseMech, IndustrialMech, BaseCargoContraband ] # Goobstation
+  parent: [BaseMech, IndustrialMech] # Goob: add industrialmech
   name: Ripley APLU
   description: Versatile and lightly armored, the Ripley is useful for almost any heavy work scenario. The "APLU" stands for Autonomous Power Loading Unit.
   components:
@@ -217,11 +185,20 @@
     baseState: ripley
     openState: ripley-open
     brokenState: ripley-broken
-    mechToPilotDamageMultiplier: 0.75
-    pilotWhitelist:
+  - type: Vehicle
+    transferDamageModifier:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Cold: 0.75
+        Heat: 0.75
+        Shock: 0.75
+    operatorWhitelist:
       components:
-        - HumanoidAppearance
-        - BorgChassis # Goobstation - Let borgs pilot mechs
+        - HumanoidProfile
+  - type: VehicleHandBlocker
+    blockedHands: 2
   - type: MeleeWeapon
     hidden: true
     attackRate: 1
@@ -236,10 +213,10 @@
     - DoorBumpOpener
     - CivilianMechBounty # Mono
   - type: Prying # Mono
-    pryPowered: true
-    speedModifier: 2
-    useSound:
-      path: /Audio/Items/jaws_pry.ogg
+    pryPowered: true # Mono
+    speedModifier: 2 # Mono
+    useSound: # Mono
+      path: /Audio/Items/jaws_pry.ogg # Mono
 
 - type: entity
   id: MechRipleyBattery
@@ -251,8 +228,9 @@
       mech-battery-slot:
       - PowerCellHigh
 
+# TODO: have a whitelist for honker equipment
 - type: entity
-  parent: [ BaseMech, SpecialMech, BaseCivilianContraband ] # Goobstation
+  parent: [ BaseMech, SpecialMech ] # Goob: add specialmech
   id: MechHonker
   name: H.O.N.K.
   description: "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!"
@@ -274,21 +252,28 @@
     baseState: honker
     openState: honker-open
     brokenState: honker-broken
-    mechToPilotDamageMultiplier: 0.5
-    airtight: true # Goobstation - Space Honk is real.
-    pilotWhitelist:
+  - type: Vehicle
+    transferDamageModifier:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Cold: 0.5
+        Heat: 0.5
+        Shock: 0.5
+    operatorWhitelist:
       components:
-      - HumanoidAppearance
-      - BorgChassis # Goobstation - Let borgs pilot mechs
-  - type: Tag
-    tags:
-    - DoorBumpOpener
+      - HumanoidProfile
+  - type: VehicleHandBlocker
+    blockedHands: 2
+    tags: # Mono
+    - DoorBumpOpener # Mono
     - CivilianMechBounty # Mono
   - type: Prying # Mono
-    pryPowered: true
-    speedModifier: 2
-    useSound:
-      path: /Audio/Items/jaws_pry.ogg
+    pryPowered: true # Mono
+    speedModifier: 2 # Mono
+    useSound: # Mono
+      path: /Audio/Items/jaws_pry.ogg # Mono
 
 - type: entity
   parent: MechHonker
@@ -301,7 +286,7 @@
       - PowerCellHigh
 
 - type: entity
-  parent: [ BaseMech, SmallMech ] # Goobstation
+  parent: [ BaseMech, SmallMech ] # Goobstation: add smallmech
   id: MechHamtr
   name: HAMTR
   description: "An experimental mech which uses a brain–computer interface to connect directly to a hamsters brain."
@@ -320,10 +305,22 @@
     baseState: hamtr
     openState: hamtr-open
     brokenState: hamtr-broken
-    mechToPilotDamageMultiplier: 0.2
     maxEquipmentAmount: 2
     airtight: true
-    pilotWhitelist:
+    equipmentWhitelist:
+      tags:
+      - SmallMech
+  - type: Vehicle
+    requiresHands: false
+    transferDamageModifier:
+      coefficients:
+        Blunt: 0.2
+        Slash: 0.2
+        Piercing: 0.2
+        Cold: 0.2
+        Heat: 0.2
+        Shock: 0.2
+    operatorWhitelist:
       tags:
       - Hamster
   - type: MeleeWeapon
@@ -332,15 +329,14 @@
     damage:
       types:
         Blunt: 10 #thwack
-        Structural: 2
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.4
     baseSprintSpeed: 3.7
   - type: Prying # Mono
-    pryPowered: true
-    speedModifier: 2
-    useSound:
-      path: /Audio/Items/jaws_pry.ogg
+    pryPowered: true # Mono
+    speedModifier: 2 # Mono
+    useSound: # Mono
+      path: /Audio/Items/jaws_pry.ogg # Mono
 
 - type: entity
   parent: MechHamtr
@@ -388,13 +384,19 @@
     openState: vim-open
     brokenState: vim-broken
     maxEquipmentAmount: 2 # Frontier 0<2
-    # keep mouse safe
     mechToPilotDamageMultiplier: 0.1
     airtight: true
-    equipmentWhitelist: # Frontier
-      tags: # Frontier
-      - SmallMech # Frontier
-    pilotWhitelist:
+  - type: Vehicle
+    requiresHands: false
+    transferDamageModifier:
+      coefficients:
+        Blunt: 0.1
+        Slash: 0.1
+        Piercing: 0.1
+        Cold: 0.1
+        Heat: 0.1
+        Shock: 0.1
+    operatorWhitelist:
       tags:
       - VimPilot
   - type: MeleeWeapon
@@ -403,22 +405,19 @@
     damage:
       types:
         Blunt: 10 #thwack
-        Structural: 2
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.25
     baseSprintSpeed: 3.6
   - type: Access
-    groups: # Frontier: contractor access
-    - GeneralAccess # Frontier
-    # tags: # Frontier
-    # - Maintenance # Frontier
+    tags:
+    - Maintenance
   # TOOD: buzz / chime actions
   # TODO: builtin flashlight
   - type: Prying # Mono
-    pryPowered: true
-    speedModifier: 2
-    useSound:
-      path: /Audio/Items/jaws_pry.ogg
+    pryPowered: true # Mono
+    speedModifier: 2 # Mono
+    useSound: # Mono
+      path: /Audio/Items/jaws_pry.ogg # Mono
 
 - type: entity
   parent: MechVim

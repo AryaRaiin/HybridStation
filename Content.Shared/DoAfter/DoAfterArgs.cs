@@ -54,6 +54,12 @@ public sealed partial class DoAfterArgs
     public bool Hidden;
 
     /// <summary>
+    ///     String that will be added to the examine window of the entity.
+    /// </summary>
+    [DataField]
+    public string? ExamineText;
+
+    /// <summary>
     /// Goobstation
     /// Whether the delay multiplier event should be raised
     /// </summary>
@@ -97,6 +103,18 @@ public sealed partial class DoAfterArgs
     /// </summary>
     [DataField]
     public bool NeedHand;
+
+    /// <summary>
+    /// Whether or not this do after requires your active hand to be empty,
+    /// </summary>
+    [DataField]
+    public bool NeedFreeHand;
+
+    /// <summary>
+    /// Whether or not this do after requires you to have any empty hand,
+    /// </summary>
+    [DataField]
+    public bool NeedAnyFreeHand;
 
     /// <summary>
     ///     Whether we need to keep our active hand as is (i.e. can't change hand or change item). This also covers
@@ -206,7 +224,6 @@ public sealed partial class DoAfterArgs
     /// <param name="eventTarget">The entity at which the event will be directed. If null, the event will not be directed.</param>
     /// <param name="target">The entity being targeted by the DoAFter. Not the same as <see cref="EventTarget"/></param>.
     /// <param name="used">The entity being used during the DoAfter. E.g., a tool</param>
-    /// <param name="showTo">Goobstation - The entity that should see doafter progress bar except doAfter entity</param>
     public DoAfterArgs(
         IEntityManager entManager,
         EntityUid user,
@@ -266,9 +283,12 @@ public sealed partial class DoAfterArgs
         Target = other.Target;
         Used = other.Used;
         Hidden = other.Hidden;
+        ExamineText = other.ExamineText;
         EventTarget = other.EventTarget;
         Broadcast = other.Broadcast;
         NeedHand = other.NeedHand;
+        NeedFreeHand = other.NeedFreeHand;
+        NeedAnyFreeHand = other.NeedAnyFreeHand;
         BreakOnHandChange = other.BreakOnHandChange;
         BreakOnDropItem = other.BreakOnDropItem;
         BreakOnMove = other.BreakOnMove;

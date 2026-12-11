@@ -1,4 +1,4 @@
-﻿using Content.Shared.FixedPoint;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -31,13 +31,11 @@ public partial class SiliconLaw : IComparable<SiliconLaw>, IEquatable<SiliconLaw
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public string? LawIdentifierOverride;
 
-    // Frontier START
     /// <summary>
-    /// Frontier: an identifier that overrides <see cref="Order"/> when printing the stated law.
+    /// A flag that marks whether or not a law is considered corrupted (e.g. by an ion storm).
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public string? LawPrintOverride;
-    // Frontier END
+    public bool Corrupted;
 
     public int CompareTo(SiliconLaw? other)
     {

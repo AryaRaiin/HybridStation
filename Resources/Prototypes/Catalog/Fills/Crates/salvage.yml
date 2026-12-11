@@ -32,48 +32,52 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent: CrateGenericSteel
   id: CrateSalvageEquipment
   name: "salvage equipment crate"
-  description: For the daring.
   suffix: Filled
-  parent: CrateGenericSteel
+  description: For the daring.
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitSalvage
-      - id: ClothingMaskBreath
-      - id: OxygenTankFilled
-      - id: FireExtinguisher
-      - id: ClothingShoesBootsMag
-      - id: HandHeldMassScanner
-      - id: Pickaxe
-      - id: Welder
-      - id: Wrench
-      - id: Screwdriver
-      - id: Crowbar
-      - id: Wirecutter
-      - id: ClothingBeltUtility
-      - id: OreBag
-      - id: ClothingBeltSalvageWebbing
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitSalvage
+        - id: ClothingMaskBreath
+        - id: OxygenTankFilled
+        - id: FireExtinguisher
+        - id: ClothingShoesBootsMag
+        - id: HandHeldMassScanner
+        - id: Pickaxe
+        - id: Welder
+        - id: Wrench
+        - id: Screwdriver
+        - id: Crowbar
+        - id: Wirecutter
+        - id: ClothingBeltUtility
+        - id: OreBag
+        - id: ClothingBeltSalvageWebbing
 
 - type: entity
-  id: CrateSalvageAssortedGoodies
-  suffix: Filled, Salvage Random
-  categories: [ HideSpawnMenu ] # You should use SalvageMaterialCrateSpawner instead
   parent: CrateGenericSteel
+  id: CrateSalvageAssortedGoodies
+  categories: [ HideSpawnMenu ] # You should use SalvageMaterialCrateSpawner instead
+  suffix: Filled, Salvage Random
   components:
-  - type: StorageFill
-    contents:
-        # Normal (10%)
-      - id: OxygenTankFilled
-        prob: 0.1
-      - id: SheetPlasma
-        prob: 0.1
-      - id: IngotGold
-        prob: 0.1
-      - id: IngotSilver
-        prob: 0.1
-      - id: SheetPlastic # Frontier: replaced SheetPlasma
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+          # Normal (10%)
+        - id: OxygenTankFilled
+          prob: 0.1
+        - id: SheetPlasma
+          prob: 0.1
+        - id: IngotGold
+          prob: 0.1
+        - id: IngotSilver
+          prob: 0.1
+        - id: SheetPlastic # Frontier: replaced SheetPlasma
         prob: 0.1
       - id: WelderIndustrialAdvanced
         prob: 0.1
@@ -95,26 +99,26 @@
         prob: 0.1
         #  - Heh
       # - id: SalvageHumanCorpse # Frontier - removed, confuses medical corpse bounties
-      #   prob: 0.1 # Frontier - removed, confuses medical corpse bounties
+        #   prob: 0.1 # Frontier - removed, confuses medical corpse bounties
 #      - id: LidSalami # Frontier
 #        prob: 0.1 # Frontier
-        # Interesting (1%)
-        #  - Ammo
-      - id: AmmoBox45_magnumFMJ
-        prob: 0.01
-      - id: ResearchDisk65000
-        prob: 0.01
-        # Just no (0.1%)
-        #  - Working guns
-      - id: WeaponRevolverDeckard
-        prob: 0.001
-      - id: WeaponRevolverInspector
-        prob: 0.001
-      - id: ClothingShoesBootsMagBlinding
-        prob: 0.001
-        #  - Skub
-      - id: Skub
-        prob: 0.01
+          # Interesting (1%)
+          #  - Ammo
+        - id: AmmoBox45_magnumFMJ
+          prob: 0.01
+        - id: ResearchDisk65000
+          prob: 0.01
+          # Just no (0.1%)
+          #  - Working guns
+        - id: WeaponRevolverDeckard
+          prob: 0.001
+        - id: WeaponRevolverInspector
+          prob: 0.001
+        - id: ClothingShoesBootsMagBlinding
+          prob: 0.001
+          #  - Skub
+        - id: Skub
+          prob: 0.01
       - id: ClothingShoesSkates
         prob: 0.02
       - id: ResearchDisk65000
@@ -370,17 +374,17 @@
         orGroup: DripLoot
       - id: ClothingUniformJumpsuitCossack
         orGroup: DripLoot
-        prob: 0.01
-      - id: ClothingHeadHatDogEars
-        orGroup: DripLoot
+          prob: 0.01
+        - id: ClothingHeadHatDogEars
+          orGroup: DripLoot
         prob: 0.01
         # TRAITOR EQUIPMENT (0.01%)
       - id: Telecrystal50 # Mono
-        prob: 0.0001
-      - id: WeaponRevolverPython
-        prob: 0.0001
-      - id: WeaponRevolverMateba
-        prob: 0.0001
+          prob: 0.0001
+        - id: WeaponRevolverPython
+          prob: 0.0001
+        - id: WeaponRevolverMateba
+          prob: 0.0001
 
 - type: entity
   parent: CrateGenericSteel
@@ -462,8 +466,8 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateSalvageHardsuit
-  name: salvage hardsuit crate
-  description: Contains a salvage hardsuit, breath mask, and oxygen tank.
+  name: mining hardsuit crate
+  description: Contains a mining hardsuit, breath mask, and one tank of both oxygen and nitrogen.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -472,6 +476,7 @@
         - id: ClothingOuterHardsuitSalvage
         - id: ClothingMaskBreath
         - id: OxygenTankFilled
+        - id: NitrogenTankFilled
 
 - type: entity
   parent: CrateGenericSteel

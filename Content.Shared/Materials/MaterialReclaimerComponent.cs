@@ -1,4 +1,6 @@
-using Content.Shared.Construction.Prototypes;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.FixedPoint;
 using Content.Shared.Whitelist;
 using JetBrains.Annotations;
 using Robust.Shared.Audio;
@@ -55,27 +57,8 @@ public sealed partial class MaterialReclaimerComponent : Component
     /// How quickly it takes to consume X amount of materials per second.
     /// For example, with a rate of 50, an entity with 100 total material takes 2 seconds to process.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float BaseMaterialProcessRate = 100f;
-
-    /// <summary>
-    /// How quickly it takes to consume X amount of materials per second.
-    /// For example, with a rate of 50, an entity with 100 total material takes 2 seconds to process.
-    /// </summary>
     [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
     public float MaterialProcessRate = 100f;
-
-    /// <summary>
-    /// Machine part whose rating modifies <see cref="MaterialProcessRate"/>
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<MachinePartPrototype> MachinePartProcessRate = "Manipulator";
-
-    /// <summary>
-    /// How much the machine part quality affects the <see cref="MaterialProcessRate"/>
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public float PartRatingProcessRateMultiplier = 1.5f;
 
     /// <summary>
     /// The minimum amount fo time it can take to process an entity.
@@ -160,11 +143,28 @@ public sealed partial class MaterialReclaimerComponent : Component
     public int ItemsProcessed;
 
     /// <summary>
-    /// Frontier: set to true for old material reclaimer solution drain logic, overrides OnlyReclaimDrainable
+    /// Damage that gets dealt when a creature is in the emagged recycler.
     /// </summary>
     [DataField]
-    public bool UseOldSolutionLogic = false;
-    // End Frontier
+    public DamageSpecifier? DamageOnEmag = new DamageSpecifier
+    {
+        DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+        {
+            ["Slash"] = 35.0,
+        },
+    };
+
+    /// <summary>
+    /// If it should gib creatures when they enter and the machine is emagged
+    /// </summary>
+    [DataField]
+    public bool GibOnEmag = true;
+
+    /// <summary>
+    /// Should it reclaim things on interaction
+    /// </summary>
+    [DataField]
+    public bool ReclaimOnInteract;
 }
 
 [NetSerializable, Serializable]

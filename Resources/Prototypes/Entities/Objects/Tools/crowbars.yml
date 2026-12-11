@@ -1,21 +1,10 @@
 - type: entity
-  name: crowbar
+  abstract: true
   parent: BaseItem
   id: BaseCrowbar
-  abstract: true
+  name: crowbar
+  description: A multipurpose tool used for many tasks, such as prying doors or bludgeoning interdimensional invaders.
   components:
-  # Goobstation edit start
-  - type: EmitSoundOnPickup
-    sound:
-      path: /Audio/_Goobstation/Items/handling/crowbar_pickup.ogg
-      params:
-        volume: -2
-  - type: EmitSoundOnDrop
-    sound:
-      path: /Audio/Items/crowbar_drop.ogg
-      params:
-        volume: -2
-  # Goobstation edit end
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/crowbar_drop.ogg
@@ -26,12 +15,12 @@
     wideAnimationRotation: -135
     damage:
       types:
-        Blunt: 16
+        Blunt: 8
     soundHit:
       collection: MetalThud
   - type: Tool
     qualities:
-    - Prying
+      - Prying
     useSound:
       path: /Audio/Items/crowbar.ogg
   - type: ToolTileCompatible
@@ -44,17 +33,15 @@
   - type: UseDelay # Goobstation - For insta prying
     delay: 1
   - type: Sprite
-    sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+    sprite: Objects/Tools/crowbar.rsi
   - type: Clothing
-    sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+    sprite: Objects/Tools/crowbar.rsi
     quickEquip: false
     slots:
     - Belt
   - type: Item
-    sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
-    size: Normal
-    shape:
-    - 0,0,0,1
+    sprite: Objects/Tools/crowbar.rsi
+    size: Small
   - type: Tweezers # Shitmed
     speed: 0.55
   - type: SurgeryTool # Shitmed
@@ -64,21 +51,18 @@
 - type: entity
   parent: BaseCrowbar
   id: Crowbar
-  description: A multipurpose tool to pry open doors and fight interdimensional invaders.
   components:
   - type: Sprite
     state: icon
   - type: Item
     storedSprite:
-      sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+      sprite: Objects/Tools/crowbar.rsi
       state: storage
 
 # Emergency (red) Crowbar
 - type: entity
-  name: emergency crowbar
   parent: BaseCrowbar
   id: CrowbarRed
-  description: An emergency crowbar designed to pry open doors and firelocks during power outages.
   components:
   - type: Tag
     tags:
@@ -92,7 +76,7 @@
   - type: Item
     storedSprite:
       state: red-storage
-      sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+      sprite: Objects/Tools/crowbar.rsi
     inhandVisuals:
       left:
       - state: inhand-left
@@ -113,7 +97,6 @@
 - type: entity
   parent: BaseCrowbar
   id: CrowbarGreen
-  description: A multipurpose tool to pry open doors and fight interdimensional invaders, printed from an autolathe.
   components:
   - type: Sprite
     layers:
@@ -123,7 +106,7 @@
   - type: Item
     storedSprite:
       state: green-storage
-      sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+      sprite: Objects/Tools/crowbar.rsi
     inhandVisuals:
       left:
       - state: inhand-left
@@ -144,7 +127,6 @@
 - type: entity
   parent: BaseCrowbar
   id: CrowbarOrange
-  description: A multipurpose tool to pry open doors and fight interdimensional invaders, found in toolboxes.
   components:
   - type: Sprite
     layers:
@@ -154,7 +136,7 @@
   - type: Item
     storedSprite:
       state: orange-storage
-      sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+      sprite: Objects/Tools/crowbar.rsi
     inhandVisuals:
       left:
       - state: inhand-left
@@ -175,7 +157,6 @@
 - type: entity
   parent: BaseCrowbar
   id: CrowbarYellow
-  description: A multipurpose tool to pry open doors and fight interdimensional invaders, dispensed from Engineering.
   components:
   - type: Sprite
     layers:
@@ -185,7 +166,7 @@
   - type: Item
     storedSprite:
       state: yellow-storage
-      sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix
+      sprite: Objects/Tools/crowbar.rsi
     inhandVisuals:
       left:
       - state: inhand-left

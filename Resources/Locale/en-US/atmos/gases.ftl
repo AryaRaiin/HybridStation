@@ -1,16 +1,22 @@
-gas-ammonia-abbreviation = NH₃
-# Funky Station
-gas-bz-abbreviation = PN₂O
+gas-oxygen = Oxygen
+gas-oxygen-abbreviation = O₂
+gas-nitrogen = Nitrogen
+gas-nitrogen-abbreviation = N₂
+gas-carbon-dioxide = Carbon Dioxide
 gas-carbon-dioxide-abbreviation = CO₂
+gas-plasma = Plasma
+gas-plasma-abbreviation = P
+gas-tritium = Tritium
+gas-tritium-abbreviation = T
+gas-water-vapor = Water Vapor
+gas-water-vapor-abbreviation = H₂O
+gas-ammonia = Ammonia
+gas-ammonia-abbreviation = NH₃
+gas-nitrous-oxide = Nitrous Oxide
+gas-nitrous-oxide-abbreviation = N₂O
+gas-frezon = Frezon
 gas-frezon-abbreviation = F
 # Funky Station
+gas-bz-abbreviation = PN₂O
 gas-healium-abbreviation = PN₂OF
-# Funky Station
 gas-nitrium-abbreviation = TPN₃O
-gas-nitrogen-abbreviation = N₂
-gas-nitrous-oxide-abbreviation = N₂O
-gas-oxygen-abbreviation = O₂
-gas-plasma-abbreviation = P
-gas-tritium-abbreviation = T
-gas-water-vapor-abbreviation = H₂O
-gas-unknown-abbreviation = X

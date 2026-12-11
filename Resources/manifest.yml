@@ -1,3 +1,5 @@
-defaultWindowTitle: Monolith
-windowIconSet: /Textures/_Mono/Logo/icon
-splashLogo: /Textures/_Mono/Logo/logo.png
+defaultWindowTitle: Space Station 14
+windowIconSet: /Textures/Logo/icon
+splashLogo: /Textures/Logo/logo.png
+
+# PJB PLEASE

@@ -1,21 +1,13 @@
-// SPDX-FileCopyrightText: 2023 Leon Friedrich
-// SPDX-FileCopyrightText: 2023 Moony
-// SPDX-FileCopyrightText: 2023 Vordenburg
-// SPDX-FileCopyrightText: 2024 Ed
-// SPDX-FileCopyrightText: 2024 Mervill
-// SPDX-FileCopyrightText: 2024 deltanedas
-// SPDX-FileCopyrightText: 2024 metalgearsloth
-// SPDX-FileCopyrightText: 2025 Ilya246
-// SPDX-FileCopyrightText: 2025 Redrover1760
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Server.Examine;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
 using Content.Shared.Climbing;
+using Content.Shared.Climbing.Components;
+using Content.Shared.CombatMode;
+using Content.Shared.Doors.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
 using Content.Shared.NPC;
@@ -98,26 +90,23 @@ public sealed partial class NPCSteeringSystem
     /// Attempts to head to the target destination, either via the next pathfinding node or the final target.
     /// </summary>
     private bool TrySeek(
-        EntityUid uid,
-        InputMoverComponent mover,
-        NPCSteeringComponent steering,
-        PhysicsComponent body,
-        TransformComponent xform,
-        Angle offsetRot,
-        float moveSpeed, // Monolith - early port of wizden#38846
-        float acceleration, // Monolith
-        float friction,
-        Span<float> interest,
-        float frameTime,
-        ref bool forceSteer,
-        ref float moveMultiplier) // Monolith
+      EntityUid uid,
+      InputMoverComponent mover,
+      NPCSteeringComponent steering,
+      PhysicsComponent body,
+      TransformComponent xform,
+      Angle offsetRot,
+      float moveSpeed,
+      float acceleration, // Monolith
+      float friction,     // Monolith
+      Span<float> interest,
+      float frameTime,
+      ref bool forceSteer,
+      ref float moveMultiplier) // Monolith
     {
         var ourCoordinates = xform.Coordinates;
         var destinationCoordinates = steering.Coordinates;
         var inLos = true;
-
-        // Monolith - check if we should ignore all pathing logic and go straight to the target coordinates
-        var directMove = steering.DirectMove;
 
         // Check if we're in LOS if that's required.
         // TODO: Need something uhh better not sure on the interaction between these.
@@ -148,19 +137,10 @@ public sealed partial class NPCSteeringSystem
             steering.ForceMove = false;
         }
 
-        // <Monolith> - early port of wizden#38846
-        var velLen = body.LinearVelocity.Length();
-
-        var careAboutSpeed = steering.InRangeMaxSpeed != null;
-        var finalInRange = ourCoordinates.TryDistance(EntityManager, destinationCoordinates, out var targetDistance) && inLos && targetDistance <= steering.Range;
-        var velocityHigh = careAboutSpeed && velLen > steering.InRangeMaxSpeed!.Value;
-        // if we're in range and we care about velocity, stop trying to move if we early return
-        if (finalInRange && careAboutSpeed)
-            moveMultiplier = 0f;
-
-        // We've arrived and velocity is acceptable, nothing else matters.
-        if (finalInRange && !velocityHigh)
-        // </Monolith>
+        // We've arrived, nothing else matters.
+        if (xform.Coordinates.TryDistance(EntityManager, destinationCoordinates, out var targetDistance) &&
+            inLos &&
+            targetDistance <= steering.Range)
         {
             steering.Status = SteeringStatus.InRange;
             ResetStuck(steering, ourCoordinates);
@@ -168,7 +148,7 @@ public sealed partial class NPCSteeringSystem
         }
 
         // Grab the target position, either the next path node or our end goal..
-        var targetCoordinates = steering.DirectMove ? steering.Coordinates : GetTargetCoordinates(steering);
+        var targetCoordinates = GetTargetCoordinates(steering);
 
         if (!targetCoordinates.IsValid(EntityManager))
         {
@@ -181,7 +161,7 @@ public sealed partial class NPCSteeringSystem
         // If the next node is invalid then get new ones
         if (!targetCoordinates.IsValid(EntityManager))
         {
-            if (!directMove && steering.CurrentPath.TryPeek(out var poly) &&
+            if (steering.CurrentPath.TryPeek(out var poly) &&
                 (poly.Data.Flags & PathfindingBreadcrumbFlag.Invalid) != 0x0)
             {
                 steering.CurrentPath.Dequeue();
@@ -230,23 +210,13 @@ public sealed partial class NPCSteeringSystem
         if (arrived)
         {
             // Node needs some kind of special handling like access or smashing.
-            if (!directMove && steering.CurrentPath.TryPeek(out var node) && !IsFreeSpace(uid, steering, node))
+            if (steering.CurrentPath.TryPeek(out var node) && !IsFreeSpace(uid, steering, node))
             {
                 // Ignore stuck while handling obstacles.
                 ResetStuck(steering, ourCoordinates);
-                SteeringObstacleStatus status;
 
                 // Breaking behaviours and the likes.
-                lock (_obstacles)
-                {
-                    // We're still coming to a stop so wait for the do_after.
-                    if (body.LinearVelocity.LengthSquared() > 0.01f)
-                    {
-                        return true;
-                    }
-
-                    status = TryHandleFlags(uid, steering, node);
-                }
+                var status = TryHandleFlags(uid, steering, node);
 
                 // TODO: Need to handle re-pathing in case the target moves around.
                 switch (status)
@@ -269,7 +239,7 @@ public sealed partial class NPCSteeringSystem
 
             // Distance should already be handled above.
             // It was just a node, not the target, so grab the next destination (either the target or next node).
-            if (!directMove && steering.CurrentPath.Count > 0)
+            if (steering.CurrentPath.Count > 0)
             {
                 forceSteer = true;
                 steering.CurrentPath.Dequeue();
@@ -337,25 +307,48 @@ public sealed partial class NPCSteeringSystem
         }
 
         // If not in LOS and no path then get a new one fam.
-        if (!directMove &&
-            ((!inLos && steering.ArriveOnLineOfSight && steering.CurrentPath.Count == 0) ||
-             (!steering.ArriveOnLineOfSight && steering.CurrentPath.Count == 0)))
+        if ((!inLos && steering.ArriveOnLineOfSight && steering.CurrentPath.Count == 0) ||
+            (!steering.ArriveOnLineOfSight && steering.CurrentPath.Count == 0))
         {
             needsPath = true;
         }
 
         // TODO: Probably need partial planning support i.e. patch from the last node to where the target moved to.
-        if (!directMove)
-            CheckPath(uid, steering, xform, needsPath, targetDistance);
-
-        // <Monolith> - early port of wizden#38846
-        // whether we should want to brake right now
-        var haveToBrake = finalInRange && velocityHigh;
+        CheckPath(uid, steering, xform, needsPath, targetDistance);
 
         // If we don't have a path yet then do nothing; this is to avoid stutter-stepping if it turns out there's no path
-        // available but we assume there was. Brake if we have to, though.
-        if (!directMove && steering is { Pathfind: true, CurrentPath.Count: 0 } && !haveToBrake)
+        // available but we assume there was.
+        if (steering is { Pathfind: true, CurrentPath.Count: 0 })
             return true;
+
+        if (moveSpeed == 0f || direction == Vector2.Zero)
+        {
+            steering.Status = SteeringStatus.NoPath;
+            return false;
+        }
+
+        // Monolith - velocity/acceleration/friction logic for advanced movement
+        var velLen = body.LinearVelocity.Length();
+
+        var careAboutSpeed = steering.InRangeMaxSpeed != null;
+        var finalInRange = ourCoordinates.TryDistance(EntityManager, destinationCoordinates, out var finalTargetDistance) && inLos && finalTargetDistance <= steering.Range;
+        var velocityHigh = careAboutSpeed && velLen > steering.InRangeMaxSpeed!.Value;
+ 
+        if (finalInRange && careAboutSpeed)
+          moveMultiplier = 0f;
+
+        if (finalInRange && careAboutSpeed)
+          moveMultiplier = 0f;
+
+        if (finalInRange && !velocityHigh)
+        {
+          steering.Status = SteeringStatus.InRange;
+          ResetStuck(steering, ourCoordinates);
+          return true;
+        }
+
+        // whether we should want to brake right now
+        var haveToBrake = finalInRange && velocityHigh;
 
         if (moveSpeed == 0f || direction == Vector2.Zero)
         {
@@ -377,17 +370,15 @@ public sealed partial class NPCSteeringSystem
         {
             // how much distance we'll pass before hitting our desired max speed
             var brakePath = (velLen - steering.InRangeMaxSpeed ?? 0f) / friction;
-            var hardBrake = brakePath > MathF.Min(0.5f, steering.Range); // hard brake if it takes more than half a tile
+            var hardBrake = brakePath > MathF.Min(0.5f, steering.Range);
 
             moveType = hardBrake ? MovementType.Braking : MovementType.Coasting;
         }
         else
         {
-            // scary magic number but shouldn't be a datafield since what this actually does is implementation-dependent
             const float circlingTolerance = 0.5f;
 
             var dirLen = direction.Length();
-            // tangentially brake if we'll be spiraling outwards at our current tangential velocity
             var tangentialBrake = !arrived && realAccel * circlingTolerance < tgVel.LengthSquared() / dirLen;
 
             moveType = tangentialBrake ? MovementType.BrakingTangential : MovementType.MovingToTarget;
@@ -402,14 +393,9 @@ public sealed partial class NPCSteeringSystem
             case MovementType.Braking:
                 if (velLen > 0f)
                 {
-                    // copy our velocity and apply friction to the copy
                     var cvel = body.LinearVelocity;
                     _mover.Friction(0f, frameTime, friction, ref cvel);
-                    // clamp our braking to what our post-friction velocity would be
-                    // otherwise we can overbrake in this frame and reverse movement direction
-                    // TODO: a way to tell calling code that we don't want to reverse movement direction to not have to do this
                     moveMultiplier = MapValue(cvel.Length(), 0f, frameAccel);
-                                        // brake                                 // normalise
                     ApplySeek(interest, -offsetRot.RotateVec(body.LinearVelocity / velLen), 1f);
                 }
                 break;
@@ -417,7 +403,6 @@ public sealed partial class NPCSteeringSystem
                 if (velLen > 0f)
                 {
                     moveMultiplier = MapValue(tgVel.Length(), 0f, frameAccel);
-                                        // brake
                     ApplySeek(interest, -offsetRot.RotateVec(tgVel.Normalized()), tgVel.Length() / velLen);
                 }
                 break;
@@ -425,7 +410,7 @@ public sealed partial class NPCSteeringSystem
                 moveMultiplier = 0f;
                 break;
         }
-        // </Monolith>
+        // End Monolith
 
         return true;
     }
@@ -438,142 +423,7 @@ public sealed partial class NPCSteeringSystem
         BrakingTangential,
         Coasting
     }
-
-    private void ResetStuck(NPCSteeringComponent component, EntityCoordinates ourCoordinates)
-    {
-        component.LastStuckCoordinates = ourCoordinates;
-        component.LastStuckTime = _timing.CurTime;
-    }
-
-    private void CheckPath(EntityUid uid, NPCSteeringComponent steering, TransformComponent xform, bool needsPath, float targetDistance)
-    {
-        if (!_pathfinding)
-        {
-            steering.CurrentPath.Clear();
-            steering.PathfindToken?.Cancel();
-            steering.PathfindToken = null;
-            return;
-        }
-
-        if (!needsPath && steering.CurrentPath.Count > 0)
-        {
-            needsPath = steering.CurrentPath.Count > 0 && (steering.CurrentPath.Peek().Data.Flags & PathfindingBreadcrumbFlag.Invalid) != 0x0;
-
-            // If the target has sufficiently moved.
-            var lastNode = GetCoordinates(steering.CurrentPath.Last());
-
-            if (lastNode.TryDistance(EntityManager, steering.Coordinates, out var lastDistance) &&
-                lastDistance > steering.RepathRange)
-            {
-                needsPath = true;
-            }
-        }
-
-        // Request the new path.
-        if (needsPath)
-        {
-            RequestPath(uid, steering, xform, targetDistance);
-        }
-    }
-
-    /// <summary>
-    /// We may be pathfinding and moving at the same time in which case early nodes may be out of date.
-    /// </summary>
-    public void PrunePath(EntityUid uid, MapCoordinates mapCoordinates, Vector2 direction, List<PathPoly> nodes)
-    {
-        if (nodes.Count <= 1)
-            return;
-
-        // Work out if we're inside any nodes, then use the next one as the starting point.
-        var index = 0;
-        var found = false;
-
-        for (var i = 0; i < nodes.Count; i++)
-        {
-            var node = nodes[i];
-            var matrix = _transform.GetWorldMatrix(node.GraphUid);
-
-            // Always want to prune the poly itself so we point to the next poly and don't backtrack.
-            if (matrix.TransformBox(node.Box).Contains(mapCoordinates.Position))
-            {
-                index = i + 1;
-                found = true;
-                break;
-            }
-        }
-
-        if (found)
-        {
-            nodes.RemoveRange(0, index);
-            _pathfindingSystem.Simplify(nodes);
-            return;
-        }
-
-        // Otherwise, take the node after the nearest node.
-
-        // TODO: Really need layer support
-        CollisionGroup mask = 0;
-
-        if (TryComp<PhysicsComponent>(uid, out var physics))
-        {
-            mask = (CollisionGroup)physics.CollisionMask;
-        }
-
-        for (var i = 0; i < nodes.Count; i++)
-        {
-            var node = nodes[i];
-
-            if (!node.Data.IsFreeSpace)
-                break;
-
-            var nodeMap = _transform.ToMapCoordinates(node.Coordinates);
-
-            // If any nodes are 'behind us' relative to the target we'll prune them.
-            // This isn't perfect but should fix most cases of stutter stepping.
-            if (nodeMap.MapId == mapCoordinates.MapId &&
-                Vector2.Dot(direction, nodeMap.Position - mapCoordinates.Position) < 0f)
-            {
-                nodes.RemoveAt(i);
-                continue;
-            }
-
-            break;
-        }
-
-        _pathfindingSystem.Simplify(nodes);
-    }
-
-    /// <summary>
-    /// Get the coordinates we should be heading towards.
-    /// </summary>
-    private EntityCoordinates GetTargetCoordinates(NPCSteeringComponent steering)
-    {
-        // Depending on what's going on we may return the target or a pathfind node.
-
-        // Even if we're at the last node may not be able to head to target in case we get stuck on a corner or the likes.
-        if (_pathfinding && steering.CurrentPath.Count >= 1 && steering.CurrentPath.TryPeek(out var nextTarget))
-        {
-            return GetCoordinates(nextTarget);
-        }
-
-        return steering.Coordinates;
-    }
-
-    /// <summary>
-    /// Gets the fraction this value is between min and max
-    /// </summary>
-    /// <returns></returns>
-    private float MapValue(float value, float minValue, float maxValue)
-    {
-        if (maxValue > minValue)
-        {
-            var mapped = (value - minValue) / (maxValue - minValue);
-            return Math.Clamp(mapped, 0f, 1f);
-        }
-
-        return value >= minValue ? 1f : 0f;
-    }
-
+    
     #endregion
 
     #region Static Avoidance
@@ -583,6 +433,7 @@ public sealed partial class NPCSteeringSystem
     /// </summary>
     private void CollisionAvoidance(
         EntityUid uid,
+        NPCSteeringComponent steering,
         Angle offsetRot,
         Vector2 worldPos,
         float agentRadius,
@@ -595,20 +446,10 @@ public sealed partial class NPCSteeringSystem
         var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
         var ents = _entSetPool.Get();
         _lookup.GetEntitiesInRange(uid, detectionRadius, ents, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Approximate);
-
+        FilterObstacleEntities((uid, steering), mask, layer, ents, false);
+        
         foreach (var ent in ents)
         {
-            // TODO: If we can access the door or smth.
-            if (!_physicsQuery.TryGetComponent(ent, out var otherBody) ||
-                !otherBody.Hard ||
-                !otherBody.CanCollide ||
-                otherBody.BodyType == BodyType.KinematicController ||
-                (mask & otherBody.CollisionLayer) == 0x0 &&
-                (layer & otherBody.CollisionMask) == 0x0)
-            {
-                continue;
-            }
-
             var xformB = _xformQuery.GetComponent(ent);
 
             if (!_physics.TryGetNearest(uid, ent,
@@ -624,7 +465,6 @@ public sealed partial class NPCSteeringSystem
             var weight = 1f;
             var obstacleDirection = pointB - pointA;
 
-            // Inside each other so just use worldPos
             if (distance == 0f)
             {
                 obstacleDirection = _transform.GetWorldPosition(xformB) - worldPos;
@@ -650,8 +490,96 @@ public sealed partial class NPCSteeringSystem
         _entSetPool.Return(ents);
     }
 
-    #endregion
+    /// <summary>
+    /// Filter down a list of entities into what can be considered obstacles.
+    /// If allObstacles is false, don't filter out obstacles that can be avoided by prying/vaulting/punching.
+    /// </summary>
+    private void FilterObstacleEntities(
+        Entity<NPCSteeringComponent> ent,
+        int mask,
+        int layer,
+        HashSet<EntityUid> nearbyEntities,
+        bool allObstacles = true)
+    {
+        if (!ent.Comp.CurrentPath.TryPeek(out var poly))
+            return;
 
+        var climbing = CompOrNull<ClimbingComponent>(ent.Owner);
+        var combatMode = CompOrNull<CombatModeComponent>(ent.Owner);
+
+        var checkDoors = (poly.Data.Flags & PathfindingBreadcrumbFlag.Door) != 0x0;
+        var checkClimbs = (poly.Data.Flags & PathfindingBreadcrumbFlag.Climb) != 0x0 &&
+                          (ent.Comp.Flags & PathFlags.Climbing) != 0x0 &&
+                          climbing != null;
+        var checkSmash = (ent.Comp.Flags & PathFlags.Smashing) != 0x0 &&
+                         combatMode != null &&
+                         _melee.TryGetWeapon(ent, out _, out var weapon) &&
+                         weapon.NextAttack <= _timing.CurTime;
+
+        nearbyEntities.RemoveWhere(nearbyEnt =>
+        {
+            if (!_physicsQuery.TryGetComponent(nearbyEnt, out var otherBody) ||
+                !otherBody.Hard ||
+                !otherBody.CanCollide ||
+                otherBody.BodyType == BodyType.KinematicController ||
+                (mask & otherBody.CollisionLayer) == 0x0 &&
+                (layer & otherBody.CollisionMask) == 0x0)
+            {
+                return true;
+            }
+
+            if (allObstacles)
+                return false;
+
+            if (checkDoors &&
+                CanHandleDoor(ent, poly.Data.Flags, nearbyEnt))
+                return true;
+
+            if (checkClimbs &&
+                CanHandleClimb((ent, climbing!), nearbyEnt, out _))
+                return true;
+
+            return checkSmash && _destructibleQuery.HasComponent(nearbyEnt);
+        });
+    }
+
+    private bool CanHandleDoor(Entity<NPCSteeringComponent> ent,
+        PathfindingBreadcrumbFlag flags,
+        EntityUid doorUid,
+        bool allowPrying = true)
+    {
+        if (!_doorQuery.TryComp(doorUid, out var door))
+            return false;
+
+        if (door.State == DoorState.Opening)
+            return true;
+
+        var isAccessRequired = (flags & PathfindingBreadcrumbFlag.Access) != 0x0 &&
+                               !_access.IsAllowed(ent, doorUid);
+        var canInteract = (ent.Comp.Flags & PathFlags.Interact) != 0x0;
+
+        if (!isAccessRequired
+            && (door.BumpOpen || canInteract))
+            return true;
+
+        return allowPrying && (ent.Comp.Flags & PathFlags.Prying) != 0x0;
+    }
+
+    private bool CanHandleClimb(
+        Entity<ClimbingComponent> ent,
+        EntityUid climbableUid,
+        [NotNullWhen(true)] out ClimbableComponent? climbable)
+    {
+        if (!_climbableQuery.TryComp(climbableUid, out climbable))
+            return false;
+
+        if (ent.Comp.IsClimbing || ent.Comp.NextTransition != null)
+            return true;
+
+        return _climb.CanVault(climbable, ent, climbableUid, out _);
+    }
+
+    #endregion
     #region Dynamic Avoidance
 
     /// <summary>
@@ -677,7 +605,6 @@ public sealed partial class NPCSteeringSystem
 
         foreach (var ent in ents)
         {
-            // TODO: If we can access the door or smth.
             if (!_physicsQuery.TryGetComponent(ent, out var otherBody) ||
                 !otherBody.Hard ||
                 !otherBody.CanCollide ||
@@ -685,7 +612,6 @@ public sealed partial class NPCSteeringSystem
                 (layer & otherBody.CollisionMask) == 0x0 ||
                 !_factionQuery.TryGetComponent(ent, out var otherFaction) ||
                 !_npcFaction.IsEntityFriendly((uid, ourFaction), (ent, otherFaction)) ||
-                // Use <= 0 so we ignore stationary friends in case.
                 Vector2.Dot(otherBody.LinearVelocity, ourVelocity) <= 0f)
             {
                 continue;
@@ -704,12 +630,10 @@ public sealed partial class NPCSteeringSystem
             var weight = 1f;
             var obstacleDirection = pointB - pointA;
 
-            // Inside each other so just use worldPos
             if (distance == 0f)
             {
                 obstacleDirection = _transform.GetWorldPosition(xformB) - worldPos;
 
-                // Welp
                 if (obstacleDirection == Vector2.Zero)
                 {
                     obstacleDirection = _random.NextAngle().ToVec();
@@ -736,24 +660,8 @@ public sealed partial class NPCSteeringSystem
 
     #endregion
 
-    // TODO: Alignment
-
-    // TODO: Cohesion
     private void Blend(NPCSteeringComponent steering, float frameTime, Span<float> interest, Span<float> danger)
     {
-        /*
-         * Future sloth notes:
-         * Pathfinder cleanup:
-            - Cleanup whatever the fuck is happening in pathfinder
-            - Use Flee for melee behavior / actions and get the seek direction from that rather than bulldozing
-            - Must always have a path
-            - Path should return the full version + the snipped version
-            - Pathfinder needs to do diagonals
-            - Next node is either <current node + 1> or <nearest node + 1> (on the full path)
-            - If greater than <1.5m distance> repath
-         */
-
-        // IDK why I didn't do this sooner but blending is a lot better than lastdir for fixing stuttering.
         const float BlendWeight = 10f;
         var blendValue = Math.Min(1f, frameTime * BlendWeight);
 

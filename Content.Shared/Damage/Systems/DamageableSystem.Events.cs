@@ -1,4 +1,5 @@
 using Content.Shared.CCVar;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -6,7 +7,8 @@ using Content.Shared.Inventory;
 using Content.Shared.Radiation.Events;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.GameStates;
-using Content.Shared._Shitmed.Targeting; // shitmed
+using Robust.Shared.Prototypes;
+using Content.Shared._Shitmed.Targeting; // Shitmed
 
 namespace Content.Shared.Damage.Systems;
 
@@ -14,14 +16,15 @@ public sealed partial class DamageableSystem
 {
     public override void Initialize()
     {
+        RebuildContainerCache();
+
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<DamageableComponent, ComponentInit>(DamageableInit);
-        SubscribeLocalEvent<DamageableComponent, ComponentHandleState>(DamageableHandleState);
-        SubscribeLocalEvent<DamageableComponent, ComponentGetState>(DamageableGetState);
         SubscribeLocalEvent<DamageableComponent, OnIrradiatedEvent>(OnIrradiated);
         SubscribeLocalEvent<DamageableComponent, RejuvenateEvent>(OnRejuvenate);
-
-        _appearanceQuery = GetEntityQuery<AppearanceComponent>();
-        _damageableQuery = GetEntityQuery<DamageableComponent>();
+        SubscribeLocalEvent<DamageableComponent, ComponentHandleState>(DamageableHandleState);
+        SubscribeLocalEvent<DamageableComponent, ComponentGetState>(DamageableGetState);
+        SubscribeLocalEvent<InjurableComponent, DamageDealtEvent>(OnDamageDealt);
 
         // Damage modifier CVars are updated and stored here to be queried in other systems.
         // Note that certain modifiers requires reloading the guidebook.
@@ -120,42 +123,45 @@ public sealed partial class DamageableSystem
         );
     }
 
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
+    {
+        if (!ev.WasModified<DamageContainerPrototype>() && !ev.WasModified<DamageGroupPrototype>())
+            return;
+
+        RebuildContainerCache();
+    }
+
+    private void RebuildContainerCache()
+    {
+        _supportedTypesByContainer.Clear();
+
+        foreach (var proto in ProtoMan.EnumeratePrototypes<DamageContainerPrototype>())
+        {
+            var set = new HashSet<ProtoId<DamageTypePrototype>>();
+            _supportedTypesByContainer[proto.ID] = set;
+
+            foreach (var type in proto.SupportedTypes)
+            {
+                set.Add(type);
+            }
+
+            foreach (var groupId in proto.SupportedGroups)
+            {
+                var group = ProtoMan.Index(groupId);
+                foreach (var type in group.DamageTypes)
+                {
+                    set.Add(type);
+                }
+            }
+        }
+    }
+
     /// <summary>
     ///     Initialize a damageable component
     /// </summary>
     private void DamageableInit(Entity<DamageableComponent> ent, ref ComponentInit _)
     {
-        if (
-            ent.Comp.DamageContainerID is null ||
-            !_prototypeManager.Resolve(ent.Comp.DamageContainerID, out var damageContainerPrototype)
-        )
-        {
-            // No DamageContainerPrototype was given. So we will allow the container to support all damage types
-            foreach (var type in _prototypeManager.EnumeratePrototypes<DamageTypePrototype>())
-            {
-                ent.Comp.Damage.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
-            }
-        }
-        else
-        {
-            // Initialize damage dictionary, using the types and groups from the damage
-            // container prototype
-            foreach (var type in damageContainerPrototype.SupportedTypes)
-            {
-                ent.Comp.Damage.DamageDict.TryAdd(type, FixedPoint2.Zero);
-            }
-
-            foreach (var groupId in damageContainerPrototype.SupportedGroups)
-            {
-                var group = _prototypeManager.Index(groupId);
-                foreach (var type in group.DamageTypes)
-                {
-                    ent.Comp.Damage.DamageDict.TryAdd(type, FixedPoint2.Zero);
-                }
-            }
-        }
-
-        ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
     }
 
@@ -181,17 +187,25 @@ public sealed partial class DamageableSystem
         _mobThreshold.SetAllowRevives(ent, false);
     }
 
+    private void DamageableGetState(Entity<DamageableComponent> ent, ref ComponentGetState args)
+    {
+        args.State = new DamageableComponentState(
+            _netMan.IsServer ? ent.Comp.Damage : ent.Comp.Damage.Clone(),
+            ent.Comp.DamageModifierSetId,
+            ent.Comp.Displacement
+        );
+    }
+
     private void DamageableHandleState(Entity<DamageableComponent> ent, ref ComponentHandleState args)
     {
         if (args.Current is not DamageableComponentState state)
             return;
 
-        ent.Comp.DamageContainerID = state.DamageContainerId;
         ent.Comp.DamageModifierSetId = state.ModifierSetId;
-        ent.Comp.HealthBarThreshold = state.HealthBarThreshold;
+        ent.Comp.Displacement = state.Displacement;
 
         // Has the damage actually changed?
-        DamageSpecifier newDamage = new() { DamageDict = new Dictionary<string, FixedPoint2>(state.DamageDict) };
+        var newDamage = state.Damage.Clone();
         var delta = newDamage - ent.Comp.Damage;
         delta.TrimZeros();
 
@@ -202,15 +216,42 @@ public sealed partial class DamageableSystem
 
         OnEntityDamageChanged(ent, delta);
     }
+
+    private void OnDamageDealt(Entity<InjurableComponent> ent, ref DamageDealtEvent args)
+    {
+        if (!_damageableQuery.TryGetComponent(ent, out var damageable))
+            return;
+
+        var damageDone = new DamageSpecifier();
+
+        damageDone.DamageDict.EnsureCapacity(args.Damage.DamageDict.Count);
+
+        var dict = damageable.Damage.DamageDict;
+        foreach (var (type, value) in args.Damage.DamageDict)
+        {
+            if (!SupportsType(ent.Comp.DamageContainer, type))
+                continue;
+
+            var oldValue = dict.GetValueOrDefault(type);
+            var newValue = FixedPoint2.Max(FixedPoint2.Zero, oldValue + value);
+            if (newValue == oldValue)
+                continue;
+
+            dict[type] = newValue;
+            damageDone.DamageDict[type] = newValue - oldValue;
+        }
+
+        if (!damageDone.Empty)
+            OnEntityDamageChanged((ent, damageable), damageDone, args.InterruptsDoAfters, args.Origin);
+    }
 }
 
-/// Shitmed START
 /// <summary>
-/// Raised before damage is done, so stuff can cancel it if necessary.
+///     Raised before damage is done, so stuff can cancel it if necessary.
 /// </summary>
 [ByRefEvent]
 public record struct BeforeDamageChangedEvent(DamageSpecifier Damage, EntityUid? Origin = null, bool Cancelled = false,
-        TargetBodyPart? TargetPart = null); // SHITMED
+    TargetBodyPart? TargetPart = null); // Shitmed
 
 /// <summary>
 /// Raised on parts before damage is done so we can cancel the damage if they evade.
@@ -222,80 +263,108 @@ public record struct TryChangePartDamageEvent(DamageSpecifier Damage, EntityUid?
         bool CanSever = true,
         bool CanEvade = false,
         float PartMultiplier = 1.00f,
-        bool Evaded = false);
-// SHITMED END
+        bool Evaded = false); // Shitmed
 
 /// <summary>
-/// Raised on an entity when damage is about to be dealt,
-/// in case anything else needs to modify it other than the base
-/// damageable component.
-/// For example, armor.
+///     Raised on an entity when damage is about to be dealt,
+///     in case anything else needs to modify it other than the base
+///     damageable component.
+///
+///     For example, armor.
 /// </summary>
 public sealed class DamageModifyEvent(DamageSpecifier damage, EntityUid? origin = null,
-    float armorPenetration = 0, // GOOBSTATION
-    TargetBodyPart? targetPart = null)
+    float armorPenetration = 0, // Shitmed
+    TargetBodyPart? targetPart = null) // Shitmed
     : EntityEventArgs, IInventoryRelayEvent
 {
-    // Whenever locational damage is a thing, this should just check only that bit of armour.
+    /// <inheritdoc/>
+    /// <remarks>
+    ///     Whenever locational damage is a thing, this should just check only that bit of armor.
+    /// </remarks>
     public SlotFlags TargetSlots => ~SlotFlags.POCKET;
 
+    /// <summary>
+    ///     Contains the original damage, prior to any modifers.
+    /// </summary>
     public readonly DamageSpecifier OriginalDamage = damage;
+
+    /// <summary>
+    ///     Contains the damage after modifiers have been applied.
+    ///     This is the damage that will be inflicted.
+    /// </summary>
     public DamageSpecifier Damage = damage;
-    public float ArmorPenetration; // GOOBSTATION
-    public readonly TargetBodyPart? TargetPart;
+
+    /// <summary>
+    ///     Contains the entity which caused the damage, if any was responsible.
+    /// </summary>
+    public readonly EntityUid? Origin = origin;
+
+    public readonly float ArmorPenetration = armorPenetration; // Shitmed
+    public readonly TargetBodyPart? TargetPart = targetPart; // Shitmed
 }
 
+/// <summary>
+/// Event raised when an entity with <see cref="DamageableComponent" /> has taken some amount of damage.
+/// </summary>
+/// <param name="Damage">The amount of damage the entity is being subject to.</param>
+/// <param name="Origin">The originator of the damage</param>
+/// <param name="InterruptsDoAfters">If the damage being dealt will interrupt do-afters</param>
+[ByRefEvent]
+public readonly record struct DamageDealtEvent(DamageSpecifier Damage, EntityUid? Origin, bool InterruptsDoAfters);
+
+[Obsolete("Will be replaced with damage-model specific events; general 'took damage' can be served by DamageDealtEvent")]
 public sealed class DamageChangedEvent : EntityEventArgs
 {
     /// <summary>
-    /// This is the component whose damage was changed.
+    ///     This is the component whose damage was changed.
     /// </summary>
     /// <remarks>
-    /// Given that nearly every component that cares about a change in the damage, needs to know the
-    /// current damage values, directly passing this information prevents a lot of duplicate
-    /// wner.TryGetComponent() calls.
+    ///     Given that nearly every component that cares about a change in the damage, needs to know the
+    ///     current damage values, directly passing this information prevents a lot of duplicate
+    ///     Owner.TryGetComponent() calls.
     /// </remarks>
     public readonly DamageableComponent Damageable;
 
     /// <summary>
-    /// The amount by which the damage has changed. If the damage was set directly to some number, this will be null.
+    ///     The amount by which the damage has changed. If the damage was set directly to some number, this will be
+    ///     null.
     /// </summary>
     public readonly DamageSpecifier? DamageDelta;
 
     /// <summary>
-    /// Was any of the damage change dealing damage, or was it all healing?
+    ///     Was any of the damage change dealing damage, or was it all healing?
     /// </summary>
     public readonly bool DamageIncreased;
 
     /// <summary>
-    /// Does this event interrupt DoAfters?
-    /// Note: As provided in the constructor, this *does not* account for DamageIncreased.
-    /// As written into the event, this *does* account for DamageIncreased.
+    ///     Does this event interrupt DoAfters?
+    ///     Note: As provided in the constructor, this *does not* account for DamageIncreased.
+    ///     As written into the event, this *does* account for DamageIncreased.
     /// </summary>
     public readonly bool InterruptsDoAfters;
 
     /// <summary>
-    /// Contains the entity which caused the change in damage, if any was responsible.
+    ///     Contains the entity which caused the change in damage, if any was responsible.
     /// </summary>
     public readonly EntityUid? Origin;
 
     /// <summary>
     /// Can this damage event sever parts?
     /// </summary>
-    public readonly bool CanSever;
+    public readonly bool CanSever; // Shitmed
 
     public DamageChangedEvent(
         DamageableComponent damageable,
         DamageSpecifier? damageDelta,
         bool interruptsDoAfters,
         EntityUid? origin,
-        bool canSever = true
+        bool canSever = true // Shitmed
     )
     {
         Damageable = damageable;
         DamageDelta = damageDelta;
         Origin = origin;
-        CanSever = canSever;
+        CanSever = canSever; // Shitmed
 
         if (DamageDelta is null)
             return;
@@ -313,4 +382,4 @@ public sealed class DamageChangedEvent : EntityEventArgs
         InterruptsDoAfters = interruptsDoAfters && DamageIncreased;
     }
 }
-// Shitmed END
+using Robust.Shared.Prototypes;

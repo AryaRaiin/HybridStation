@@ -1,6 +1,13 @@
-humanoid-profile-editor-randomize-everything-button = Randomize everything
+humanoid-profile-editor-randomize = Randomize
+humanoid-profile-editor-randomize-unlocked-button = Randomize unlocked
+humanoid-profile-editor-randomize-name-button = Name
+humanoid-profile-editor-randomize-species-button = Species
+humanoid-profile-editor-randomize-age-button = Age
+humanoid-profile-editor-randomize-sex-button = Sex
+humanoid-profile-editor-randomize-skin-button = Skin color
+humanoid-profile-editor-randomize-eye-button = Eye color
+humanoid-profile-editor-randomize-markings-button = Markings
 humanoid-profile-editor-name-label = Name:
-humanoid-profile-editor-name-random-button = Randomize
 humanoid-profile-editor-appearance-tab = Appearance
 humanoid-profile-editor-clothing = Show clothing
 humanoid-profile-editor-clothing-show = Show
@@ -8,9 +15,11 @@ humanoid-profile-editor-sex-label = Sex:
 humanoid-profile-editor-sex-male-text = Male
 humanoid-profile-editor-sex-female-text = Female
 humanoid-profile-editor-sex-unsexed-text = None
+humanoid-profile-editor-voice-label = Voice:
 humanoid-profile-editor-age-label = Age:
 humanoid-profile-editor-skin-color-label = Skin color:
 humanoid-profile-editor-species-label = Species:
+humanoid-profile-editor-randomizer-lock-tooltip = Prevents the value from being randomized
 humanoid-profile-editor-pronouns-label = Pronouns:
 humanoid-profile-editor-pronouns-male-text = He / Him
 humanoid-profile-editor-pronouns-female-text = She / Her
@@ -30,9 +39,7 @@ humanoid-profile-editor-width-label = Width:
 humanoid-profile-editor-eyes-label = Eye color:
 humanoid-profile-editor-jobs-tab = Jobs
 humanoid-profile-editor-preference-unavailable-stay-in-lobby-button = Stay in lobby if preference unavailable.
-# Frontier: we have multiple overflow job types, so we change this message.
-# humanoid-profile-editor-preference-unavailable-spawn-as-overflow-button = Be {INDEFINITE($overflowJob)} {$overflowJob} if preference unavailable.
-humanoid-profile-editor-preference-unavailable-spawn-as-overflow-button = Start in an available job if preference unavailable.
+humanoid-profile-editor-preference-unavailable-spawn-as-overflow-button = Be {INDEFINITE($overflowJob)} {$overflowJob} if preference unavailable.
 humanoid-profile-editor-preference-jumpsuit = Jumpsuit
 humanoid-profile-editor-preference-jumpskirt = Jumpskirt
 humanoid-profile-editor-preference-backpack = Backpack
@@ -46,7 +53,7 @@ humanoid-profile-editor-preference-spawn-priority-arrivals = Arrivals
 humanoid-profile-editor-preference-spawn-priority-cryosleep = Cryosleep
 
 humanoid-profile-editor-jobs-amount-in-department-tooltip = Jobs in the {$departmentName} department
-humanoid-profile-editor-department-jobs-label = {$departmentName}
+humanoid-profile-editor-department-jobs-label = {$departmentName} jobs
 humanoid-profile-editor-antags-tab = Antags
 humanoid-profile-editor-antag-preference-yes-button = Yes
 humanoid-profile-editor-antag-preference-no-button = No
@@ -58,10 +65,6 @@ humanoid-profile-editor-job-priority-never-button = Never
 humanoid-profile-editor-naming-rules-warning = Warning: Offensive or LRP IC names and descriptions will lead to admin intervention on this server. Read our \[Rules\] for more.
 humanoid-profile-editor-markings-tab = Markings
 humanoid-profile-editor-flavortext-tab = Description
-
-# Company
-humanoid-profile-editor-company-tab = Company
-humanoid-profile-editor-company-label = Company:
 
 # Traits
 humanoid-profile-editor-traits-tab = Traits
@@ -75,7 +78,13 @@ humanoid-profile-editor-clear-all-traits-button = Clear All Traits
 humanoid-profile-editor-clear-all-traits-confirm = Confirm Clear
 
 trait-category-disabilities = Disabilities
-trait-category-speech = Accents
+trait-category-speech = Speech traits
 trait-category-quirks = Quirks
 # Mono
 trait-category-physical = Physical
+
+# Voices
+humanoid-profile-editor-voice-masculine = Masculine
+humanoid-profile-editor-voice-feminine = Feminine
+humanoid-profile-editor-voice-neutral = Neutral
+humanoid-profile-editor-voice-none = Unnamed Voice

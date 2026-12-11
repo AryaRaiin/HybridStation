@@ -6,25 +6,17 @@
   components:
   - type: MagnetPickup
     range: 2
-  # Frontier: layered sprite
   - type: Sprite
-    sprite: _NF/Objects/Specific/Mining/ore_bag_holding.rsi
-    layers:
-    - state: icon
-    - state: icon-on
-      visible: false
-      map: [ "enum.ToggleableVisuals.Layer" ] # HS
-    - state: icon-unlit
-      shader: unshaded
+    sprite: Objects/Specific/Mining/ore_bag_holding.rsi
+    state: icon
+  - type: Clothing
+    sprite: Objects/Specific/Mining/ore_bag_holding.rsi
   - type: GenericVisualizer
     visuals:
       enum.ToggleVisuals.Toggled:
         enum.ToggleableVisuals.Layer: # HS
           True: { visible: true }
           False: { visible: false }
-  # End Frontier: sprite revisions
-  - type: Clothing
-    sprite: _NF/Objects/Specific/Mining/ore_bag_holding.rsi # Frontier
   - type: Storage
     grid:
     - 0,0,19,9
@@ -40,3 +32,14 @@
       - state: inhand-right-unlit
         shader: unshaded
   # End Frontier
+
+- type: entity
+  parent: OreBagOfHolding
+  id: BorgOreBagOfHolding
+  name: integrated ore bag of holding
+  description: A very large ore bag built into the frame of a rich mining cyborg. Magnetises any nearby ores when held.
+  components:
+    - type: MagnetPickup
+      slotFlags: null
+      range: 2
+      requireActiveHand: true

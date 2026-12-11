@@ -3,30 +3,31 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Shared.CCVar;
-using Content.Shared.Ghost.Roles; // Frontier: Ghost Role handling
-using Content.Shared.Players; // DeltaV
 using Content.Shared.Players.JobWhitelist;
-using Content.Shared.Players.PlayTimeTracking; // Frontier: Global whitelist handling
 using Content.Shared.Roles;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using Serilog;
+using Content.Shared.Ghost.Roles; // Frontier: Ghost Role handling
+using Content.Shared.Players; // DeltaV
+using Content.Shared.Players.PlayTimeTracking; // Frontier: Global whitelist handling
 
 namespace Content.Server.Players.JobWhitelist;
 
-public sealed class JobWhitelistManager : IPostInjectInit
+public sealed partial class JobWhitelistManager : IPostInjectInit
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly UserDbDataManager _userDb = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private UserDbDataManager _userDb = default!;
+    [Dependency] private ILogManager _logManager = default!;
 
     private readonly Dictionary<NetUserId, HashSet<string>> _whitelists = new();
+    private ISawmill _sawmill = default!;
     private readonly Dictionary<NetUserId, bool> _globalWhitelists = new(); // Frontier
 
     public void Initialize()
@@ -96,7 +97,7 @@ public sealed class JobWhitelistManager : IPostInjectInit
         if (!_whitelists.TryGetValue(player, out var whitelists) || // Frontier: added globalWhitelist check
         !_globalWhitelists.TryGetValue(player, out var globalWhitelist)) // Frontier
         {
-            Log.Error("Unable to check if player {Player} is whitelisted for {Job}. Stack trace:\\n{StackTrace}",
+            _sawmill.Error("Unable to check if player {Player} is whitelisted for {Job}. Stack trace:\\n{StackTrace}",
                 player,
                 job,
                 Environment.StackTrace);
@@ -229,5 +230,6 @@ public sealed class JobWhitelistManager : IPostInjectInit
         _userDb.AddOnLoadPlayer(LoadData);
         _userDb.AddOnFinishLoad(FinishLoad);
         _userDb.AddOnPlayerDisconnect(ClientDisconnected);
+        _sawmill = _logManager.GetSawmill("job_whitelist");
     }
 }

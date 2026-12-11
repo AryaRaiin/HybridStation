@@ -1,38 +1,26 @@
 using Content.Server.Popups;
 using Content.Shared.Storage.Components;
-using Content.Shared.Storage;
-using Content.Server.Carrying; // Carrying system from Nyanotrasen.
-using Content.Shared.Inventory;
-using Content.Shared.Hands.EntitySystems;
-using Content.Server.Storage.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Movement.Events;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Resist;
 using Content.Shared.Storage;
 using Robust.Shared.Containers;
-using Content.Server.Storage.Components;
-using Content.Server.Carrying;
-using Content.Shared.Actions;
-using Content.Shared.Movement.Systems;
-using Robust.Shared.Prototypes;
+using Content.Server.Carrying; // Carrying system from Nyanotrasen.
 
 namespace Content.Server.Resist;
 
-public sealed class EscapeInventorySystem : EntitySystem
+public sealed partial class EscapeInventorySystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly CarryingSystem _carryingSystem = default!; // Carrying system from Nyanotrasen.
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private  readonly EntityManager _entityManager = default!;
 
     // Frontier - cancel inventory escape
     [ValidatePrototypeId<EntityPrototype>]
@@ -61,9 +49,6 @@ public sealed class EscapeInventorySystem : EntitySystem
         if (!_containerSystem.TryGetContainingContainer((uid, null, null), out var container) || !_actionBlockerSystem.CanInteract(uid, container.Owner))
             return;
 
-        if (args.OldMovement == MoveButtons.None || args.OldMovement == MoveButtons.Walk)
-            return; // This event gets fired when the user holds down shift, which makes no sense
-
         // Make sure there's nothing stopped the removal (like being glued)
         if (!_containerSystem.CanRemove(uid, container))
         {
@@ -83,7 +68,7 @@ public sealed class EscapeInventorySystem : EntitySystem
             AttemptEscape(uid, container.Owner, component);
     }
 
-    public void AttemptEscape(EntityUid user, EntityUid container, CanEscapeInventoryComponent component, float multiplier = 1f) //private to public for carrying system.
+    public void AttemptEscape(EntityUid user, EntityUid container, CanEscapeInventoryComponent component, float multiplier = 1f) //Frontier: private to public for carrying system.
     {
         if (component.IsEscaping)
             return;

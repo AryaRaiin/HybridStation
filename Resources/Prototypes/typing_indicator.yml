@@ -4,9 +4,10 @@
   idleState: default3
 
 - type: typingIndicator
-  id: empty
-  typingState: empty0
-  idleState: empty3 # HS: Added to cover missing idle indicators on felinid, goblins, pal, rodentia, and chitinid
+  id: defaultUnshaded
+  typingState: default0
+  idleState: default3
+  shader: unshaded
 
 - type: typingIndicator
   id: robot
@@ -88,3 +89,8 @@
   idleState: regal3
   offset: 0, 0.125
 
+- type: typingIndicator
+  id: vulpkanin
+  typingState: vulpkanin0
+  idleState: vulpkanin3
+  offset: 0, 0.125
