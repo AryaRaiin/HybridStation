@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025 Coenx-flex
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Shitmed.Body.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Content.Shared.Body.Prototypes;

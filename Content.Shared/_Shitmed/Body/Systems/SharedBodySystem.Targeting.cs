@@ -1,53 +1,64 @@
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Part;
 using Content.Shared._Shitmed.Body.Events;
+using Content.Shared._Shitmed.Body.Part;
+using Content.Shared._Shitmed.Medical.Surgery.Steps.Parts;
+using Content.Shared._Shitmed.Targeting;
+using Content.Shared._Shitmed.Targeting.Events;
+using Content.Shared.Body;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
-using Content.Shared._Shitmed.Medical.Surgery.Steps.Parts;
+using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Standing;
-using Content.Shared._Shitmed.Targeting;
-using Content.Shared._Shitmed.Targeting.Events;
+using Content.Shared.Transform;
 using Robust.Shared.CPUJob.JobQueues;
 using Robust.Shared.CPUJob.JobQueues.Queues;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Content.Shared.Damage.Components;
-using Content.Shared.Damage.Systems;
-using Content.Shared.Inventory;
+using Content.Shared.Random;
 
-// Namespace has set accessors, leaving it on the default.
-namespace Content.Shared.Body.Systems;
+namespace Content.Shared.Body;
 
-public partial class SharedBodySystem
+public sealed partial class BodySystem
 {
     [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private readonly IPrototypeManager Prototypes = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-
+    [Dependency] private readonly DamageableSystem Damageable = default!;
+    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly RandomHelperSystem _randomHelper = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+
     private readonly string[] _severingDamageTypes = { "Slash", "Piercing", "Blunt" };
     private const double IntegrityJobTime = 0.005;
     private readonly JobQueue _integrityJobQueue = new(IntegrityJobTime);
+
     public sealed class IntegrityJob : Job<object>
     {
-        private readonly SharedBodySystem _self;
+        private readonly BodySystem _self;
         private readonly Entity<BodyPartComponent> _ent;
-        public IntegrityJob(SharedBodySystem self, Entity<BodyPartComponent> ent, double maxTime, CancellationToken cancellation = default) : base(maxTime, cancellation)
+
+        public IntegrityJob(BodySystem self, Entity<BodyPartComponent> ent, double maxTime, CancellationToken cancellation = default) : base(maxTime, cancellation)
         {
             _self = self;
             _ent = ent;
         }
 
-        public IntegrityJob(SharedBodySystem self, Entity<BodyPartComponent> ent, double maxTime, IStopwatch stopwatch, CancellationToken cancellation = default) : base(maxTime, stopwatch, cancellation)
+        public IntegrityJob(BodySystem self, Entity<BodyPartComponent> ent, double maxTime, IStopwatch stopwatch, CancellationToken cancellation = default) : base(maxTime, stopwatch, cancellation)
         {
             _self = self;
             _ent = ent;
@@ -62,6 +73,10 @@ public partial class SharedBodySystem
     }
 
     private EntityQuery<TargetingComponent> _queryTargeting;
+
+    /// <summary>
+    /// Call from <see cref="BodySystem.Initialize"/>.
+    /// </summary>
     private void InitializeIntegrityQueue()
     {
         _queryTargeting = GetEntityQuery<TargetingComponent>();
@@ -69,25 +84,36 @@ public partial class SharedBodySystem
         SubscribeLocalEvent<BodyComponent, DamageModifyEvent>(OnBodyDamageModify);
         SubscribeLocalEvent<BodyPartComponent, DamageModifyEvent>(OnPartDamageModify);
         SubscribeLocalEvent<BodyPartComponent, DamageChangedEvent>(OnDamageChanged);
+        SubscribeLocalEvent<BodyPartComponent, AmputateAttemptEvent>(OnAmputateAttempt);
     }
+
+    /// <summary>
+    /// Gets the body a part belongs to, via its organ component.
+    /// </summary>
+    public EntityUid? GetPartBody(EntityUid part)
+    {
+        return TryComp<OrganComponent>(part, out var organ) ? organ.Body : null;
+    }
+
     private void ProcessIntegrityTick(Entity<BodyPartComponent> entity)
     {
         if (!TryComp<DamageableComponent>(entity, out var damageable))
             return;
 
         var damage = damageable.TotalDamage;
+        var body = GetPartBody(entity);
 
-        if (entity.Comp is { Body: { } body }
+        if (body is { } bodyUid
             && damage > entity.Comp.MinIntegrity
             && damage <= entity.Comp.IntegrityThresholds[TargetIntegrity.HeavilyWounded]
-            && _queryTargeting.HasComp(body)
-            && !_mobState.IsDead(body))
+            && _queryTargeting.HasComp(bodyUid)
+            && !_mobState.IsDead(bodyUid))
         {
             Damageable.TryChangeDamage(
                 (entity.Owner, damageable),
-                GetHealingSpecifier(entity),
-                 canSever: false,
-                 targetPart: GetTargetBodyPart(entity));
+                GetHealingSpecifier(entity.Comp),
+                canSever: false,
+                targetPart: GetTargetBodyPart(entity));
         }
     }
 
@@ -99,7 +125,7 @@ public partial class SharedBodySystem
         if (!_gameTiming.IsFirstTimePredicted)
             return;
 
-        using var query = EntityQueryEnumerator<BodyPartComponent>();
+        var query = EntityQueryEnumerator<BodyPartComponent>();
         while (query.MoveNext(out var ent, out var part))
         {
             part.HealingTimer += frameTime;
@@ -177,9 +203,10 @@ public partial class SharedBodySystem
 
     private void OnPartDamageModify(Entity<BodyPartComponent> partEnt, ref DamageModifyEvent args)
     {
-        if (partEnt.Comp.Body != null
-            && TryComp(partEnt.Comp.Body.Value, out InventoryComponent? inventory))
-            _inventory.RelayEvent((partEnt.Comp.Body.Value, inventory), ref args);
+        var body = GetPartBody(partEnt);
+        if (body is { } bodyUid
+            && TryComp(bodyUid, out InventoryComponent? inventory))
+            _inventory.RelayEvent((bodyUid, inventory), ref args);
 
         if (Prototypes.TryIndex<DamageModifierSetPrototype>("PartDamage", out var partModifierSet))
             args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, partModifierSet);
@@ -203,17 +230,20 @@ public partial class SharedBodySystem
                 continue;
 
             var (targetType, targetSymmetry) = ConvertTargetBodyPart(target);
-            if (GetBodyChildrenOfType(entity, targetType, symmetry: targetSymmetry) is { } part)
-            {
-                if (canEvade && TryEvadeDamage(entity, GetEvadeChance(targetType)))
-                    continue;
-                if (Damageable.TryChangeDamage(
-                        part.FirstOrDefault().Id,
-                        damage * partMultiplier,
-                        ignoreResistances,
-                        canSever: canSever))
-                        landed = true; //TODO: HS SHITMED UPDATE - Review functionality in game, old code was if (damageResult != null && damageResult.GetTotal() != 0) but this is incompatible with upstream damage changes
-            }
+            var part = GetBodyChildrenOfType(entity, targetType, symmetry: targetSymmetry).FirstOrDefault();
+            // The enumerable is never null, so check for an actual part instead.
+            if (part.Id == EntityUid.Invalid)
+                continue;
+
+            if (canEvade && TryEvadeDamage(entity, GetEvadeChance(targetType)))
+                continue;
+
+            if (Damageable.TryChangeDamage(
+                    part.Id,
+                    damage * partMultiplier,
+                    ignoreResistances,
+                    canSever: canSever))
+                landed = true; // TODO: HS SHITMED UPDATE - Review functionality in game, old code was if (damageResult != null && damageResult.GetTotal() != 0) but this is incompatible with upstream damage changes
         }
 
         return landed;
@@ -247,9 +277,8 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    /// Gets the random body part rolling a number between 1 and 9, and returns
-    /// Torso if the result is 9 or more. The higher torsoWeight is, the higher chance to return it.
-    /// By default, the chance to return Torso is 50%.
+    /// Rolls a number between 1 and 9 and returns Torso if the result is 9 or more.
+    /// A higher <paramref name="torsoWeight"/> makes Torso more likely.
     /// </summary>
     private static TargetBodyPart GetRandomPartSpread(IRobustRandom random, ushort torsoWeight = 9)
     {
@@ -289,7 +318,7 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    /// This should be called after body part damage was changed.
+    /// Call after body part damage changes.
     /// </summary>
     public void CheckBodyPart(
         Entity<BodyPartComponent> partEnt,
@@ -316,8 +345,10 @@ public partial class SharedBodySystem
             RaiseLocalEvent(partEnt, ref ev);
         }
 
-        if (_queryTargeting.TryComp(partEnt.Comp.Body, out var targeting)
-            && HasComp<MobStateComponent>(partEnt.Comp.Body))
+        var body = GetPartBody(partEnt);
+        if (body is { } bodyUid
+            && _queryTargeting.TryComp(bodyUid, out var targeting)
+            && HasComp<MobStateComponent>(bodyUid))
         {
             var newIntegrity = GetIntegrityThreshold(partEnt.Comp, integrity.Float(), severed);
             // We need to check if the part is dead to prevent the UI from showing dead parts as alive.
@@ -329,12 +360,12 @@ public partial class SharedBodySystem
                 if (targetPart.Value == TargetBodyPart.Torso)
                     targeting.BodyStatus[TargetBodyPart.Groin] = newIntegrity;
 
-                Dirty(partEnt.Comp.Body.Value, targeting);
+                Dirty(bodyUid, targeting);
             }
+
             // Revival events are handled by the server, so we end up being locked to a network event.
-            // I hope you like the _net.IsServer, Remuchi :)
             if (_net.IsServer)
-                RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(partEnt.Comp.Body.Value)), partEnt.Comp.Body.Value);
+                RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(bodyUid)), bodyUid);
         }
     }
 
@@ -361,7 +392,7 @@ public partial class SharedBodySystem
                 result[targetBodyPart.Value] = GetIntegrityThreshold(partComponent.Component, damageable.TotalDamage.Float(), false);
         }
 
-        // Hardcoded shitcode for Groin :)
+        // Groin shares the torso's status
         result[TargetBodyPart.Groin] = result[TargetBodyPart.Torso];
 
         return result;
@@ -371,7 +402,7 @@ public partial class SharedBodySystem
     public TargetBodyPart? GetTargetBodyPart(BodyPartComponent part) => GetTargetBodyPart(part.PartType, part.Symmetry);
 
     /// <summary>
-    /// Converts Enums from BodyPartType to their Targeting system equivalent.
+    /// Converts BodyPartType to its targeting equivalent.
     /// </summary>
     public TargetBodyPart? GetTargetBodyPart(BodyPartType type, BodyPartSymmetry symmetry)
     {
@@ -392,7 +423,7 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    /// Converts Enums from Targeting system to their BodyPartType equivalent.
+    /// Converts a targeting body part to its BodyPartType equivalent.
     /// </summary>
     public (BodyPartType Type, BodyPartSymmetry Symmetry) ConvertTargetBodyPart(TargetBodyPart targetPart)
     {
@@ -411,12 +442,11 @@ public partial class SharedBodySystem
             TargetBodyPart.RightFoot => (BodyPartType.Foot, BodyPartSymmetry.Right),
             _ => (BodyPartType.Torso, BodyPartSymmetry.None)
         };
-
     }
 
     public DamageSpecifier GetHealingSpecifier(BodyPartComponent part)
     {
-        var damage = new DamageSpecifier()
+        return new DamageSpecifier()
         {
             DamageDict = new Dictionary<string, FixedPoint2>()
             {
@@ -426,15 +456,13 @@ public partial class SharedBodySystem
                 { "Heat", -part.SelfHealingAmount },
                 { "Cold", -part.SelfHealingAmount },
                 { "Shock", -part.SelfHealingAmount },
-                { "Caustic", -part.SelfHealingAmount * 0.1}, // not much caustic healing
+                { "Caustic", -part.SelfHealingAmount * 0.1 }, // not much caustic healing
             }
         };
-
-        return damage;
     }
 
     /// <summary>
-    /// Fetches the damage multiplier for part integrity based on part types.
+    /// Damage multiplier for part integrity, by part type.
     /// </summary>
     /// TODO: Serialize this per body part.
     public static float GetPartDamageModifier(BodyPartType partType)
@@ -443,22 +471,22 @@ public partial class SharedBodySystem
         {
             BodyPartType.Head => 0.5f, // 50% damage, necks are hard to cut
             BodyPartType.Torso => 1.0f, // 100% damage
-            BodyPartType.Arm => 0.7f, // 70% damage
-            BodyPartType.Hand => 0.7f, // 70% damage
-            BodyPartType.Leg => 0.7f, // 70% damage
-            BodyPartType.Foot => 0.7f, // 70% damage
+            BodyPartType.Arm => 0.7f,
+            BodyPartType.Hand => 0.7f,
+            BodyPartType.Leg => 0.7f,
+            BodyPartType.Foot => 0.7f,
             _ => 0.5f
         };
     }
 
     /// <summary>
-    /// Fetches the TargetIntegrity equivalent of the current integrity value for the body part.
+    /// Converts an integrity value to its TargetIntegrity equivalent.
     /// </summary>
     public static TargetIntegrity GetIntegrityThreshold(BodyPartComponent component, float integrity, bool severed)
     {
         if (severed)
             return TargetIntegrity.Severed;
-        else if (!component.Enabled)
+        if (!component.Enabled)
             return TargetIntegrity.Disabled;
 
         var targetIntegrity = TargetIntegrity.Healthy;
@@ -472,19 +500,18 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    /// Fetches the chance to evade integrity damage for a body part.
-    /// Used when the entity is not dead, laying down, or incapacitated.
+    /// Evade chance for a body part type. Only applies when the entity can evade.
     /// </summary>
     public static float GetEvadeChance(BodyPartType partType)
     {
         return partType switch
         {
-            BodyPartType.Head => 0.70f,  // 70% chance to evade
-            BodyPartType.Arm => 0.20f,   // 20% chance to evade
-            BodyPartType.Hand => 0.20f, // 20% chance to evade
-            BodyPartType.Leg => 0.20f,   // 20% chance to evade
-            BodyPartType.Foot => 0.20f, // 20% chance to evade
-            BodyPartType.Torso => 0f, // 0% chance to evade
+            BodyPartType.Head => 0.70f,
+            BodyPartType.Arm => 0.20f,
+            BodyPartType.Hand => 0.20f,
+            BodyPartType.Leg => 0.20f,
+            BodyPartType.Foot => 0.20f,
+            BodyPartType.Torso => 0f,
             _ => 0f
         };
     }
@@ -492,7 +519,7 @@ public partial class SharedBodySystem
     public bool CanEvadeDamage(EntityUid uid)
     {
         if (!TryComp<MobStateComponent>(uid, out var mobState)
-            || !TryComp<StandingStateComponent>(uid, out var standingState)
+            || !TryComp<StandingStateComponent>(uid, out _)
             || _mobState.IsCritical(uid, mobState)
             || _mobState.IsDead(uid, mobState))
             return false;
@@ -508,4 +535,30 @@ public partial class SharedBodySystem
         return _random.NextFloat() < evadeChance;
     }
 
+    /// <summary>
+    /// Detaches a severed or amputated part from its body and drops it into the world.
+    /// </summary>
+    protected void DropPart(Entity<BodyPartComponent> partEnt)
+    {
+        var body = GetPartBody(partEnt);
+
+        _container.TryRemoveFromContainer(partEnt);
+
+        SetOrganBody(partEnt, null);
+
+        if (TryComp(partEnt, out TransformComponent? transform) && _gameTiming.IsFirstTimePredicted)
+        {
+            var enableEvent = new BodyPartEnableChangedEvent(false);
+            RaiseLocalEvent(partEnt, ref enableEvent);
+
+            if (body is { } bodyUid)
+            {
+                var droppedEvent = new BodyPartDroppedEvent(partEnt);
+                RaiseLocalEvent(bodyUid, ref droppedEvent);
+            }
+
+            _transform.AttachToGridOrMap(partEnt, transform);
+            _randomHelper.RandomOffset(partEnt, 0.5f);
+        }
+    }
 }

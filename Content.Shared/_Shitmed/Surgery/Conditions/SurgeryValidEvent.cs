@@ -1,4 +1,4 @@
-using Content.Shared.Body.Part;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Conditions;
 

@@ -42,6 +42,7 @@
     state: stomach
   - type: Stomach
   - type: Organ
+  - type: OrganSlotInfo # Shitmed
     slotId: stomach
   - type: Metabolizer
     maxReagents: 4
@@ -83,6 +84,9 @@
   components:
   - type: Sprite
     state: brain
+  - type: Organ # Shitmed
+  - type: OrganSlotInfo # Shitmed
+    slotId: Brain  # Shitmed
   - type: Item
     size: Small
     heldPrefix: brain
@@ -102,9 +106,10 @@
   - type: Item
     size: Small
     heldPrefix: spike
-  - type: Liver # Shitmed Change
-  - type: Organ # Shitmed Change
-    slotId: liver # Shitmed Change
+  - type: Liver # Shitmed
+  - type: Organ # Shitmed
+  - type: OrganSlotInfo # Shitmed
+    slotId: liver # Shitmed
     onAdd:
     - type: ActionGun
       action: ActionLetoferolSpike
@@ -123,6 +128,8 @@
     size: Small
     heldPrefix: heart
   - type: Organ
+  - type: OrganSlotInfo # Shitmed
+    slotId: heart  # Shitmed
     onAdd:
     - type: PressureImmunity
 
@@ -138,6 +145,7 @@
     size: Small
     heldPrefix: pheropod
   - type: Organ
+  - type: OrganSlotInfo # Shitmed
     slotId: lungs
     onAdd:
     - type: BreathingImmunity

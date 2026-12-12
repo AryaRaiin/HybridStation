@@ -1,5 +1,4 @@
-using Content.Shared.Humanoid;
-using Content.Shared.Body.Part;
+using Content.Shared._Shitmed.Body.Part;
 
 namespace Content.Shared._Shitmed.Body.Events;
 

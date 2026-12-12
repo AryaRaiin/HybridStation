@@ -1,6 +1,5 @@
 using Content.Shared._Goobstation.DoAfter;
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Part;
+using Content.Shared._Shitmed.Body.Part;
 
 namespace Content.Shared.Body.Systems;
 

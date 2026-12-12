@@ -20,10 +20,10 @@
 using Content.Shared.Actions;
 using Content.Shared.Mind;
 using Content.Shared.MouseRotator;
-using Content.Shared.Movement.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
+using Content.Shared._Shitmed.Movement.Components; // Shitmed
 
 namespace Content.Shared.CombatMode;
 

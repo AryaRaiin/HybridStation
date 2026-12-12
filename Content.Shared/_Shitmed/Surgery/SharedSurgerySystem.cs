@@ -7,14 +7,12 @@
 
 using System.Linq;
 using Content.Shared._Mono.CorticalBorer;
+using Content.Shared._Shitmed.Body.Part;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
-using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Steps;
 using Content.Shared._Shitmed.Medical.Surgery.Steps.Parts;
-//using Content.Shared._RMC14.Xenonids.Parasite;
-using Content.Shared.Body.Part;
+using Content.Shared.Body;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.Body.Components;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -22,8 +20,6 @@ using Content.Shared.DoAfter;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
@@ -33,6 +29,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared._Shitmed.Body.Components;
 
 namespace Content.Shared._Shitmed.Medical.Surgery;
 
@@ -43,7 +40,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
@@ -55,6 +51,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private readonly StandingStateSystem _standing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedCorticalBorerSystem _corticalBorer = default!;
+    [Dependency] private readonly BodySystem _body = default!; // Shitmed
 
     private readonly Dictionary<EntProtoId, EntityUid> _surgeries = new();
 
@@ -166,7 +163,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     private void OnOrganOnAddConditionValid(Entity<SurgeryOrganOnAddConditionComponent> ent, ref SurgeryValidEvent args)
     {
         if (!TryComp<BodyPartComponent>(args.Part, out var part)
-            || part.Body != args.Body)
+            || _body.GetPartBody(args.Part) != args.Body)
         {
             args.Cancelled = true;
             return;
@@ -203,9 +200,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnOrganConditionValid(Entity<SurgeryOrganConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (!TryComp<BodyPartComponent>(args.Part, out var partComp)
-            || partComp.Body != args.Body
-            || ent.Comp.Organ == null)
+      if (!TryComp<BodyPartComponent>(args.Part, out var partComp)
+          || _body.GetPartBody(args.Part) != args.Body // Shitmed
+          || ent.Comp.Organ == null)
         {
             args.Cancelled = true;
             return;
@@ -229,8 +226,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnBodyConditionValid(Entity<SurgeryBodyConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (TryComp<BodyComponent>(args.Body, out var body) && body.Prototype is {} bodyId)
-            args.Cancelled |= ent.Comp.Accepted.Contains(bodyId) ^ !ent.Comp.Inverse;
+      if (TryComp<BodyPrototypeComponent>(args.Body, out var body) && body.Prototype is { } bodyId)
+        args.Cancelled |= ent.Comp.Accepted.Contains(bodyId) ^ !ent.Comp.Inverse;
     }
 
     private void OnOrganSlotConditionValid(Entity<SurgeryOrganSlotConditionComponent> ent, ref SurgeryValidEvent args)

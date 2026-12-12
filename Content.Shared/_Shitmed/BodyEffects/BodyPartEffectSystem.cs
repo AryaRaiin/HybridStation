@@ -4,6 +4,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
 using System.Linq;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Shared._Shitmed.BodyEffects;
 public partial class BodyPartEffectSystem : EntitySystem

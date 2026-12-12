@@ -3,8 +3,8 @@ using Content.Shared.CardboardBox;
 using Content.Shared.CardboardBox.Components;
 using Content.Shared.Examine;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Components;
 using Robust.Client.GameObjects;
+using Content.Shared.Movement.Components;
 
 namespace Content.Client.CardboardBox;
 

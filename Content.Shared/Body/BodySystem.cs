@@ -35,6 +35,7 @@ public sealed partial class BodySystem : EntitySystem
         SubscribeLocalEvent<BodyComponent, EntRemovedFromContainerMessage>(OnBodyEntRemoved);
 
         InitializeRelay();
+        InitializeIntegrityQueue(); // Shitmed
     }
 
     private void OnBodyInit(Entity<BodyComponent> ent, ref ComponentInit args)

@@ -1,8 +1,10 @@
+using Content.Shared.Body;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Examine;
 using Content.Shared.Verbs;
 using Robust.Shared.Utility;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 
