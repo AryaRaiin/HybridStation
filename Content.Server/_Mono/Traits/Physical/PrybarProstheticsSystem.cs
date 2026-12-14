@@ -2,8 +2,6 @@
 //
 // SPDX-License-Identifier: MPL-2.0
 
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -11,6 +9,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._Mono.Traits.Physical;
 using Robust.Shared.Map;
+using Content.Shared.Body;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Server._Mono.Traits.Physical;
 

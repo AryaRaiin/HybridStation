@@ -1,9 +1,8 @@
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
-using JetBrains.Annotations;
 using Robust.Server.GameObjects;
-using Content.Shared.Body.Part; // Shitmed Change
+using Content.Shared._Shitmed.Body.Part; // Shitmed Change
 
 namespace Content.Server.Destructible.Thresholds.Behaviors;
 

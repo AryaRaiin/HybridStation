@@ -25,20 +25,6 @@ public abstract partial class SharedVendingMachineSystem
         AuthorizedVend(entity.Owner, actor, args.Type, args.ID, entity.Comp);
     }
 
-    [SubscribeLocalEvent]
-    private void OnEmpPulse(Entity<VendingMachineComponent> ent, ref EmpPulseEvent args)
-    {
-        if (ent.Comp.Broken || !_receiver.IsPowered(ent.Owner))
-            return;
-
-        if (!TryComp<VendingMachineEjectComponent>(ent.Owner, out var eject))
-            return;
-
-        args.Affected = true;
-        args.Disabled = true;
-        eject.NextEmpEject = Timing.CurTime;
-    }
-
     private void UpdateEjectState(Entity<VendingMachineComponent, VendingMachineEjectComponent> entity, TimeSpan curTime)
     {
         var eject = entity.Comp2;

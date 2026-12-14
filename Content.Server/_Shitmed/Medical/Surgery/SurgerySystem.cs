@@ -1,7 +1,6 @@
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
-using Content.Shared.Body.Part;
 using Content.Server.Popups;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.CCVar;
@@ -11,7 +10,6 @@ using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
 using Content.Shared._Shitmed.Medical.Surgery.Effects.Step;
 using Content.Shared._Shitmed.Medical.Surgery.Tools;
-using Content.Shared.Prototypes;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
@@ -19,6 +17,7 @@ using Robust.Shared.Utility;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Verbs;
 using Content.Shared.StatusEffectNew; // HS
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 
 namespace Content.Server._Shitmed.Medical.Surgery;
 

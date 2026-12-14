@@ -52,8 +52,6 @@ public abstract partial class SharedMindSystem : EntitySystem
 
     private readonly EntProtoId _mindProto = "MindBase";
 
-    private readonly EntProtoId _mindProto = "MindBase";
-
     public override void Initialize()
     {
         base.Initialize();
@@ -700,7 +698,7 @@ public abstract partial class SharedMindSystem : EntitySystem
     /// <summary>
     /// Adds to a hashset every living humanoid player's minds, except for a single one which is exluded.
     /// </summary>
-    public void AddAliveHumans(HashSet<Entity<MindComponent>> allHumans, EntityUid? exclude = null, 
+    public void AddAliveHumans(HashSet<Entity<MindComponent>> allHumans, EntityUid? exclude = null,
         bool excludeSilicon = false) // Goobstation
     {
         // HumanoidProfileComponent is used to prevent mice, pAIs, etc from being chosen

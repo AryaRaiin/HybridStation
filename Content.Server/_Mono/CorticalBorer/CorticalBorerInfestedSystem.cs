@@ -4,8 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Mono.CorticalBorer;
-using Content.Shared._Shitmed.Body.Events;
-using Content.Shared.Body.Part;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
 using Content.Shared.Examine;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;

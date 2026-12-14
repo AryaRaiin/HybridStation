@@ -45,8 +45,6 @@ public sealed partial class BlockingSystem : SharedBlockingSystem // Mono
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    [Dependency] private readonly ItemToggleSystem _toggle = default!; // Goobstation
-
     [Dependency] private EntityQuery<BlockingComponent> _blockQuery;
     [Dependency] private EntityQuery<BlockingUserComponent> _userQuery;
     [Dependency] private EntityQuery<HandsComponent> _handQuery;

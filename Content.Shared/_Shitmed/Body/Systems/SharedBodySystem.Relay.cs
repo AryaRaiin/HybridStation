@@ -3,7 +3,7 @@ using Content.Shared._Shitmed.Body.Part;
 
 namespace Content.Shared.Body.Systems;
 
-public partial class SharedBodySystem
+public partial class BodySystem
 {
     private void InitializeRelay()
     {

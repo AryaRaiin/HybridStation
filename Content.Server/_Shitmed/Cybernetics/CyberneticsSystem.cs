@@ -1,10 +1,9 @@
-using Content.Server.Emp;
-using Content.Shared.Body.Part;
-using Content.Shared.Body.Organ;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Shitmed.Body.Events;
 using Content.Shared._Shitmed.Cybernetics;
 using Content.Shared.Emp;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
+using Content.Shared.Body; // Shitmed
 
 namespace Content.Server._Shitmed.Cybernetics;
 

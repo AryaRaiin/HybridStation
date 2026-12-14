@@ -1,5 +1,4 @@
 using Content.Shared._Shitmed.Body.Events;
-using Content.Shared.Body.Part;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;

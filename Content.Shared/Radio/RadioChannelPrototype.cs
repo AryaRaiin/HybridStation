@@ -46,9 +46,7 @@ public sealed partial class RadioChannelPrototype : IPrototype
     /// Whether the channel can transmit across different stations without a telecommunications server.
     /// </summary>
     [DataField]
-    public bool LongRange;
-    [DataField("longRange"), ViewVariables]
-    public bool LongRange = false;
+    public bool LongRange = false; // Frontier made false
 
     // Frontier: radio channel frequencies
     /// <summary>

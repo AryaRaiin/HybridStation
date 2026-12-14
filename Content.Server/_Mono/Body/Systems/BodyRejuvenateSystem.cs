@@ -1,13 +1,14 @@
 using System.Linq;
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Organ;
-using Content.Shared.Body.Part;
+
+using Content.Shared.Body;
 using Content.Shared.Body.Prototypes;
 using Content.Shared.Body.Systems;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Content.Shared._Shitmed.Body.Part; // Shitmed
+using Content.Shared._Shitmed.Body.Prototypes; // Shitmed
 
 namespace Content.Server._Mono.Body.Systems;
 

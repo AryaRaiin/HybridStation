@@ -174,25 +174,4 @@ public abstract partial class SharedBatterySystem : EntitySystem
         // We have a separate component for this to not duplicate the networking cost unless we actually use it.
         _appearance.SetData(ent.Owner, BatteryVisuals.State, args.NewState);
     }
-
-    /// <summary>
-    /// Sets the battery's charge.
-    /// </summary>
-    public virtual void SetCharge(Entity<BatteryComponent?> ent, float value) { }
-
-    /// <summary>
-    /// Sets the battery's maximum charge.
-    /// </summary>
-    public virtual void SetMaxCharge(Entity<BatteryComponent?> ent, float value) { }
-
-    /// <summary>
-    /// Checks if the entity has a self recharge and puts it on cooldown if applicable.
-    /// Uses the cooldown time given in the component.
-    /// </summary>
-    public virtual void TrySetChargeCooldown(Entity<BatterySelfRechargerComponent?> ent) { }
-
-    /// <summary>
-    /// Puts the entity's self recharge on cooldown for the specified time.
-    /// </summary>
-    public virtual void SetChargeCooldown(Entity<BatterySelfRechargerComponent?> ent, TimeSpan cooldown) { }
 }
