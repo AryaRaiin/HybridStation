@@ -38,7 +38,6 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
     private EntityUid _spriteViewEntity;
     private EntityUid? _target;
 
-    [ValidatePrototypeId<EntityPrototype>]
     private readonly EntProtoId _bodyView = "AlertSpriteView";
 
     private readonly Dictionary<TargetBodyPart, TextureButton> _bodyPartControls;

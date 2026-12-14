@@ -1,6 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.Atmos.Components;
-using Content.Shared.Body.Systems;
+using Content.Shared.Body;
 using Content.Shared.Examine;
 using Content.Shared.Timing.Systems;
 using Content.Shared.Toggleable;

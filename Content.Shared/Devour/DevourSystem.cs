@@ -1,5 +1,5 @@
 using Content.Shared.Actions;
-using Content.Shared.Body.Systems;
+using Content.Shared.Body;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Devour.Components;
 using Content.Shared.DoAfter;

@@ -25,7 +25,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Shared.Body.Systems;
+namespace Content.Shared.Body;
 
 public sealed partial class BloodstreamSystem : EntitySystem
 {

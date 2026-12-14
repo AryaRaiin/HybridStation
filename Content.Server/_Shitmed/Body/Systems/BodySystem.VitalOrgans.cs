@@ -1,10 +1,10 @@
 using Content.Server.Body.Components;
 using Content.Shared._Shitmed.Body.Organ;
-using Content.Shared.Body.Components;
+using Content.Shared.Body;
 
 namespace Content.Server.Body.Systems;
 
-public partial class BodySystem
+public sealed partial class BodySystem
 {
     /// <summary>
     /// Returns whether an entity is missing a brain and heart.

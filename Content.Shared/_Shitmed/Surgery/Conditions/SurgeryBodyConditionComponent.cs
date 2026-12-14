@@ -4,7 +4,6 @@
 using Content.Shared._Shitmed.Body.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Content.Shared.Body.Prototypes;
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Conditions;
 

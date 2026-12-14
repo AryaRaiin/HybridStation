@@ -3,7 +3,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 
-namespace Content.Shared.Body.Systems;
+namespace Content.Shared.Body;
 
 public sealed partial class StomachSystem : EntitySystem
 {

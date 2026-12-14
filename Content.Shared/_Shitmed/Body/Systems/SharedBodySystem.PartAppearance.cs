@@ -3,8 +3,9 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared._Shitmed.Body.Part; // Shitmed
 
-namespace Content.Shared.Body.Systems;
-public partial class BodySystem
+namespace Content.Shared.Body;
+
+public sealed partial class BodySystem
 {
     [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private readonly MarkingManager _markingManager = default!;

@@ -1,5 +1,6 @@
 using Content.Shared._Goobstation.Factory.Filters;
 using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceLinking.Systems;
 using Robust.Shared.Containers;
 
 namespace Content.Shared._Goobstation.Factory;
@@ -7,7 +8,7 @@ namespace Content.Shared._Goobstation.Factory;
 public sealed class StorageBinSystem : EntitySystem
 {
     [Dependency] private readonly AutomationFilterSystem _filter = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _device = default!;
+    [Dependency] private readonly DeviceLinkSystem _device = default!;
 
     public const string ContainerId = "storagebase";
 

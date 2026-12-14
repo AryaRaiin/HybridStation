@@ -9,9 +9,7 @@ using Content.Shared._NF.Pirate.Prototypes;
 using Content.Shared._NF.Pirate.Events;
 using Content.Shared.Access.Components;
 using Content.Shared.Database;
-using Content.Shared.NameIdentifier;
 using Content.Shared.Paper;
-using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
@@ -22,7 +20,6 @@ namespace Content.Server.Cargo.Systems; // Needs to collide with base namespace
 
 public sealed partial class CargoSystem
 {
-    [ValidatePrototypeId<NameIdentifierGroupPrototype>]
     private const string PirateBountyNameIdentifierGroup = "Bounty"; // Use the bounty name ID group (0-999) for now.
 
     private EntityQuery<PirateBountyLabelComponent> _pirateBountyLabelQuery;
@@ -66,7 +63,7 @@ public sealed partial class CargoSystem
         var bountyObj = bounty.Value;
 
         // Check if the crate for this bounty has already been summoned.  If not, create a new one.
-        if (bountyObj.Accepted || !_protoMan.TryIndex(bountyObj.Bounty, out var bountyPrototype))
+        if (bountyObj.Accepted || !ProtoMan.TryIndex(bountyObj.Bounty, out var bountyPrototype))
             return;
 
         PirateBountyData bountyData = new PirateBountyData(bountyPrototype!, bountyObj.Id, true);
@@ -222,7 +219,7 @@ public sealed partial class CargoSystem
             return false;
 
         // todo: consider making the pirate bounties weighted.
-        var allBounties = _protoMan.EnumeratePrototypes<PirateBountyPrototype>().ToList();
+        var allBounties = ProtoMan.EnumeratePrototypes<PirateBountyPrototype>().ToList();
         var filteredBounties = new List<PirateBountyPrototype>();
         foreach (var proto in allBounties)
         {

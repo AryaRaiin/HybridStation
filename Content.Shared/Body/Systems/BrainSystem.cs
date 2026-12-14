@@ -7,7 +7,7 @@ using Content.Shared.Pointing;
 using Content.Server.Body.Components; // Shitmed
 using Content.Shared._Shitmed.Body.Organ; // Shitmed
 
-namespace Content.Shared.Body.Systems;
+namespace Content.Shared.Body;
 
 public sealed partial class BrainSystem : EntitySystem
 {

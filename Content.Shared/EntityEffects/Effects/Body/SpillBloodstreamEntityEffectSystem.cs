@@ -1,5 +1,5 @@
+using Content.Shared.Body;
 using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems;
 
 namespace Content.Shared.EntityEffects.Effects.Body;
 

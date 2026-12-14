@@ -1,26 +1,21 @@
 using Content.Shared._Goobstation.DoAfter;
 using Content.Shared._Shitmed.Body.Part;
 
-namespace Content.Shared.Body.Systems;
+namespace Content.Shared.Body;
 
-public partial class BodySystem
+public sealed partial class BodySystem
 {
-    private void InitializeRelay()
+    private void InitializePartRelay()
     {
-        SubscribeLocalEvent<BodyComponent, GetDoAfterDelayMultiplierEvent>(RelayBodyPartEvent);
+        SubscribeLocalEvent<BodyComponent, GetDoAfterDelayMultiplierEvent>(RelayPartEventToBody);
     }
 
-    protected void RefRelayBodyPartEvent<T>(EntityUid uid, BodyComponent component, ref T args) where T : IBodyPartRelayEvent
+    protected void RelayPartEventToBody<T>(EntityUid uid, BodyComponent component, T args) where T : IBodyPartRelayEvent
     {
-        RelayEvent((uid, component), ref args);
+      RelayPartEvent((uid, component), args);
     }
 
-    protected void RelayBodyPartEvent<T>(EntityUid uid, BodyComponent component, T args) where T : IBodyPartRelayEvent
-    {
-        RelayEvent((uid, component), args);
-    }
-
-    public void RelayEvent<T>(Entity<BodyComponent> body, ref T args) where T : IBodyPartRelayEvent
+    public void RelayPartEvent<T>(Entity<BodyComponent> body, ref T args) where T : IBodyPartRelayEvent
     {
         // this copies the by-ref event if it is a struct
         var ev = new BodyPartRelayedEvent<T>(args);
@@ -31,16 +26,6 @@ public partial class BodySystem
 
         // and now we copy it back
         args = ev.Args;
-    }
-
-    public void RelayEvent<T>(Entity<BodyComponent> body, T args) where T : IBodyPartRelayEvent
-    {
-        var ev = new BodyPartRelayedEvent<T>(args);
-
-        foreach (var part in GetBodyChildrenOfType(body.Owner, args.TargetBodyPart, body.Comp))
-        {
-            RaiseLocalEvent(part.Id, ev);
-        }
     }
 }
 

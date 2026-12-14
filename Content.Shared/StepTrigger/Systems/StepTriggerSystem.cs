@@ -14,7 +14,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 using Content.Shared.DeviceLinking;
-using Content.Shared.DeviceLinking.Components; //Mono
+using Content.Shared.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Systems; //Mono
 using Content.Shared.Gravity;
 using Content.Shared.StepTrigger.Components;
 using Content.Shared.Whitelist;
@@ -31,7 +32,7 @@ public sealed partial class StepTriggerSystem : EntitySystem
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _links = default!; //Mono
+    [Dependency] private readonly DeviceLinkSystem _links = default!; //Mono
 
     [Dependency] private EntityQuery<PhysicsComponent> _physicsquery = default!;
 

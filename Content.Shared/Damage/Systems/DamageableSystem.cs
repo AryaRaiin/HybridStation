@@ -7,15 +7,8 @@ using Content.Shared.Explosion.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Configuration;
-using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
-using Content.Shared.Body.Systems;
-using Content.Shared.Inventory;
-using Content.Shared.Mobs.Components;
-using Content.Shared.Radiation.Events;
-using Content.Shared.Rejuvenate;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -29,7 +22,6 @@ public sealed partial class DamageableSystem : EntitySystem
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly SharedChemistryGuideDataSystem _chemistryGuideData = default!;
     [Dependency] private readonly SharedExplosionSystem _explosion = default!;
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed
     [Dependency] private readonly IRobustRandom _random = default!; // Shitmed
     [Dependency] private readonly IGameTiming _timing = default!; // Shitmed
 

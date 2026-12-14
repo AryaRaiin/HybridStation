@@ -13,7 +13,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Utility;
 
-namespace Content.Shared.Body.Systems;
+namespace Content.Shared.Body;
 
 /// <summary>
 /// Handles lung breathing with gas tanks for entities.

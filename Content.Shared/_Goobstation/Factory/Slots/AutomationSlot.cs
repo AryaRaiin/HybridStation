@@ -63,7 +63,7 @@ public abstract partial class AutomationSlot
 
         _filter = EntMan.System<AutomationFilterSystem>();
         _whitelist = EntMan.System<EntityWhitelistSystem>();
-        _device = EntMan.System<SharedDeviceLinkSystem>();
+        _device = EntMan.System<DeviceLinkSystem>();
     }
 
     /// <summary>

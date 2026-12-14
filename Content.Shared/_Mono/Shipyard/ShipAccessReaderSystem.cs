@@ -16,9 +16,8 @@ using Content.Shared.Storage.Components;
 using Content.Shared.Lock;
 using Content.Shared._NF.Whitelist.Components;
 using Content.Shared.Silicons.Borgs.Components;
-using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Silicons.StationAi;
-using Robust.Shared.Map;
 
 namespace Content.Shared._Mono.Shipyard;
 
@@ -30,7 +29,6 @@ public sealed class ShipAccessReaderSystem : EntitySystem
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedIdCardSystem _idCardSystem = default!;
 
