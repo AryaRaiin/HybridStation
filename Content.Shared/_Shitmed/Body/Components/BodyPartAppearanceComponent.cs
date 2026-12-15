@@ -22,10 +22,10 @@ public sealed partial class BodyPartAppearanceComponent : Component
     public Dictionary<HumanoidVisualLayers, List<Marking>> Markings = new();
 
     /// <summary>
-    ///     ID of this custom base layer. Must be a <see cref="HumanoidSpeciesSpriteLayer"/>.
+    ///     ID of this custom base layer. Must be a <see cref="MarkingPrototype"/> whose BodyPart matches <see cref="Type"/>.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public ProtoId<HumanoidSpeciesSpriteLayer>? ID { get; set; }
+    public ProtoId<MarkingPrototype>? ID { get; set; }
 
     /// <summary>
     ///     Color of this custom base layer. Null implies skin colour if the corresponding <see cref="HumanoidSpeciesSpriteLayer"/> is set to match skin.

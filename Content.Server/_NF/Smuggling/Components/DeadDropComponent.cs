@@ -62,8 +62,8 @@ public sealed partial class DeadDropComponent : Component
     /// <summary>
     ///     The paper prototype to spawn.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string HintPaper = "PaperCargoInvoice";
+    [DataField]
+    public EntProtoId HintPaper = "PaperCargoInvoice";
 
     /// <summary>
     ///     Whether or not a drop pod has been called for this dead drop.

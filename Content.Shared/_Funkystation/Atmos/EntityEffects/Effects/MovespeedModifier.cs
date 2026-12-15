@@ -5,11 +5,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Chemistry.Components;
-using Content.Shared.EntityEffects;
 using Content.Shared.Movement.Systems;
-using Robust.Shared.GameObjects;
-using Robust.Shared.Timing;
 
 namespace Content.Shared.EntityEffects.Effects;
 
@@ -40,29 +36,12 @@ public sealed partial class MovespeedModifier : EntityEffect
 
     public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user)
     {
-        var entMan = IoCManager.Resolve<IEntityManager>();
-        var status = entMan.EnsureComponent<MovespeedModifierMetabolismComponent>(target);
-
-        // Only refresh movement if we need to.
-        var modified = !status.WalkSpeedModifier.Equals(WalkSpeedModifier) ||
-                       !status.SprintSpeedModifier.Equals(SprintSpeedModifier);
-
-        status.WalkSpeedModifier = WalkSpeedModifier;
-        status.SprintSpeedModifier = SprintSpeedModifier;
-
-        IncreaseTimer(status, StatusLifetime);
-
-        if (modified)
-            entMan.System<MovementSpeedModifierSystem>().RefreshMovementSpeedModifiers(target);
-    }
-
-    public void IncreaseTimer(MovespeedModifierMetabolismComponent status, float time)
-    {
-        var gameTiming = IoCManager.Resolve<IGameTiming>();
-
-        var offsetTime = Math.Max(status.ModifierTimer.TotalSeconds, gameTiming.CurTime.TotalSeconds);
-
-        status.ModifierTimer = TimeSpan.FromSeconds(offsetTime + time);
-        status.Dirty();
+      var entMan = IoCManager.Resolve<IEntityManager>();
+      entMan.System<MovementModStatusSystem>().TryAddMovementSpeedModDuration(
+        target,
+        MovementModStatusSystem.ReagentSpeed,
+        TimeSpan.FromSeconds(StatusLifetime),
+        WalkSpeedModifier,
+        SprintSpeedModifier);
     }
 }

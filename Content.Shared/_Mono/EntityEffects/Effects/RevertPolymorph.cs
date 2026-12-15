@@ -12,8 +12,8 @@ public sealed partial class RevertPolymorph : EntityEffectBase<RevertPolymorph>
     /// <summary>
     ///     Unused by the effect; kept so existing YAML still loads.
     /// </summary>
-    [DataField("prototype", customTypeSerializer: typeof(PrototypeIdSerializer<PolymorphPrototype>))]
-    public string PolymorphPrototype { get; set; } = default!;
+    [DataField("prototype")]
+    public ProtoId<PolymorphPrototype> PolymorphPrototype { get; set; } = default!;
 
     public override string EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         => Loc.GetString("entity-effect-guidebook-revert-polymorph", ("chance", Probability));

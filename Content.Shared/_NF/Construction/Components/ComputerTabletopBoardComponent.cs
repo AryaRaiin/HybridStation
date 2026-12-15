@@ -9,7 +9,7 @@ namespace Content.Shared._NF.Construction.Components
     [RegisterComponent]
     public sealed partial class ComputerTabletopBoardComponent : Component
     {
-        [DataField("prototype", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string? Prototype { get; private set; }
+        [DataField("prototype")]
+        public EntProtoId? Prototype { get; private set; }
     }
 }

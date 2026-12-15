@@ -11,14 +11,14 @@ namespace Content.Server.StationEvents.Components;
 [RegisterComponent, Access(typeof(BluespaceCargoRule))]
 public sealed partial class BluespaceCargoRuleComponent : Component
 {
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string SpawnerPrototype = "RandomCargoSpawner";
+    [DataField]
+    public EntProtoId SpawnerPrototype = "RandomCargoSpawner";
 
     [DataField]
     public bool RequireSafeAtmosphere = false;
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string FlashPrototype = "EffectFlashBluespace";
+    [DataField]
+    public EntProtoId FlashPrototype = "EffectFlashBluespace";
 
     [DataField]
     public int MinimumSpawns = 1;

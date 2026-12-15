@@ -1,5 +1,6 @@
 using Content.Shared.Nyanotrasen.Kitchen.Components;
 using Content.Shared.Nyanotrasen.Kitchen.Prototypes;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Nyanotrasen.Kitchen.Components
@@ -25,8 +26,7 @@ namespace Content.Server.Nyanotrasen.Kitchen.Components
         /// <summary>
         /// Frontier: the crispiness level set to use for shaders, examination, etc.
         /// </summary>
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<CrispinessLevelSetPrototype>))]
-        [AutoNetworkedField]
-        public string CrispinessLevelSet { get; set; } = "Crispy";
+        [DataField]
+        public ProtoId<CrispinessLevelSetPrototype> CrispinessLevelSet { get; set; } = "Crispy";
     }
 }

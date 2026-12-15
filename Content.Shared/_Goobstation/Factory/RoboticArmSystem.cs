@@ -7,7 +7,6 @@
 using Content.Shared._Goobstation.Factory.Filters;
 using Content.Shared._Goobstation.Factory.Slots;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.Examine;
@@ -15,7 +14,6 @@ using Content.Shared.Item;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Content.Shared.Throwing;
-using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -61,7 +59,8 @@ public sealed class RoboticArmSystem : EntitySystem
         // linking
         SubscribeLocalEvent<RoboticArmComponent, LinkAttemptEvent>(OnLinkAttempt);
         SubscribeLocalEvent<RoboticArmComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<RoboticArmComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<RoboticArmComponent, SinkPortDisconnectedEvent>(OnSinkPortDisconnected); // HS
+        SubscribeLocalEvent<RoboticArmComponent, SourcePortDisconnectedEvent>(OnSourcePortDisconnected); // HS
     }
 
     public override void Update(float frameTime)
@@ -254,27 +253,29 @@ public sealed class RoboticArmSystem : EntitySystem
         }
     }
 
-    private void OnPortDisconnected(Entity<RoboticArmComponent> ent, ref PortDisconnectedEvent args)
+    private void OnSinkPortDisconnected(Entity<RoboticArmComponent> ent, ref SinkPortDisconnectedEvent args)
     {
-        // this event is shit and doesnt have source/sink entity and port just 1 string
-        // so if you made InputPort and OutputPort the same string it would silently break
-        // absolute supercode
-        if (args.Port == ent.Comp.InputPort)
-        {
-            ent.Comp.InputMachine = null;
-            ent.Comp.InputMachinePort = null;
-            ent.Comp.InputSlot = null;
-            DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.InputMachine));
-            DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.InputMachinePort));
-        }
-        else if (args.Port == ent.Comp.OutputPort)
-        {
-            ent.Comp.OutputMachine = null;
-            ent.Comp.OutputMachinePort = null;
-            ent.Comp.OutputSlot = null;
-            DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.OutputMachine));
-            DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.OutputMachinePort));
-        }
+      if (args.Port != ent.Comp.InputPort)
+        return;
+
+      ent.Comp.InputMachine = null;
+      ent.Comp.InputMachinePort = null;
+      ent.Comp.InputSlot = null;
+      DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.InputMachine));
+      DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.InputMachinePort));
+
+    }
+
+    private void OnSourcePortDisconnected(Entity<RoboticArmComponent> ent, ref SourcePortDisconnectedEvent args)
+    {
+      if (args.Port != ent.Comp.OutputPort)
+        return;
+
+      ent.Comp.OutputMachine = null;
+      ent.Comp.OutputMachinePort = null;
+      ent.Comp.OutputSlot = null;
+      DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.OutputMachine));
+      DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.OutputMachinePort));
     }
 
     /// <summary>

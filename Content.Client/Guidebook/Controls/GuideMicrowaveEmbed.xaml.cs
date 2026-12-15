@@ -261,7 +261,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
     }
     // End Frontier
 
-    private void GenerateControl(FoodRecipePrototype recipe)
+    private void GenerateControl(MicrowaveMealRecipePrototype recipe)
     {
         GenerateHeader(recipe);
         GenerateIngredients(recipe);

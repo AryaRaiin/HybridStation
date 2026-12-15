@@ -12,7 +12,7 @@ namespace Content.Shared.Body;
 public sealed partial class BrainSystem : EntitySystem
 {
     [Dependency] private SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed
+    [Dependency] private readonly BodySystem _bodySystem = default!; // Shitmed
 
     public override void Initialize()
     {
@@ -24,7 +24,7 @@ public sealed partial class BrainSystem : EntitySystem
     }
 
     // Shitmed Start
-    private void HandleRemoval(EntityUid uid, BrainComponent brain, ref OrganRemovedFromBodyEvent args)
+    private void HandleRemoval(EntityUid uid, BrainComponent brain, ref OrganRemovedFromEvent args)
     {
         if (TerminatingOrDeleted(uid) || TerminatingOrDeleted(args.OldBody))
             return;
@@ -38,7 +38,7 @@ public sealed partial class BrainSystem : EntitySystem
         }
     }
 
-    private void HandleAddition(EntityUid uid, BrainComponent brain, ref OrganAddedToBodyEvent args)
+    private void HandleAddition(EntityUid uid, BrainComponent brain, ref OrganInsertedIntoEvent args)
     {
         if (TerminatingOrDeleted(uid) || TerminatingOrDeleted(args.Body))
             return;

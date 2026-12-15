@@ -7,6 +7,7 @@ using Content.Shared._NF.Kitchen.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.FixedPoint;
 using Content.Shared.Kitchen;
+using Content.Shared.Kitchen.Components;
 using Content.Shared.Stacks;
 
 namespace Content.Server.Kitchen.EntitySystems;
@@ -80,7 +81,7 @@ public sealed partial class MicrowaveSystem : EntitySystem
         var getRecipesEv = new GetSecretRecipesEvent();
         RaiseLocalEvent(uid, ref getRecipesEv);
 
-        List<FoodRecipePrototype> recipes = getRecipesEv.Recipes;
+        List<MicrowaveMealRecipePrototype> recipes = getRecipesEv.Recipes;
         recipes.AddRange(_recipeManager.Recipes);
         var portionedRecipe = recipes.Select(r =>
             GetPortionsForRecipe(component, r, solidsDict, reagentDict)).FirstOrDefault(r => r.Item2 > 0);
@@ -137,7 +138,7 @@ public sealed partial class MicrowaveSystem : EntitySystem
     /// <summary>
     /// Frontier: gets the largest number of portions
     /// </summary>
-    public static (FoodRecipePrototype, int) GetPortionsForRecipe(MicrowaveComponent component, FoodRecipePrototype recipe, Dictionary<string, int> solids, Dictionary<string, FixedPoint2> reagents)
+    public static (MicrowaveMealRecipePrototype, int) GetPortionsForRecipe(MicrowaveComponent component, MicrowaveMealRecipePrototype recipe, Dictionary<string, int> solids, Dictionary<string, FixedPoint2> reagents)
     {
         var portions = 0;
 

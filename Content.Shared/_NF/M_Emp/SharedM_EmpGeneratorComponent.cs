@@ -11,8 +11,8 @@ public abstract partial class SharedM_EmpGeneratorComponent : Component
     /// <summary>
     /// The machine part that affects the attaching and cooldown times
     /// </summary>
-    [DataField("machinePartDelay", customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>)), ViewVariables(VVAccess.ReadWrite)]
-    public string MachinePartDelay = "Capacitor";
+    [DataField("machinePartDelay"), ViewVariables(VVAccess.ReadWrite)]
+    public ProtoId<MachinePartPrototype> MachinePartDelay = "Capacitor";
 
     /// <summary>
     /// A multiplier applied to the attaching and cooldown times for each level of <see cref="MachinePartDelay"/>

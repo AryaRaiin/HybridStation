@@ -28,8 +28,8 @@ public sealed partial class CargoTelepadComponent : Component
     /// <summary>
     /// The machine part that affects <see cref="Delay"/>
     /// </summary>
-    [DataField("machinePartTeleportDelay", customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>)), ViewVariables(VVAccess.ReadWrite)]
-    public string MachinePartTeleportDelay = "Capacitor";
+    [DataField("machinePartTeleportDelay"), ViewVariables(VVAccess.ReadWrite)]
+    public ProtoId<MachinePartPrototype> MachinePartTeleportDelay = "Capacitor";
 
     /// <summary>
     /// A multiplier applied to <see cref="Delay"/> for each level of <see cref="MachinePartTeleportDelay"/>

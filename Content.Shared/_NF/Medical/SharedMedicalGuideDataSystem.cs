@@ -57,7 +57,7 @@ public partial struct MedicalGuideEntry
 public sealed partial class MedicalRecipeData
 {
     [DataField]
-    public ProtoId<FoodRecipePrototype> Recipe;
+    public ProtoId<MicrowaveMealRecipePrototype> Recipe;
 
     [DataField]
     public EntProtoId Result;
@@ -71,7 +71,7 @@ public sealed partial class MedicalRecipeData
     /// </summary>
     public string Identitier;
 
-    public MedicalRecipeData(FoodRecipePrototype proto)
+    public MedicalRecipeData(MicrowaveMealRecipePrototype proto)
     {
         Identitier = proto.Name;
         Recipe = proto.ID;

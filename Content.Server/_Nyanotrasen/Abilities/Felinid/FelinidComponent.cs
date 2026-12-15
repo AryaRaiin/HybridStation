@@ -11,22 +11,20 @@ public sealed partial class FelinidComponent : Component
     /// <summary>
     /// The hairball prototype to use.
     /// </summary>
-    [DataField("hairballPrototype", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string HairballPrototype = "Hairball";
+    [DataField("hairballPrototype")]
+    public EntProtoId HairballPrototype = "Hairball";
 
-    //[DataField("hairballAction", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    //[DataField("hairballAction")]
     //public string HairballAction = "ActionHairball";
 
-    [DataField("hairballActionId",
-        customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string? HairballActionId = "ActionHairball";
+    [DataField("hairballActionId")]
+    public EntProtoId? HairballActionId = "ActionHairball";
 
     [DataField("hairballAction")]
     public EntityUid? HairballAction;
 
-    [DataField("eatActionId",
-        customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string? EatActionId = "ActionEatMouse";
+    [DataField("eatActionId")]
+    public EntProtoId? EatActionId = "ActionEatMouse";
 
     [DataField("eatAction")]
     public EntityUid? EatAction;

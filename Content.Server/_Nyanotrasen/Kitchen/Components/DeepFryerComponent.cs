@@ -75,15 +75,15 @@ namespace Content.Server.Nyanotrasen.Kitchen.Components
         /// into this.
         /// </remarks>
         [ViewVariables(VVAccess.ReadWrite)]
-        [DataField("charredPrototype", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-        public string? CharredPrototype { get; set; }
+        [DataField("charredPrototype")]
+        public EntProtoId? CharredPrototype { get; set; }
 
         /// <summary>
         /// What reagents are considered valid cooking oils?
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]
-        [DataField("fryingOils", customTypeSerializer: typeof(PrototypeIdHashSetSerializer<ReagentPrototype>))]
-        public HashSet<string> FryingOils { get; set; } = new();
+        [DataField("fryingOils")]
+        public EntProtoId? FryingOils { get; set; } = new();
 
         /// <summary>
         /// What reagents are added to tasty deep-fried food?
@@ -214,8 +214,8 @@ namespace Content.Server.Nyanotrasen.Kitchen.Components
         /// <summary>
         /// What upgradeable machine part dictates the quality of the storage size?
         /// </summary>
-        [DataField("machinePartStorageMax", customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
-        public string MachinePartStorageMax = "MatterBin";
+        [DataField("machinePartStorageMax")]
+        public ProtoId<MachinePartPrototype> MachinePartStorageMax = "MatterBin";
 
         /// <summary>
         /// How much extra storage is added per part rating?
@@ -242,7 +242,7 @@ namespace Content.Server.Nyanotrasen.Kitchen.Components
         /// Frontier: crispiness level set to use for examination and shaders
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<CrispinessLevelSetPrototype>))]
-        public string CrispinessLevelSet = "Crispy";
+        [DataField]
+        public ProtoId<CrispinessLevelSetPrototype> CrispinessLevelSet = "Crispy";
     }
 }

@@ -31,7 +31,7 @@ public sealed class MedicalRecipeDataSystem : SharedMedicalGuideDataSystem
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.WasModified<EntityPrototype>()
-            && !args.WasModified<FoodRecipePrototype>()
+            && !args.WasModified<MicrowaveMealRecipePrototype>()
         )
             return;
 
@@ -43,13 +43,13 @@ public sealed class MedicalRecipeDataSystem : SharedMedicalGuideDataSystem
         _sources.Clear();
 
         // Recipes
-        foreach (var recipe in _protoMan.EnumeratePrototypes<FoodRecipePrototype>())
+        foreach (var recipe in _protoMan.EnumeratePrototypes<MicrowaveMealRecipePrototype>())
         {
             if (recipe.HideInGuidebook)
                 continue;
 
-            MicrowaveRecipeType recipeType = (MicrowaveRecipeType)recipe.RecipeType;
-            if (recipeType.HasFlag(MicrowaveRecipeType.MedicalAssembler))
+            CookingIngredients.MicrowaveRecipeType recipeType = (CookingIngredients.MicrowaveRecipeType)recipe.RecipeType;
+            if (recipeType.HasFlag(CookingIngredients.MicrowaveRecipeType.MedicalAssembler))
             {
                 _sources.GetOrNew(recipe.Result).Add(new MedicalRecipeData(recipe));
             }
