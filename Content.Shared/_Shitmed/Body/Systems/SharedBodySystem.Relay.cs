@@ -12,7 +12,7 @@ public sealed partial class BodySystem
 
     protected void RelayPartEventToBody<T>(EntityUid uid, BodyComponent component, T args) where T : IBodyPartRelayEvent
     {
-      RelayPartEvent((uid, component), args);
+      RelayPartEvent((uid, component), ref args);
     }
 
     public void RelayPartEvent<T>(Entity<BodyComponent> body, ref T args) where T : IBodyPartRelayEvent

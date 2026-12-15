@@ -29,7 +29,9 @@ using Robust.Shared.Prototypes;
 using System.Linq;
 using Content.Shared._Mono.CorticalBorer;
 using Content.Shared.Damage.Components;
-using Content.Shared.ActionBlocker; // Shitmed
+using Content.Shared.ActionBlocker;
+using Content.Shared.Body;
+using Content.Shared.Humanoid; // Shitmed
 using Content.Shared.Interaction; // Shitmed
 
 namespace Content.Shared._Shitmed.Medical.Surgery;
@@ -661,52 +663,47 @@ public abstract partial class SharedSurgerySystem
         }
     }
 
-    // TODO: Refactor bodies to include ears as a prototype instead of doing whatever the hell this is.
+    private bool HasMatchingMarking(EntityUid part, HumanoidVisualLayers layer, string matchString)
+    {
+      return TryComp<VisualOrganMarkingsComponent>(part, out var visual)
+             && visual.Markings.TryGetValue(layer, out var list)
+             && list.Any(marking => ((string) marking.MarkingId).Contains(matchString));
+    }
+
     private void OnAddMarkingStep(Entity<SurgeryAddMarkingStepComponent> ent, ref SurgeryStepEvent args)
     {
-        if (!TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
-            || ent.Comp.Organ == null)
-            return;
+      if (ent.Comp.Organ == null)
+        return;
 
-        var organType = ent.Comp.Organ.Values.FirstOrDefault();
-        if (organType == default)
-            return;
+      var organType = ent.Comp.Organ.Values.FirstOrDefault();
+      if (organType == default)
+        return;
 
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-        foreach (var tool in args.Tools)
+      foreach (var tool in args.Tools)
+      {
+        if (TryComp(tool, out MarkingContainerComponent? markingComp)
+            && HasComp(tool, organType.Component.GetType())
+            && !HasMatchingMarking(args.Part, ent.Comp.MarkingCategory, ent.Comp.MatchString))
         {
-            if (TryComp(tool, out MarkingContainerComponent? markingComp)
-                && HasComp(tool, organType.Component.GetType()))
-            {
-                if (!bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList)
-                    || !markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
-                {
-                    EnsureComp<BodyPartAppearanceComponent>(args.Part);
-                    _body.ModifyMarkings(args.Body, args.Part, bodyAppearance, ent.Comp.MarkingCategory, markingComp.Marking);
+          _body.ModifyMarkings(args.Part, ent.Comp.MarkingCategory, markingComp.Marking);
 
-                    if (ent.Comp.Accent != null
-                        && ent.Comp.Accent.Values.FirstOrDefault() is { } accent)
-                    {
-                        var compType = accent.Component.GetType();
-                        if (!HasComp(args.Body, compType))
-                            AddComp(args.Body, _compFactory.GetComponent(compType));
-                    }
+          if (ent.Comp.Accent != null
+              && ent.Comp.Accent.Values.FirstOrDefault() is { } accent)
+          {
+            var compType = accent.Component.GetType();
+            if (!HasComp(args.Body, compType))
+              AddComp(args.Body, _compFactory.GetComponent(compType));
+          }
 
-                    QueueDel(tool); // Again since this isnt actually being inserted we just delete it lol.
-                }
-            }
+          QueueDel(tool); // Again since this isnt actually being inserted we just delete it lol.
         }
-
+      }
     }
 
     private void OnAddMarkingCheck(Entity<SurgeryAddMarkingStepComponent> ent, ref SurgeryStepCompleteCheckEvent args)
     {
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
-        if (!TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
-            || !bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList)
-            || !markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
-            args.Cancelled = true;
+      if (!HasMatchingMarking(args.Part, ent.Comp.MarkingCategory, ent.Comp.MatchString))
+        args.Cancelled = true;
     }
 
     private void OnRemoveMarkingStep(Entity<SurgeryRemoveMarkingStepComponent> ent, ref SurgeryStepEvent args)

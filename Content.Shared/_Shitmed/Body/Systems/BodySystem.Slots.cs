@@ -1,8 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using Content.Shared._Shitmed.Body.Part;
+using Robust.Shared.Containers;
 
 namespace Content.Shared.Body;
 
@@ -153,7 +151,7 @@ public sealed partial class BodySystem
 
         var newSlot = new OrganSlot(slotId);
         part.Organs.Add(slotId, newSlot);
-        _container.EnsureContainer<Container>(uid, GetOrganSlotContainerId(slotId));
+        _container.EnsureContainer<System.ComponentModel.Container>(uid, GetOrganSlotContainerId(slotId));
         Dirty(uid, part);
 
         slot = newSlot;
